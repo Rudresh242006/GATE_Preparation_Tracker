@@ -1,0 +1,2662 @@
+[
+  {
+    "id": "pds_c_rec",
+    "section_id": "pds",
+    "section_name": "Programming & Data Structures",
+    "title": "Programming in C, Pointers, Scoping & Recursion",
+    "tier": "Tier 1",
+    "allocated_hours": 4.5,
+    "deadline_day": 3,
+    "deadline_date": "2026-12-26",
+    "recommended_q_count": 10,
+    "patterns_to_cover": [
+      "Pointer arithmetic & double/char array subtraction",
+      "Block vs static vs global scoping & parameter evaluation order",
+      "Iterated-log & array-run recursion in C",
+      "Custom operator precedence & associativity tables",
+      "String literals, heap vs stack vs data segment memory"
+    ],
+    "prerequisites": [
+      {
+        "title": "Memory Segments & Pointer Basics",
+        "explanation": "C programs use 4 segments: Code/Text (instructions + string literals in read-only memory), Data/BSS (global & static variables), Heap (malloc/calloc/free), and Stack (local variables, parameters, return addresses). Array name `a` decays to `&a[0]` except inside `sizeof(a)` and `&a`."
+      },
+      {
+        "title": "Pointer Subtraction Rule",
+        "explanation": "If `p` and `q` point into the same array of type `T`, then `q - p` equals `(address(q) - address(p)) / sizeof(T)` — it counts ELEMENTS, NOT bytes! Meanwhile `*q - *p` subtracts the values stored."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "Scoping, Lifetime & Parameter Evaluation",
+        "points": [
+          "Static lexical scoping: inner block `int i = 0;` shadows outer `i`, and changes to inner `i` never modify outer `i`.",
+          "`static` local variables retain values across calls and live in the Data/BSS segment, not the stack.",
+          "In standard C, function argument evaluation order is unspecified unless explicitly stated in the GATE question (e.g., 'right to left')."
+        ],
+        "formulas": [
+          "Pointer increment: p + k advances address by k * sizeof(*p) bytes",
+          "String literal char *s = \"abc\" -> read-only; char s[] = \"abc\" -> mutable stack array"
+        ]
+      },
+      {
+        "heading": "Recursion Tracing",
+        "points": [
+          "Always draw a compact recursion call tree or input-output table for small `n` (`n = 1, 2, 4, 8...`).",
+          "Check whether work happens BEFORE the recursive call (top-down) or AFTER the recursive call (bottom-up/reverse order, like `getchar` followed by recursive call then `putchar`)."
+        ],
+        "formulas": [
+          "Iterated log recursion: bar(n)=floor(log2 n), foo(n)=1+foo(bar(n)) -> tower of 2s: 1, 2, 4, 16, 65536",
+          "Static/global variable in recursion is shared across ALL stack frames"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Box-and-Arrow Trace for Pointers",
+        "trick": "Draw boxes with variable names and arrows for every pointer statement (`ptr = &c; a = *(&b);`). Never evaluate `(*ptr)++` vs `*ptr++` in your head.",
+        "trap_warning": "TRAP: Modifying a string literal (`char *p = \"abc\"; p[0] = 'x';`) is undefined behavior, whereas `char a[] = \"abc\";` is a modifiable local array."
+      },
+      {
+        "title": "Precedence Table Questions",
+        "trick": "Never assume standard C precedence when GATE gives a custom operator table. Parenthesize strictly from Highest precedence down to Lowest, obeying Left/Right associativity at each tier.",
+        "trap_warning": "TRAP: Right-associative subtraction `a - b - c` means `a - (b - c)`, NOT `(a - b) - c`!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 22,
+      "m1_count": 12,
+      "m2_count": 10,
+      "total_marks": 32,
+      "avg_marks_per_paper": 5.33,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q18",
+      "CS1_2024_Q19",
+      "CS1_2024_Q33",
+      "CS1_2024_Q48",
+      "CS2_2024_Q13",
+      "CS2_2024_Q33",
+      "CS2_2024_Q36",
+      "CS2_2024_Q42",
+      "CS1_2025_Q34",
+      "CS1_2025_Q61",
+      "CS1_2025_Q63",
+      "CS2_2025_Q19",
+      "CS2_2025_Q33",
+      "CS2_2025_Q62",
+      "CS2_2025_Q63",
+      "CS1_2026_Q27",
+      "CS1_2026_Q34",
+      "CS1_2026_Q61",
+      "CS2_2026_Q17",
+      "CS2_2026_Q19",
+      "CS2_2026_Q60",
+      "CS2_2026_Q61"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q18",
+      "CS1_2024_Q19",
+      "CS1_2024_Q33",
+      "CS2_2024_Q13",
+      "CS2_2024_Q36",
+      "CS1_2025_Q61",
+      "CS1_2026_Q34",
+      "CS1_2026_Q61",
+      "CS2_2026_Q60"
+    ]
+  },
+  {
+    "id": "pds_linear",
+    "section_id": "pds",
+    "section_name": "Programming & Data Structures",
+    "title": "Arrays, Stacks, Queues & Linked Lists",
+    "tier": "Tier 1",
+    "allocated_hours": 2.0,
+    "deadline_day": 4,
+    "deadline_date": "2026-12-27",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "Stack-sortable / stack+queue valid output permutations",
+      "Augmenting Stack/Queue with O(1) MIN/MAX without hurting Push/Pop",
+      "Singly/Doubly Linked List pointer manipulation & recursion",
+      "Bounded-capacity two-stack simulation"
+    ],
+    "prerequisites": [
+      {
+        "title": "LIFO vs FIFO Order Invariants",
+        "explanation": "A Stack (LIFO) reverses arrival order unless elements are popped immediately. A Queue (FIFO) strictly preserves arrival order among elements placed in it."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "Linked Lists & Complexity",
+        "points": [
+          "Recursive list traversal base case: check `head == NULL` for 0-based empty handling, or `head->next == NULL` ONLY if guaranteed non-empty and returning 1.",
+          "Deleting a node in singly linked list requires pointer to predecessor (or copying `next->data` if not tail).",
+          "Doubly linked list with head & tail pointers supports O(1) meld/concatenation."
+        ],
+        "formulas": [
+          "Number of valid stack permutations of n elements = Catalan number C_n = (1/(n+1)) * C(2n, n)",
+          "O(1) Min-Stack: store pair (val, min_so_far) or pointer to min-below-it per node"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "213 Forbidden Pattern for Stack Permutations",
+        "trick": "In a stack output from input `1,2,...,n`, after `k` is popped, all smaller elements `< k` that have not yet been output MUST appear in strictly DESCENDING order!",
+        "trap_warning": "TRAP: In `S` then `Q` questions, remember `S` reverses its subset and `Q` keeps its subset in ascending arrival order — test the options directly by simulating!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 5,
+      "m1_count": 0,
+      "m2_count": 5,
+      "total_marks": 10,
+      "avg_marks_per_paper": 1.67,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS2_2024_Q48",
+      "CS1_2025_Q62",
+      "CS2_2025_Q45",
+      "CS1_2026_Q39",
+      "CS2_2026_Q50"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q48",
+      "CS2_2025_Q45",
+      "CS1_2026_Q39",
+      "CS2_2026_Q50"
+    ]
+  },
+  {
+    "id": "pds_trees_heaps",
+    "section_id": "pds",
+    "section_name": "Programming & Data Structures",
+    "title": "Trees, Binary Search Trees & Binary Heaps",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 5,
+    "deadline_date": "2026-12-28",
+    "recommended_q_count": 7,
+    "patterns_to_cover": [
+      "Full/Complete binary tree node-leaf-height relations",
+      "BST insertion order, Preorder -> Postorder reconstruction, Inorder properties",
+      "Build-Heap (bottom-up O(n)) array trace",
+      "Min-Heap / Max-Heap extremal element valid index ranges",
+      "Meld / Search / Insert worst-case complexities"
+    ],
+    "prerequisites": [
+      {
+        "title": "Height Definition Check",
+        "explanation": "GATE almost always defines height = number of EDGES on longest root-to-leaf path (single node has height 0). Always read the question's definition!"
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "Binary Tree & BST Formulas",
+        "points": [
+          "In any binary tree where every node has 0 or 2 children (strict/full binary tree): if `L` = leaves and `I` = internal nodes (degree 2), then `L = I + 1`, so total nodes `n = 2I + 1`, hence `I = (n - 1) / 2`.",
+          "Inorder traversal of ANY BST with distinct keys is ALWAYS the sorted ascending list (uniquely determined by the key set alone).",
+          "Preorder + Inorder (or Postorder + Inorder) uniquely determines a binary tree; for a BST, Preorder alone suffices because Inorder = sorted(Preorder)."
+        ],
+        "formulas": [
+          "Height of heap with n nodes (in edges) = floor(log2(n))",
+          "1-indexed heap: parent(i)=floor(i/2), left(i)=2i, right(i)=2i+1; leaves are indices floor(n/2)+1 .. n",
+          "Number of leaves in n-node complete binary tree = ceil(n/2)"
+        ]
+      },
+      {
+        "heading": "Binary Heaps",
+        "points": [
+          "In a Min-Heap of `n` distinct elements, the MAXIMUM element MUST be at one of the leaves (`ceil(n/2)` possible indices).",
+          "Bottom-up `Build-Heap` starts heapifying from the last non-leaf down to root and runs in `Theta(n)` time."
+        ],
+        "formulas": [
+          "Heap meld of two array heaps of size n = Theta(n) (concatenate arrays + Build-Heap)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "BST Preorder-to-Postorder Shortcut",
+        "trick": "First element is root `R`. Partition remaining elements into `< R` (left subtree) and `> R` (right subtree), recurse on both, then put `R` at the end. No need to draw pointers!",
+        "trap_warning": "TRAP: Read whether heap array indexing starts at 0 or 1! For 1-indexed odd `n`, `(n+1)/2` IS a leaf, whereas `(n-1)/2` is the last internal node."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 14,
+      "m1_count": 7,
+      "m2_count": 7,
+      "total_marks": 21,
+      "avg_marks_per_paper": 3.5,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q41",
+      "CS1_2024_Q43",
+      "CS2_2024_Q39",
+      "CS1_2025_Q26",
+      "CS1_2025_Q35",
+      "CS2_2025_Q13",
+      "CS2_2025_Q35",
+      "CS2_2025_Q38",
+      "CS1_2026_Q23",
+      "CS1_2026_Q33",
+      "CS1_2026_Q40",
+      "CS1_2026_Q62",
+      "CS2_2026_Q12",
+      "CS2_2026_Q49"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q41",
+      "CS1_2024_Q43",
+      "CS2_2024_Q39",
+      "CS1_2025_Q35",
+      "CS1_2026_Q23",
+      "CS1_2026_Q62"
+    ]
+  },
+  {
+    "id": "algo_asymp",
+    "section_id": "algo",
+    "section_name": "Algorithms",
+    "title": "Asymptotic Complexity & Recurrences",
+    "tier": "Tier 1",
+    "allocated_hours": 2.0,
+    "deadline_day": 6,
+    "deadline_date": "2026-12-29",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "Comparing asymptotic growth rates (n^eps vs log^k n vs 2^log n vs log(n!))",
+      "Master Theorem & Extended Master Theorem (n^c log^k n)",
+      "Variable substitution for T(sqrt(n)) recurrences",
+      "Unrolling linear recurrences T(n) = aT(n-1) + f(n)"
+    ],
+    "prerequisites": [
+      {
+        "title": "Logarithm & Stirling Identities",
+        "explanation": "`2^(log2 n) = n`, `log(n!) = Theta(n log n)` by Stirling's approximation, and any positive polynomial `n^eps` (`eps > 0`) dominates any polylogarithm `(log n)^k`."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "Master Theorem & Beyond",
+        "points": [
+          "For `T(n) = a T(n/b) + f(n)` (`a >= 1, b > 1`), compare `f(n)` against `n^(log_b a)`:",
+          "Case 1: `f(n) = O(n^(log_b a - eps))` => `Theta(n^(log_b a))`.",
+          "Case 2: `f(n) = Theta(n^(log_b a) * log^k n)` (`k >= 0`) => `Theta(n^(log_b a) * log^(k+1) n)`.",
+          "Case 3: `f(n) = Omega(n^(log_b a + eps))` + regularity => `Theta(f(n))`.",
+          "For `T(sqrt(n))` recurrences: divide by `n` first so `S(n) = T(n)/n = S(sqrt(n)) + 1` -> `S(n) = Theta(log log n)`, so `T(n) = Theta(n log log n)`!"
+        ],
+        "formulas": [
+          "T(n) = 2T(n-1) + n * 2^n -> unrolling gives sum_{i=1..n} i * 2^n = Theta(n^2 * 2^n)",
+          "T(n) = aT(n-1) + c: if a=1 -> Theta(nc); if a>1 -> Theta(a^n)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Simplify 2^(log n) and log(n!) Immediately",
+        "trick": "Rewrite `2^(log2 n) = n` and `log(n!) = Theta(n log n)` on sight! Ordering becomes trivial: `log n < n^(1/3) < 2^(log n) [= n] < log(n!) [= n log n]`.",
+        "trap_warning": "TRAP: In `T(n) = 2T(n-1) + n*2^n`, notice `2^n` matches the homogeneous base `2^n`, so the extra `n` sums up to `n^2 * 2^n`."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 6,
+      "m1_count": 4,
+      "m2_count": 2,
+      "total_marks": 8,
+      "avg_marks_per_paper": 1.33,
+      "papers_appeared": 4
+    },
+    "pyq_ids": [
+      "CS1_2024_Q42",
+      "CS1_2025_Q20",
+      "CS1_2026_Q17",
+      "CS2_2026_Q24",
+      "CS2_2026_Q25",
+      "CS2_2026_Q38"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q42",
+      "CS1_2025_Q20",
+      "CS1_2026_Q17",
+      "CS2_2026_Q24",
+      "CS2_2026_Q38"
+    ]
+  },
+  {
+    "id": "algo_search_sort_hash",
+    "section_id": "algo",
+    "section_name": "Algorithms",
+    "title": "Searching, Sorting & Hashing",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 7,
+    "deadline_date": "2026-12-30",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "Open addressing: Linear probing & Double hashing trace",
+      "Chaining: bucket distribution & longest chain calculation",
+      "Comparison lower/upper bounds (sorting, bitonic search, bubble/merge sort counts)",
+      "Insertion/Selection/Merge/Quick sort worst & best case behaviors"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Hashing & Collision Resolution",
+        "points": [
+          "Chaining: `h(k)` maps directly to bucket list; longest chain = max bucket size.",
+          "Linear Probing: `(h(k) + i) mod m` for `i = 0, 1, 2, ...` until empty slot.",
+          "Double Hashing: `(h1(k) + i * h2(k)) mod m` for `i = 0, 1, 2, ...`."
+        ],
+        "formulas": [
+          "Bubble sort swaps on reverse-sorted array of size n = n(n-1)/2",
+          "Bitonic array search: find peak via binary search O(log n) + binary search left/right O(log n) = Theta(log n)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Void Merge Check in Merge Sort",
+        "trick": "A merge of sorted `L` and `R` is 'void' (just `L` followed by `R`) iff `max(L) <= min(R)`, i.e., `L.last <= R.first`. Trace the bottom-up merge tree cleanly!",
+        "trap_warning": "TRAP: In double hashing, `i = 0` starts at `h1(k) mod m`, and on collision you step by `h2(k)` mod `m` — not `+ 1`!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 8,
+      "m1_count": 6,
+      "m2_count": 2,
+      "total_marks": 10,
+      "avg_marks_per_paper": 1.67,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS1_2024_Q17",
+      "CS1_2025_Q33",
+      "CS1_2025_Q65",
+      "CS2_2025_Q20",
+      "CS2_2025_Q41",
+      "CS1_2026_Q24",
+      "CS2_2026_Q30",
+      "CS2_2026_Q32"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q17",
+      "CS1_2025_Q33",
+      "CS1_2025_Q65",
+      "CS1_2026_Q24",
+      "CS2_2026_Q30",
+      "CS2_2026_Q32"
+    ]
+  },
+  {
+    "id": "algo_graph",
+    "section_id": "algo",
+    "section_name": "Algorithms",
+    "title": "Graph Traversals, MST & Shortest Paths",
+    "tier": "Tier 1",
+    "allocated_hours": 4.0,
+    "deadline_day": 9,
+    "deadline_date": "2027-01-01",
+    "recommended_q_count": 8,
+    "patterns_to_cover": [
+      "DFS discovery/finishing timestamps & edge classification (Tree/Back/Forward/Cross)",
+      "BFS shortest-path distance & tree diameter/component properties",
+      "Cut & Cycle properties of Minimum Spanning Trees (MST) + counting MSTs",
+      "Effect of uniform edge-weight shift (+alpha) on MST vs Shortest Path",
+      "DAG shortest paths in O(V + E) via topological sort"
+    ],
+    "prerequisites": [
+      {
+        "title": "Forest Edge Count Formula",
+        "explanation": "A forest on `n` vertices with `c` connected components ALWAYS has `n - c` edges! So `c = n - edges_in_DFS_forest`."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "DFS / BFS Properties",
+        "points": [
+          "Parenthesis Theorem: For any edge `(u, v)` in a DAG, there are NO back edges (`d[v] < d[u] < f[u] < f[v]`). Tree/forward edges satisfy `d[u] < d[v] < f[v] < f[u]`; cross edges satisfy `d[v] < f[v] < d[u] < f[u]`.",
+          "In an undirected graph: DFS has ONLY tree and back edges. BFS non-tree edges connect vertices whose levels differ by at most 1.",
+          "Two-BFS algorithm on any tree computes its exact diameter."
+        ],
+        "formulas": [
+          "DAG single-source shortest path = Theta(V + E) (topological sort + relax)",
+          "Dijkstra (binary heap) = O((V+E) log V); Bellman-Ford = O(VE)"
+        ]
+      },
+      {
+        "heading": "MST Cut & Cycle Theorems",
+        "points": [
+          "Cycle Property: In ANY cycle `C`, the strictly heaviest edge is NOT in any MST.",
+          "Cut Property: Across ANY cut, the strictly lightest crossing edge IS in every MST.",
+          "Adding `+alpha` to every edge preserves ALL MSTs (`W'(T) = W(T) + (n-1)*alpha`), but does NOT preserve shortest paths (paths with fewer edges gain less weight!)."
+        ],
+        "formulas": [
+          "MST weight shift: W'(T) = W(T) + (n - 1) * alpha"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Counting Distinct MSTs",
+        "trick": "Simulate Kruskal's weight-by-weight: contract components formed by smaller weights, then count spanning trees of the contracted multigraph at each tied weight tier and multiply!",
+        "trap_warning": "TRAP: In `CS1_2026_Q50`, `d[u] < d[v] < f[u] < f[v]` violates the Parenthesis Theorem — intervals `[d[u], f[u]]` and `[d[v], f[v]]` are ALWAYS either nested or disjoint, NEVER overlapping!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 13,
+      "m1_count": 2,
+      "m2_count": 11,
+      "total_marks": 24,
+      "avg_marks_per_paper": 4.0,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q45",
+      "CS1_2024_Q60",
+      "CS2_2024_Q51",
+      "CS2_2024_Q59",
+      "CS1_2025_Q18",
+      "CS1_2025_Q43",
+      "CS1_2025_Q64",
+      "CS2_2025_Q29",
+      "CS2_2025_Q37",
+      "CS2_2025_Q59",
+      "CS1_2026_Q49",
+      "CS1_2026_Q50",
+      "CS2_2026_Q37"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q45",
+      "CS1_2024_Q60",
+      "CS2_2024_Q59",
+      "CS1_2025_Q64",
+      "CS2_2025_Q59",
+      "CS1_2026_Q50",
+      "CS2_2026_Q37"
+    ]
+  },
+  {
+    "id": "algo_design",
+    "section_id": "algo",
+    "section_name": "Algorithms",
+    "title": "Algorithm Design: DP, Greedy & Divide-and-Conquer",
+    "tier": "Tier 2",
+    "allocated_hours": 1.5,
+    "deadline_day": 10,
+    "deadline_date": "2027-01-02",
+    "recommended_q_count": 4,
+    "patterns_to_cover": [
+      "Longest Increasing / Non-decreasing Subsequence (LIS) reductions",
+      "DP table evaluation order (row-major vs diagonal dependencies)",
+      "Length-constrained shortest path DP (Bellman-Ford k-step recurrence)"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Dynamic Programming Dependency Orders",
+        "points": [
+          "A bottom-up DP loop order is valid iff every subproblem `(i', j')` used on the RHS is already computed before `(i, j)`.",
+          "Both row-major (`i` then `j`) and anti-diagonal (`s = i + j`) satisfy `T[i-1][j]` and `T[i][j-1]` dependencies!",
+          "Min replacements to sort an array = `n - LNDS(array)` (Longest Non-Decreasing Subsequence)."
+        ],
+        "formulas": [
+          "d_{k+1}(u) <= d_k(u) always (allowing one more edge never increases min weight)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Counterexample Check for Graph DP Statements",
+        "trick": "Graphs with negative edge weights can make `d_k(u) > d_k(v)` even along a shortest path! Always test with a 3-node negative-edge example.",
+        "trap_warning": "TRAP: Longest Non-Decreasing Subsequence allows `<=` (equal elements), whereas Longest Strictly Increasing uses `<`."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 3,
+      "m1_count": 1,
+      "m2_count": 2,
+      "total_marks": 5,
+      "avg_marks_per_paper": 0.83,
+      "papers_appeared": 3
+    },
+    "pyq_ids": [
+      "CS2_2024_Q35",
+      "CS1_2026_Q41",
+      "CS2_2026_Q39"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q35",
+      "CS1_2026_Q41",
+      "CS2_2026_Q39"
+    ]
+  },
+  {
+    "id": "dl_bool_kmap",
+    "section_id": "dl",
+    "section_name": "Digital Logic",
+    "title": "Boolean Algebra, Logic Gates & K-Map Minimization",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 11,
+    "deadline_date": "2027-01-03",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "4-variable K-map SOP minimization & cyclic prime implicants (MSQs)",
+      "SOP <-> POS conversion & minterm/maxterm duality",
+      "Boolean algebra identities (Consensus theorem, XOR/XNOR equivalence)",
+      "3-input Majority / circuit output simplification"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Core Boolean Laws & K-Maps",
+        "points": [
+          "Complement of SOP `sum m(S)` is `sum m(U - S)` = `prod M(S)`.",
+          "Consensus Theorem: `AB + A'C + BC = AB + A'C`.",
+          "XOR vs XNOR: `(P' XOR Q) = (P XOR Q') = (P XNOR Q)`. Odd number of complements flips XOR <-> XNOR; even number preserves it."
+        ],
+        "formulas": [
+          "Majority(a,b,c) = ab + bc + ac = sum m(3, 5, 6, 7) = prod M(0, 1, 2, 4)",
+          "4-var K-map Gray code order: 00, 01, 11, 10 (check wrap-around edges & corners!)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Truth-Table Plug-In for 2/3-Variable MSQs",
+        "trick": "For 2-variable or 3-variable Boolean equivalences (like `CS1_2026_Q21`), evaluate all 4 rows `(00, 01, 10, 11)` in 15 seconds — zero algebra slips!",
+        "trap_warning": "TRAP: In K-map MSQs, multiple distinct minimal SOP expressions can exist when there are cyclic prime implicants — check EVERY option against the exact minterm set!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 11,
+      "m1_count": 5,
+      "m2_count": 6,
+      "total_marks": 17,
+      "avg_marks_per_paper": 2.83,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q47",
+      "CS2_2024_Q30",
+      "CS1_2025_Q24",
+      "CS1_2025_Q42",
+      "CS2_2025_Q31",
+      "CS2_2025_Q43",
+      "CS2_2025_Q50",
+      "CS1_2026_Q21",
+      "CS1_2026_Q48",
+      "CS2_2026_Q16",
+      "CS2_2026_Q40"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q47",
+      "CS1_2025_Q42",
+      "CS2_2025_Q43",
+      "CS1_2026_Q21",
+      "CS2_2026_Q40"
+    ]
+  },
+  {
+    "id": "dl_num_rep",
+    "section_id": "dl",
+    "section_name": "Digital Logic",
+    "title": "Number Representation & IEEE 754 Floating Point",
+    "tier": "Tier 1",
+    "allocated_hours": 2.0,
+    "deadline_day": 11,
+    "deadline_date": "2027-01-03",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "IEEE 754 Single Precision Hex <-> Decimal conversion & arithmetic",
+      "Sign-extension in 2's complement (e.g. 4-bit to 8-bit/16-bit)",
+      "Overflow conditions in 2's complement vs Sign-Magnitude",
+      "Cross-radix (base-5, base-7, base-8, base-16) conversions"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "2's Complement & Overflow",
+        "points": [
+          "Range of `n`-bit 2's complement: `[-2^(n-1), 2^(n-1) - 1]`. Sign-extension copies the MSB (sign bit) leftward!",
+          "2's complement overflow happens when two positives sum to negative, or two negatives sum to positive.",
+          "Sign-magnitude `n`-bit range: `[-(2^(n-1)-1), +(2^(n-1)-1)]` (for 8-bit: `-127` to `+127`)."
+        ],
+        "formulas": [
+          "IEEE 754 Single (32-bit): 1 Sign (S), 8 Exp (E, bias=127), 23 Mantissa (M)",
+          "Normalized (1 <= E <= 254): (-1)^S * (1.M)_2 * 2^(E - 127)",
+          "Largest finite single-precision: S=0, E=11111110 (254), M=all 1s (E=255 is Inf/NaN!)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Fast Hex-to-IEEE-754 Decoding",
+        "trick": "Write the top 3 hex digits in binary (12 bits): bit 11 is Sign, bits 10..3 are `E`, and bit 2..0 start `M`. E.g. `0x41400000`: `0100 0001 0100...` -> `S=0, E=10000010 (130 -> exp +3), M=.100 -> 1.5 * 2^3 = 12`!",
+        "trap_warning": "TRAP: In IEEE 754, `E = 255 (11111111)` is NOT a normal number — it represents Infinity (M=0) or NaN (M!=0)!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 9,
+      "m1_count": 6,
+      "m2_count": 3,
+      "total_marks": 12,
+      "avg_marks_per_paper": 2.0,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q13",
+      "CS2_2024_Q14",
+      "CS2_2024_Q49",
+      "CS1_2025_Q25",
+      "CS2_2025_Q49",
+      "CS1_2026_Q22",
+      "CS1_2026_Q36",
+      "CS2_2026_Q28",
+      "CS2_2026_Q34"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q13",
+      "CS2_2024_Q14",
+      "CS2_2024_Q49",
+      "CS1_2025_Q25",
+      "CS2_2025_Q49",
+      "CS1_2026_Q36",
+      "CS2_2026_Q34"
+    ]
+  },
+  {
+    "id": "dl_comb_seq",
+    "section_id": "dl",
+    "section_name": "Digital Logic",
+    "title": "Combinational & Sequential Circuits (MUX, Counters, FSM)",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 12,
+    "deadline_date": "2027-01-04",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "Cascaded MUX / Decoder-to-MUX Boolean evaluation",
+      "Synchronous counter next-state table -> Flip-flop input equations (D/JK/T)",
+      "Ripple counter frequency division (f_out = f_in / 2^n)",
+      "FSM state minimization (partitioning / implication table)"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Combinational & Sequential Rules",
+        "points": [
+          "2:1 MUX with select `S`: `Y = S' I0 + S I1`. Active-high 2:4 Decoder outputs `Di = 1` iff `(A,B)` equals binary `i`.",
+          "D Flip-Flop characteristic equation: `Q+ = D`.",
+          "In an `n`-bit ripple counter, the last flip-flop divides clock frequency by `2^n` (period multiplied by `2^n`).",
+          "FSM minimization: Partition states by `(out0, out1)` first (0-equivalence), then refine until next-state equivalence classes stabilize."
+        ],
+        "formulas": [
+          "n-bit ripple counter clock frequency: f_clk = 2^n / T_last"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "D-FF Equation Shortcut",
+        "trick": "For D flip-flops, `D1 = Q1+` and `D0 = Q0+`. Plug 2–3 rows of the truth table directly into options (A)–(D) to eliminate wrong choices in 20 seconds!",
+        "trap_warning": "TRAP: In `n`-bit ripple counters, `T_last = 2^n * T_clk`, so `f_clk = 2^n / T_last` — watch units (`us` vs `kHz`: `1 / 1 us = 1000 kHz`)."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 8,
+      "m1_count": 2,
+      "m2_count": 6,
+      "total_marks": 14,
+      "avg_marks_per_paper": 2.33,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q28",
+      "CS1_2024_Q64",
+      "CS2_2024_Q50",
+      "CS1_2025_Q59",
+      "CS1_2025_Q60",
+      "CS2_2025_Q34",
+      "CS1_2026_Q37",
+      "CS2_2026_Q59"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q64",
+      "CS1_2025_Q59",
+      "CS2_2025_Q34",
+      "CS1_2026_Q37",
+      "CS2_2026_Q59"
+    ]
+  },
+  {
+    "id": "math_prob",
+    "section_id": "math",
+    "section_name": "Engineering Mathematics",
+    "title": "Probability & Statistics",
+    "tier": "Tier 1",
+    "allocated_hours": 3.5,
+    "deadline_day": 13,
+    "deadline_date": "2027-01-05",
+    "recommended_q_count": 8,
+    "patterns_to_cover": [
+      "Conditional probability & Bayes' theorem (coin/urn/disease)",
+      "Expectation E[X], PDF normalization, Uniform/Normal/Exponential/Binomial",
+      "Independence of events (P(A cap B) = P(A)P(B)) & symmetry arguments",
+      "Continuous interval expectation & uniform splitting"
+    ],
+    "prerequisites": [
+      {
+        "title": "Set Probability Identities",
+        "explanation": "`P(A U B) = P(A) + P(B) - P(A cap B)`, `P(A cap B^c) = P(A) - P(A cap B)`, and `P(A^c cap B^c) = 1 - P(A U B)`. Independence means `P(A cap B) = P(A)P(B)` (different from mutually exclusive!)."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "Distributions & Bayes",
+        "points": [
+          "Bayes' Theorem: `P(H_i | E) = P(E | H_i) P(H_i) / sum_j P(E | H_j) P(H_j)`.",
+          "PDF normalization: `integral_{-inf}^{+inf} f(x) dx = 1`, `E[X] = integral x f(x) dx`.",
+          "Normal PDF: `f(x) = (1 / (sigma * sqrt(2*pi))) * exp(-(x - mu)^2 / (2*sigma^2))`. Notice `exp(-x^2 / 18)` has `2*sigma^2 = 18 => sigma = 3`, matching `1/(3*sqrt(2*pi))`!",
+          "Binomial `B(n, p)`: `P(X = k) = C(n, k) p^k (1-p)^(n-k)`, `E[X] = np`, `Var(X) = np(1-p)`."
+        ],
+        "formulas": [
+          "E[aX + bY] = aE[X] + bE[Y] ALWAYS (even if X, Y are dependent!)",
+          "E[XY] = E[X]E[Y] ONLY when X, Y are uncorrelated/independent"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Disjoint-Index Independence Trick",
+        "trick": "In `CS2_2026_Q63`, `E2` depends ONLY on tosses `{1,2,3,5}` and `E1` on `{2,4,6}` — only toss #2 overlaps! Check symmetry: in `E2`, toss #2 is symmetric with `{1,3,5}`, so `P(toss 2 is H | E2) = 2/4 = 1/2`!",
+        "trap_warning": "TRAP: Never assume `E[XY] = E[X]E[Y]` when variables are dependent (see `CS2_2024_Q44`: `X=Y in [0,1]` gives `E[X^2] > E[X]^2`, whereas `Y=1-X` gives `E[XY] < E[X]E[Y]`)."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 14,
+      "m1_count": 6,
+      "m2_count": 8,
+      "total_marks": 22,
+      "avg_marks_per_paper": 3.67,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q14",
+      "CS1_2024_Q27",
+      "CS1_2024_Q63",
+      "CS2_2024_Q18",
+      "CS2_2024_Q44",
+      "CS1_2025_Q32",
+      "CS1_2025_Q56",
+      "CS1_2025_Q58",
+      "CS2_2025_Q64",
+      "CS2_2025_Q65",
+      "CS1_2026_Q11",
+      "CS1_2026_Q58",
+      "CS2_2026_Q14",
+      "CS2_2026_Q63"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q27",
+      "CS1_2024_Q63",
+      "CS1_2025_Q32",
+      "CS1_2025_Q58",
+      "CS2_2025_Q65",
+      "CS1_2026_Q58",
+      "CS2_2026_Q63"
+    ]
+  },
+  {
+    "id": "math_linalg",
+    "section_id": "math",
+    "section_name": "Engineering Mathematics",
+    "title": "Linear Algebra (Matrices, Systems, Eigenvalues, LU)",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 7,
+    "deadline_date": "2026-12-30",
+    "recommended_q_count": 7,
+    "patterns_to_cover": [
+      "Eigenvalues/eigenvectors & matrix powers A^k",
+      "Rank-Nullity Theorem & homogeneous system Ax = 0",
+      "Consistency of Ax = b (unique, infinite, no solution)",
+      "Determinant scaling det(cA) = c^n det(A) & row-swap properties",
+      "LU decomposition properties"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Core Matrix & Eigenvalue Theorems",
+        "points": [
+          "Sum of eigenvalues = `trace(A)`; Product of eigenvalues = `det(A)`.",
+          "If `lambda` is an eigenvalue of `A`, then `lambda^k` is an eigenvalue of `A^k`.",
+          "Rank-Nullity: `rank(A) + nullity(A) = m` (number of columns of `n x m` matrix `A`). Since `rank(A) <= min(n, m)`, for `m > n`, `nullity(A) >= m - n`!",
+          "For `n x n` matrix: `det(cA) = c^n det(A)`. Swapping two rows negates `det(A)` and preserves invertibility (but can break symmetry!)."
+        ],
+        "formulas": [
+          "det(cA) = c^n * det(A) for n x n matrix",
+          "Consistent Ax=b: rank(A) == rank([A|b]); Unique iff rank == n; Infinite iff rank < n"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Compute A^2 First for Matrix Powers!",
+        "trick": "Whenever GATE asks for `A^8` or `A^13` of a `2x2` matrix, compute `A^2` immediately — it almost always simplifies to `c * I`! E.g. `[[1,1],[1,-1]]^2 = 2I`, `[[1,2],[2,-1]]^2 = 5I`!",
+        "trap_warning": "TRAP: For `det(2A)` on a `4x4` matrix, multiply `det(A)` by `2^4 = 16`, NOT by `2`!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 12,
+      "m1_count": 7,
+      "m2_count": 5,
+      "total_marks": 17,
+      "avg_marks_per_paper": 2.83,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q12",
+      "CS1_2024_Q49",
+      "CS2_2024_Q47",
+      "CS1_2025_Q23",
+      "CS1_2025_Q41",
+      "CS2_2025_Q11",
+      "CS2_2025_Q14",
+      "CS2_2025_Q44",
+      "CS1_2026_Q13",
+      "CS1_2026_Q20",
+      "CS2_2026_Q31",
+      "CS2_2026_Q62"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q12",
+      "CS1_2024_Q49",
+      "CS1_2025_Q41",
+      "CS2_2025_Q11",
+      "CS1_2026_Q20",
+      "CS2_2026_Q31",
+      "CS2_2026_Q62"
+    ]
+  },
+  {
+    "id": "math_calc",
+    "section_id": "math",
+    "section_name": "Engineering Mathematics",
+    "title": "Calculus (Limits, Continuity, Differentiability, Integrals)",
+    "tier": "Tier 1",
+    "allocated_hours": 2.0,
+    "deadline_day": 14,
+    "deadline_date": "2027-01-06",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "Piecewise continuity & differentiability at boundary points",
+      "Definite integral symmetry f(a+b-x) & odd/even functions",
+      "Counting discontinuities of piecewise / digit-based functions",
+      "Maxima/minima & differentiability of |x| expressions"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Calculus Shortcuts",
+        "points": [
+          "Differentiability at `x = c` requires BOTH Continuity (`LHL = RHL = f(c)`) AND equal finite derivatives (`LHD = RHD`).",
+          "King's Property of Definite Integrals: `int_a^b f(x) dx = int_a^b f(a + b - x) dx`.",
+          "On symmetric interval `[-a, a]`: integral of any odd function (`-ax`) is `0`, and integral of even function (`3x^2 + 1`) is `2 * int_0^a`."
+        ],
+        "formulas": [
+          "Integration by parts: int t ln(t) dt = (t^2 / 2) ln(t) - t^2 / 4",
+          "int_{-1}^{1} (3x^2 - ax + 1) dx = 2*(1 + 1) - 0 = 4 (independent of a!)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "King's Property Instant Cancel",
+        "trick": "When given `f(x) = 1 - f(2 - x)` for `int_0^2 f(x) dx`, apply `I = int_0^2 f(2-x) dx` and add: `2I = int_0^2 1 dx = 2 => I = 1` in 5 seconds!",
+        "trap_warning": "TRAP: In `lim_{x->0+} c1 e^x - c2 ln(1/x)`, `ln(1/x) -> +inf`, so `c2` MUST be `0` for a finite limit!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 8,
+      "m1_count": 6,
+      "m2_count": 2,
+      "total_marks": 10,
+      "avg_marks_per_paper": 1.67,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q11",
+      "CS2_2024_Q16",
+      "CS1_2025_Q31",
+      "CS2_2025_Q12",
+      "CS1_2026_Q32",
+      "CS1_2026_Q46",
+      "CS2_2026_Q27",
+      "CS2_2026_Q64"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q11",
+      "CS2_2024_Q16",
+      "CS1_2025_Q31",
+      "CS1_2026_Q32",
+      "CS2_2026_Q64"
+    ]
+  },
+  {
+    "id": "math_graphs",
+    "section_id": "math",
+    "section_name": "Engineering Mathematics",
+    "title": "Graph Theory (Coloring, Matching, Spanning Trees, Vertex Cover)",
+    "tier": "Tier 1",
+    "allocated_hours": 2.0,
+    "deadline_day": 32,
+    "deadline_date": "2027-01-24",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "Chromatic number & 2-colorability (bipartite <=> no odd cycles)",
+      "Chromatic bounds: independent set >= n/k, edges >= k(k-1)/2",
+      "Cayley's formula (n^(n-2)) & spanning tree intersection / Jaccard",
+      "Counting matchings in paths/trees & vertex cover bounds"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Graph Coloring, Trees & Matchings",
+        "points": [
+          "A graph is 2-colorable (bipartite) IFF it has NO odd-length cycles; tested via BFS/DFS in `Theta(|V| + |E|)`.",
+          "If chromatic number `chi(G) = k`: at least 1 edge must exist between every pair of the `k` color classes (else you could merge two colors!), so `|E| >= k(k-1)/2`; by Pigeonhole Principle, the largest color class (an independent set) has size `>= ceil(n/k)`.",
+          "Every spanning tree of `K_n` has `n - 1` edges. For `n >= 4`, `K_n` has two edge-disjoint spanning trees (so min intersection = 0!)."
+        ],
+        "formulas": [
+          "Cayley's formula: labeled spanning trees of K_n = n^(n-2)",
+          "Matchings in path P_n (n vertices): M(n) = M(n-1) + M(n-2) with M(0)=1, M(1)=1 (Fibonacci!)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Degree >= k + 1 Forces Vertex into Min Vertex Cover",
+        "trick": "If `deg(v) >= k + 1` and `v` is NOT in a vertex cover `S`, then ALL `>= k + 1` neighbors of `v` MUST be in `S`, contradicting `|S| = k`!",
+        "trap_warning": "TRAP: `chi(G) = k` does NOT require `G` to contain a `K_k` clique (e.g. `C_5` has `chi=3` with no `K_3`, and Mycielski graphs have `chi=k` with no triangles!)."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 8,
+      "m1_count": 2,
+      "m2_count": 6,
+      "total_marks": 14,
+      "avg_marks_per_paper": 2.33,
+      "papers_appeared": 4
+    },
+    "pyq_ids": [
+      "CS1_2024_Q34",
+      "CS1_2024_Q51",
+      "CS2_2024_Q17",
+      "CS2_2024_Q60",
+      "CS1_2026_Q47",
+      "CS1_2026_Q55",
+      "CS1_2026_Q57",
+      "CS2_2026_Q36"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q34",
+      "CS2_2024_Q60",
+      "CS1_2026_Q47",
+      "CS1_2026_Q57",
+      "CS2_2026_Q36"
+    ]
+  },
+  {
+    "id": "math_sets_rel_groups",
+    "section_id": "math",
+    "section_name": "Engineering Mathematics",
+    "title": "Sets, Relations, Posets, Lattices & Groups",
+    "tier": "Tier 2",
+    "allocated_hours": 2.0,
+    "deadline_day": 32,
+    "deadline_date": "2027-01-24",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "Counting linear extensions (total orders) of a Poset",
+      "Self-inverse elements in product groups Z_a x Z_b x Z_c",
+      "Monoid vs Group axioms on function spaces & custom operators",
+      "Equivalence / Partial Order / Lattice verification & composition injectivity/surjectivity"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Relations, Posets & Algebraic Structures",
+        "points": [
+          "Composition `f(g(x))`: if `f o g` is onto, then `f` MUST be onto (`g` need not be onto or 1-1). If `f o g` is 1-1, then `g` MUST be 1-1.",
+          "Monoid: closure + associativity + identity element. Group: Monoid + inverse for EVERY element.",
+          "In `(Z_n, +_n)`, `x` is its own inverse iff `2x = 0 (mod n)` (`x = 0` always; plus `x = n/2` if `n` is even!)."
+        ],
+        "formulas": [
+          "Self-inverses in Z_n: 1 if n is odd, 2 if n is even",
+          "Self-inverses in Z_a x Z_b x Z_c = count(Z_a) * count(Z_b) * count(Z_c)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Count Total Orders via Hasse Diagram",
+        "trick": "Draw the Hasse diagram of `P` and count topological sortings! For 4 elements, simply list valid placements of the unconstrained element.",
+        "trap_warning": "TRAP: In `Z_2 x Z_3 x Z_4`, `Z_3` has only 1 self-inverse (`0`), while `Z_2` and `Z_4` each have 2 -> `2 * 1 * 2 = 4`!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 8,
+      "m1_count": 4,
+      "m2_count": 4,
+      "total_marks": 12,
+      "avg_marks_per_paper": 2.0,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS1_2024_Q32",
+      "CS1_2024_Q52",
+      "CS2_2024_Q34",
+      "CS2_2024_Q63",
+      "CS1_2025_Q17",
+      "CS1_2025_Q49",
+      "CS2_2025_Q42",
+      "CS2_2026_Q26"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q34",
+      "CS2_2024_Q63",
+      "CS1_2025_Q17",
+      "CS2_2026_Q26"
+    ]
+  },
+  {
+    "id": "math_logic",
+    "section_id": "math",
+    "section_name": "Engineering Mathematics",
+    "title": "Propositional & First-Order Logic",
+    "tier": "Tier 2",
+    "allocated_hours": 1.5,
+    "deadline_day": 33,
+    "deadline_date": "2027-01-25",
+    "recommended_q_count": 4,
+    "patterns_to_cover": [
+      "English sentence -> Propositional logic implication (contrapositive traps)",
+      "First-order logic 'exactly one' / 'everyone except self' quantifiers",
+      "Mathematical induction predicate tautology"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Translating Quantifiers Cleanly",
+        "points": [
+          "'A cannot happen when B happens' means `B -> not A` (equivalently `A -> not B`).",
+          "'Everyone `x` has exactly one `y` with `R(y, x)`': `forall x exists y [ R(y,x) AND forall z (z != y -> not R(z,x)) ]`, or equivalently `not exists z (z != y AND R(z,x))`.",
+          "'There is a person `y` who knows nobody else and everyone else knows `y`': `exists y forall x ((x != y) -> (M(x,y) AND not M(y,x)))`."
+        ],
+        "formulas": [
+          "p -> q  <=>  ~p OR q  <=>  ~q -> ~p"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Test Quantifier Order with a 2-Person World",
+        "trick": "Never guess `exists y forall x` vs `forall y exists x`! Pick a 2-element domain `{Alice, Bob}` where Alice is the celebrity and check which formula holds.",
+        "trap_warning": "TRAP: In `forall x`, don't forget `x != y` when the statement says 'anyone ELSE'!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 4,
+      "m1_count": 3,
+      "m2_count": 1,
+      "total_marks": 5,
+      "avg_marks_per_paper": 0.83,
+      "papers_appeared": 4
+    },
+    "pyq_ids": [
+      "CS2_2024_Q12",
+      "CS1_2025_Q48",
+      "CS2_2025_Q15",
+      "CS2_2026_Q11"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q12",
+      "CS1_2025_Q48",
+      "CS2_2026_Q11"
+    ]
+  },
+  {
+    "id": "math_comb",
+    "section_id": "math",
+    "section_name": "Engineering Mathematics",
+    "title": "Combinatorics, Linear Recurrences & Parity Counting",
+    "tier": "Tier 2",
+    "allocated_hours": 1.5,
+    "deadline_day": 33,
+    "deadline_date": "2027-01-25",
+    "recommended_q_count": 3,
+    "patterns_to_cover": [
+      "Characteristic equation of homogeneous linear recurrences",
+      "Complementary counting for strings with consecutive repeats",
+      "Parity-constrained binary matrices (degrees of freedom trick)"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Counting & Characteristic Equations",
+        "points": [
+          "For `T(n) = c1 T(n-1) + c2 T(n-2)`, solve `r^2 - c1 r - c2 = 0`. Distinct roots `r1, r2` give `A r1^n + B r2^n`; repeated root `r` gives `(A + Bn) r^n`.",
+          "In a `4x4` `{0,1}` matrix with even row & column sums, the top-left `3x3` entries are completely free (`2^9 = 512`), and the 4th column, 4th row, and corner `(4,4)` are uniquely forced by parity!"
+        ],
+        "formulas": [
+          "Complement counting: Total - Bad = 3^5 - 3 * 2^4 = 243 - 48 = 195"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Degrees-of-Freedom Shortcut for Parity Grids",
+        "trick": "For an `n x n` binary matrix with even row & column sums, answer is ALWAYS `2^((n-1)^2)` because the `(n-1) x (n-1)` submatrix fixes everything else!",
+        "trap_warning": "TRAP: In `T(n) = 5T(n-1) - 6T(n-2)`, check initial conditions `T(0)=1, T(1)=2`! Wait: `r=2, 3` gives `A 2^n + B 3^n`. Plugging `n=0,1`: `A+B=1, 2A+3B=2` => `B=0, A=1`!! So `T(n) = 2^n = Theta(2^n)`, NOT `Theta(3^n)`!!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 3,
+      "m1_count": 3,
+      "m2_count": 0,
+      "total_marks": 3,
+      "avg_marks_per_paper": 0.5,
+      "papers_appeared": 3
+    },
+    "pyq_ids": [
+      "CS2_2024_Q15",
+      "CS1_2025_Q30",
+      "CS1_2026_Q12"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q15",
+      "CS1_2025_Q30",
+      "CS1_2026_Q12"
+    ]
+  },
+  {
+    "id": "ga_quant",
+    "section_id": "ga",
+    "section_name": "General Aptitude",
+    "title": "Quantitative Aptitude (Algebra, Geometry, Counting, Stats)",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 14,
+    "deadline_date": "2027-01-06",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "Logarithms, ratios, percentages & profit/loss shortcuts",
+      "Combinations with repetition (stars & bars) & knockout games",
+      "Similar triangles, cylinder/cube geometry & area ratios",
+      "Mean/median corrections & Venn diagrams"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "High-Speed Quant Formulas",
+        "points": [
+          "Selling two items at SAME selling price, one at `x%` profit and one at `x%` loss, ALWAYS gives a net loss of `(x/10)^2 %`.",
+          "Stars and Bars: choosing `r` items from `n` distinct types with unlimited repeats (order doesn't matter) = `C(n + r - 1, r)`.",
+          "Knockout tournament with `N` players and no ties ALWAYS needs `N - 1` matches (since `N - 1` losers must be eliminated)."
+        ],
+        "formulas": [
+          "Equal SP at +x% and -x% -> Net Loss = (x^2 / 100)%",
+          "Cylinder formed by joining longer edges of L x W sheet: circumference = W, height = L"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Plug Smart Numbers on Algebra & Geometry",
+        "trick": "When an algebraic identity holds for all `x, y` or geometric figure is 'representative', pick simple numbers (`x=2, y=1` or unit side lengths) to verify in 20 seconds.",
+        "trap_warning": "TRAP: In average correction (`CS1_2025_Q03`), `delta_avg * N = correct - wrong`, so `0.6 * N = 42 - 24 = 18 => N = 30`."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 24,
+      "m1_count": 15,
+      "m2_count": 9,
+      "total_marks": 33,
+      "avg_marks_per_paper": 5.5,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q02",
+      "CS1_2024_Q03",
+      "CS1_2024_Q04",
+      "CS1_2024_Q05",
+      "CS1_2024_Q07",
+      "CS2_2024_Q02",
+      "CS2_2024_Q03",
+      "CS2_2024_Q04",
+      "CS2_2024_Q05",
+      "CS2_2024_Q07",
+      "CS1_2025_Q03",
+      "CS1_2025_Q07",
+      "CS1_2025_Q08",
+      "CS1_2025_Q10",
+      "CS2_2025_Q03",
+      "CS2_2025_Q05",
+      "CS2_2025_Q09",
+      "CS1_2026_Q03",
+      "CS1_2026_Q04",
+      "CS1_2026_Q08",
+      "CS1_2026_Q10",
+      "CS2_2026_Q03",
+      "CS2_2026_Q04",
+      "CS2_2026_Q10"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q04",
+      "CS1_2024_Q05",
+      "CS1_2025_Q03",
+      "CS1_2025_Q10"
+    ]
+  },
+  {
+    "id": "ga_analytical",
+    "section_id": "ga",
+    "section_name": "General Aptitude",
+    "title": "Analytical, Data Interpretation & Spatial Reasoning",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 28,
+    "deadline_date": "2027-01-20",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "Pie chart / Table data interpretation & percentage change",
+      "Paper folding, line symmetry & 3D orthogonal views",
+      "Grid / Minesweeper-style constraint deduction",
+      "Blood relations, directions & minimal spanning tree river puzzles"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Spatial & DI Precision",
+        "points": [
+          "Percentage increase from `A` to `B` = `((B - A) / A) * 100` (always divide by the OLD baseline `A`, not `B` and not `100`!).",
+          "Cube cuts: 3 orthogonal plane cuts divide a cube into `2 * 2 * 2 = 8` equal pieces.",
+          "Connecting `k` land zones separated by rivers with minimum bridges = spanning tree (`k - 1` bridges!)."
+        ],
+        "formulas": [
+          "Minimum bridges to connect k zones = k - 1 (spanning tree)",
+          "Paper fold along symmetry axis halves length each fold -> 3 folds of 20x8 perpendicular to long edge: 20 -> 10 -> 5 -> 2.5 cm!"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Eliminate 3D Views by Checking One Corner",
+        "trick": "In 3D front/top view questions (`CS1_2026_Q07`), don't visualize the whole solid — pick one distinct corner/step height and check which options violate the front or top silhouette!",
+        "trap_warning": "TRAP: In percentage increase of renewable share (`2007: 40%` -> `2023: 65%`), the increase is `25` percentage points, which is `(25/40)*100 = 62.5%`, NOT `25%`!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 20,
+      "m1_count": 5,
+      "m2_count": 15,
+      "total_marks": 35,
+      "avg_marks_per_paper": 5.83,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q08",
+      "CS1_2024_Q09",
+      "CS1_2024_Q10",
+      "CS2_2024_Q08",
+      "CS2_2024_Q09",
+      "CS2_2024_Q10",
+      "CS1_2025_Q04",
+      "CS1_2025_Q05",
+      "CS1_2025_Q09",
+      "CS2_2025_Q04",
+      "CS2_2025_Q07",
+      "CS2_2025_Q08",
+      "CS2_2025_Q10",
+      "CS1_2026_Q02",
+      "CS1_2026_Q07",
+      "CS1_2026_Q09",
+      "CS2_2026_Q02",
+      "CS2_2026_Q07",
+      "CS2_2026_Q08",
+      "CS2_2026_Q09"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q08",
+      "CS1_2024_Q10",
+      "CS2_2024_Q10",
+      "CS2_2025_Q10"
+    ]
+  },
+  {
+    "id": "ga_verbal",
+    "section_id": "ga",
+    "section_name": "General Aptitude",
+    "title": "Verbal Aptitude (Grammar, Analogies, Inference, Logic)",
+    "tier": "Tier 1",
+    "allocated_hours": 2.0,
+    "deadline_day": 33,
+    "deadline_date": "2027-01-25",
+    "recommended_q_count": 4,
+    "patterns_to_cover": [
+      "Intensity/meaning analogies (A : B :: C : D)",
+      "Articles (a/an/the by SOUND, e.g. 'a university', 'an honorable'), prepositions & idioms",
+      "Sentence sequencing & passage-based strict logical inference",
+      "Conditional implication ('When P, Q' -> contrapositive 'not Q -> not P')"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Verbal Rules",
+        "points": [
+          "Indefinite article `a` vs `an` depends on PRONUNCIATION, not spelling: `a university` ('yoo' consonant sound), `an honorable man` (silent 'h', vowel sound).",
+          "In inference questions ('Based ONLY on the passage...'), reject options that bring outside assumptions or reverse `P -> Q` into `Q -> P`.",
+          "Counterfactual `'Even if I had known X, I would not have Y'` implies `'I did not know X'`!"
+        ],
+        "formulas": []
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Pronunciation Check + Strict Text Match",
+        "trick": "Read `a/an` blanks aloud mentally (`yoo-niversity` -> `a`, `on-orable` -> `an`). For reading comprehension, match exact words and reject any unsupported leap.",
+        "trap_warning": "TRAP: `'When P, Q'` (`P -> Q`) guarantees `'not Q -> not P'` (contrapositive), NOT `'Q -> P'` (converse) or `'not P -> not Q'` (inverse)!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 16,
+      "m1_count": 10,
+      "m2_count": 6,
+      "total_marks": 22,
+      "avg_marks_per_paper": 3.67,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q01",
+      "CS1_2024_Q06",
+      "CS2_2024_Q01",
+      "CS2_2024_Q06",
+      "CS1_2025_Q01",
+      "CS1_2025_Q02",
+      "CS1_2025_Q06",
+      "CS2_2025_Q01",
+      "CS2_2025_Q02",
+      "CS2_2025_Q06",
+      "CS1_2026_Q01",
+      "CS1_2026_Q05",
+      "CS1_2026_Q06",
+      "CS2_2026_Q01",
+      "CS2_2026_Q05",
+      "CS2_2026_Q06"
+    ],
+    "solved_ids": [
+      "CS1_2025_Q01",
+      "CS1_2026_Q05",
+      "CS2_2025_Q06"
+    ]
+  },
+  {
+    "id": "os_proc_sched",
+    "section_id": "os",
+    "section_name": "Operating Systems",
+    "title": "Processes, Threads, fork() & CPU Scheduling",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 15,
+    "deadline_date": "2027-01-07",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "fork() + wait() + continue/break process tree counting",
+      "Thread vs Process shared vs private resources (stack/registers vs heap/FD table)",
+      "Process state transitions & ready-queue entry counting on I/O",
+      "SRTF, SJF, FCFS & multi-processor priority scheduling Gantt charts"
+    ],
+    "prerequisites": [
+      {
+        "title": "Process Memory vs Thread Sharing",
+        "explanation": "Threads of the SAME process share Code, Data/Global variables, Heap, and Open File Descriptor Table. Each thread has its OWN Stack, Registers, Program Counter (PC), and Thread ID."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "fork() & Process States",
+        "points": [
+          "`fork()` returns `0` to the newly created child and `child_PID (> 0)` to the parent.",
+          "`n` unconditional sequential `fork()` calls create `2^n` total processes (`2^n - 1` children).",
+          "Process transitions: Running->Ready (preemption/timer), Running->Waiting (I/O or blocking syscall), Waiting->Ready (I/O done), Ready->Running (dispatch). Ready->Waiting and Waiting->Running NEVER happen directly!"
+        ],
+        "formulas": [
+          "Turnaround Time (TAT) = Completion Time - Arrival Time",
+          "Waiting Time (WT) = TAT - CPU Burst Time"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Chain vs Tree fork() Pattern",
+        "trick": "In `for(i=0;i<3;i++) { if(fork()==0) continue; break; }`, the parent breaks immediately so ONLY the child continues the loop -> forms a linear CHAIN of `3 + 1 = 4` processes (NOT `2^3 = 8`!).",
+        "trap_warning": "TRAP: In `while(x > 0) { fork(); printf(...); wait(NULL); x--; }`, `printf` runs inside EVERY iteration by ALL existing processes (`2 + 4 + 8 = 14`), whereas if `printf` is AFTER the loop, it runs once per final leaf process!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 11,
+      "m1_count": 6,
+      "m2_count": 5,
+      "total_marks": 16,
+      "avg_marks_per_paper": 2.67,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q24",
+      "CS1_2024_Q25",
+      "CS1_2024_Q57",
+      "CS2_2024_Q25",
+      "CS2_2024_Q37",
+      "CS1_2025_Q29",
+      "CS1_2025_Q38",
+      "CS2_2025_Q26",
+      "CS1_2026_Q63",
+      "CS1_2026_Q64",
+      "CS2_2026_Q23"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q24",
+      "CS1_2024_Q57",
+      "CS2_2024_Q37",
+      "CS1_2025_Q38",
+      "CS1_2026_Q63"
+    ]
+  },
+  {
+    "id": "os_sync_deadlock",
+    "section_id": "os",
+    "section_name": "Operating Systems",
+    "title": "Synchronization, Semaphores & Deadlocks",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 16,
+    "deadline_date": "2027-01-08",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "Concurrent thread interleavings on shared variables (atomic statements)",
+      "Binary semaphore trace & deadlock / print-pattern possibilities",
+      "Resource Allocation Graph (RAG) cycle & aborting minimum processes",
+      "Deadlock-free minimum resource formula: sum(max_i - 1) + 1"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Semaphores & Deadlocks",
+        "points": [
+          "`Wait(S)` (P): `while(S <= 0) block; S--;`. `Signal(S)` (V): `S++` and wake one blocked process.",
+          "Banker's Algorithm is Deadlock AVOIDANCE (safe state check), NOT deadlock prevention (which breaks one of the 4 Coffman conditions: Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait).",
+          "In a single-instance RAG, a cycle is BOTH necessary and sufficient for deadlock. Edge `R -> P` = `R` assigned to `P`; `P -> R` = `P` waiting for `R`."
+        ],
+        "formulas": [
+          "Min resources for deadlock-freedom with N processes needing Max_i each: R >= sum_{i=1..N}(Max_i - 1) + 1",
+          "If all N processes need at most M instances: R_min = N*(M - 1) + 1"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Worst-Case Deadlock Formula",
+        "trick": "Give every process `Max - 1` resources (`5 * (2 - 1) = 5`) so everyone is stuck 1 short, then add `+ 1` (`5 + 1 = 6`) so at least one process can finish and release!",
+        "trap_warning": "TRAP: In `RAG` abort questions, aborting a process inside ONE cycle might leave another cycle intact — check ALL cycles (e.g., `P1->R2->P2->R3->P3->R1->P1` AND `P2->R4->P4->R2->P2` share `P2`, so aborting `P2` breaks BOTH!)."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 6,
+      "m1_count": 2,
+      "m2_count": 4,
+      "total_marks": 10,
+      "avg_marks_per_paper": 1.67,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS1_2024_Q40",
+      "CS2_2024_Q46",
+      "CS2_2025_Q48",
+      "CS1_2026_Q29",
+      "CS1_2026_Q35",
+      "CS2_2026_Q51"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q40",
+      "CS2_2024_Q46",
+      "CS2_2025_Q48",
+      "CS1_2026_Q35"
+    ]
+  },
+  {
+    "id": "os_mem_fs",
+    "section_id": "os",
+    "section_name": "Operating Systems",
+    "title": "Memory Management, Virtual Memory, Paging & File Systems",
+    "tier": "Tier 1",
+    "allocated_hours": 5.0,
+    "deadline_day": 19,
+    "deadline_date": "2027-01-11",
+    "recommended_q_count": 8,
+    "patterns_to_cover": [
+      "Virtual -> Physical address translation & Page Table entry count",
+      "Multi-level (2-level) hierarchical page table size & index bit split",
+      "TLB reach, TLB size & TLB/Page-Table/Cache valid event sequences",
+      "Page replacement (Optimal, Lookahead-k Optimal, LRU, FIFO)",
+      "Contiguous allocation (Best-Fit / First-Fit) & Linked file allocation fragmentation",
+      "Hard disk geometry (cylinders, RPM, seek + rotational latency + transfer)"
+    ],
+    "prerequisites": [
+      {
+        "title": "Powers of 2 & Disk Units",
+        "explanation": "`1K = 2^10 = 1024`, `1M = 2^20`, `1G = 2^30`. Address bits for `2^k` bytes = `k` bits. Disk RPM -> rotation time `T_rot = 60,000 ms / RPM`, average rotational latency = `T_rot / 2`."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "Paging, Multi-Level PT & TLB",
+        "points": [
+          "With `V`-bit virtual address and `2^p` page size: `VPN = V - p` bits, max page table entries = `2^(V - p)`.",
+          "In 2-level paging: entries fitting in one inner page table page = `Page_Size / PTE_Size = 2^k` => inner PT index = `k` bits, outer index `b = VPN - k` bits.",
+          "TLB Reach = `(# of TLB entries) * Page_Size`.",
+          "Physical cache with eviction invalidation: a TLB hit CANNOT be a Page Table miss (since TLB caches valid PTEs), and a Page Table miss (page fault -> not in RAM) CANNOT be a Cache hit!"
+        ],
+        "formulas": [
+          "Physical Address = Frame_Number * Page_Size + Offset",
+          "Disk Capacity = Cylinders * Surfaces * Sectors/Track * Bytes/Sector",
+          "Random sector read time = Seek Time + (0.5 * Rotation Time) + (Rotation Time / Sectors_per_track)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "2-Level Page Table Min/Max Page Count",
+        "trick": "Outer directory = 1 page. Min inner PT pages = `ceil(active_pages / PTEs_per_page)` (all active pages packed contiguously). Max inner PT pages = `min(active_pages, total_outer_entries)` (spread 1 per inner page)!",
+        "trap_warning": "TRAP: In `Best-Fit` memory allocation, NEVER pick the first hole or largest hole — pick the SMALLEST hole `>= request`!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 15,
+      "m1_count": 2,
+      "m2_count": 13,
+      "total_marks": 28,
+      "avg_marks_per_paper": 4.67,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q54",
+      "CS1_2024_Q62",
+      "CS2_2024_Q24",
+      "CS2_2024_Q53",
+      "CS2_2024_Q64",
+      "CS1_2025_Q14",
+      "CS1_2025_Q51",
+      "CS1_2025_Q54",
+      "CS2_2025_Q47",
+      "CS2_2025_Q58",
+      "CS1_2026_Q54",
+      "CS1_2026_Q59",
+      "CS2_2026_Q53",
+      "CS2_2026_Q54",
+      "CS2_2026_Q55"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q62",
+      "CS2_2024_Q64",
+      "CS1_2025_Q54",
+      "CS2_2025_Q58",
+      "CS1_2026_Q54",
+      "CS1_2026_Q59",
+      "CS2_2026_Q54",
+      "CS2_2026_Q55"
+    ]
+  },
+  {
+    "id": "dbms_er_rel",
+    "section_id": "dbms",
+    "section_name": "Databases",
+    "title": "ER Model, Relational Algebra, Tuple Calculus & SQL",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 20,
+    "deadline_date": "2027-01-12",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "SQL nested IN / EXISTS / COUNT / NATURAL JOIN queries",
+      "Relational Algebra join + selection tuple counting",
+      "Tuple Relational Calculus (TRC) <-> Relational Algebra equivalence",
+      "ER model weak entity total participation & 3-schema architecture"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "SQL, RA & TRC Core Rules",
+        "points": [
+          "Weak entity set MUST have total participation (double line) in its identifying relationship.",
+          "`NATURAL JOIN` automatically equates ALL same-named columns across both tables (`Students` and `Enrolled` share `rollno`).",
+          "In TRC `{t.a | P(t)}`, every free tuple variable must have its domain specified (`p in players`), and join attributes must match explicitly (`p.tid = t.tid`).",
+          "Finding 'at least 3 occurrences' in pure RA without aggregation (`COUNT`) needs 2 self-cross-products (`R x R x R` with `p1.pid != p2.pid`, etc.)."
+        ],
+        "formulas": [
+          "Three-schema architecture: External (Views) -> Logical/Conceptual (Relations) -> Physical (File org & indexes)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Trace SQL from Inside Out",
+        "trick": "Evaluate the inner subquery (`SELECT M.pid ...`) first to get a tiny set of IDs (`{1, 3}`), then filter the outer table!",
+        "trap_warning": "TRAP: Standard SQL has `EXISTS` and `COUNT(*)`, NOT `SIZEOF(...)`! Also watch out for TRC options that forget the join equality `p.tid = t.tid` (which turns into a cross-product!)."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 9,
+      "m1_count": 4,
+      "m2_count": 5,
+      "total_marks": 14,
+      "avg_marks_per_paper": 2.33,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q20",
+      "CS1_2024_Q35",
+      "CS2_2024_Q20",
+      "CS2_2024_Q45",
+      "CS1_2025_Q39",
+      "CS1_2025_Q55",
+      "CS2_2025_Q54",
+      "CS1_2026_Q43",
+      "CS2_2026_Q15"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q35",
+      "CS2_2024_Q45",
+      "CS1_2025_Q55",
+      "CS1_2026_Q43"
+    ]
+  },
+  {
+    "id": "dbms_norm",
+    "section_id": "dbms",
+    "section_name": "Databases",
+    "title": "Functional Dependencies, Candidate Keys & Normal Forms",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 21,
+    "deadline_date": "2027-01-13",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "Finding Candidate Keys & counting total Superkeys",
+      "Testing 1NF, 2NF, 3NF, BCNF on given schemas + FDs",
+      "Armstrong's Axioms & deriving Union/Pseudotransitivity",
+      "Lossless-join & dependency-preservation decomposition theorems"
+    ],
+    "prerequisites": [
+      {
+        "title": "Attribute Closure X+",
+        "explanation": "Start with `X`. Repeatedly scan FDs `L -> R`: if `L subseteq X+`, add `R` to `X+`. `K` is a superkey iff `K+` = all attributes; `K` is a candidate key iff minimal superkey."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "Normal Form Checklist (Check Every FD X -> Y)",
+        "points": [
+          "Prime attribute = appears in AT LEAST ONE candidate key.",
+          "2NF: No non-prime attribute is partially dependent on a candidate key.",
+          "3NF: For every non-trivial FD `X -> A`, EITHER `X` is a superkey OR `A` is a prime attribute.",
+          "BCNF: For every non-trivial FD `X -> A`, `X` MUST be a superkey.",
+          "Lossless & Dependency Preservation: 3NF is ALWAYS achievable with both lossless join AND dependency preservation. BCNF guarantees lossless join, NOT always dependency preservation!"
+        ],
+        "formulas": [
+          "Superkey count with two CKs K1, K2 on n attributes: 2^(n-|K1|) + 2^(n-|K2|) - 2^(n-|K1 U K2|)",
+          "Useful FDs (X!=0, Y!=0, X cap Y = 0) on n attrs = 3^n - 2*(2^n) + 1"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Inclusion-Exclusion for Superkeys",
+        "trick": "Never list superkeys by hand! Use `|S(K1) U S(K2)| = 2^(n-|K1|) + 2^(n-|K2|) - 2^(n-|K1 U K2|)`! For `R(A,B,C,D)` with CKs `AB` and `AC`: `2^2 + 2^2 - 2^1 = 4 + 4 - 2 = 6`!",
+        "trap_warning": "TRAP: In `R(A,B,C,D)` with `{A->D, A->B, C->A}`, `C+ = ABCD` so `C` is the ONLY candidate key! Then `A -> D` has non-superkey LHS `A` AND non-prime RHS `D`, violating BOTH 3NF and BCNF!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 9,
+      "m1_count": 3,
+      "m2_count": 6,
+      "total_marks": 15,
+      "avg_marks_per_paper": 2.5,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q22",
+      "CS1_2024_Q44",
+      "CS2_2024_Q56",
+      "CS1_2025_Q47",
+      "CS2_2025_Q46",
+      "CS1_2026_Q30",
+      "CS1_2026_Q31",
+      "CS1_2026_Q65",
+      "CS2_2026_Q42"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q56",
+      "CS1_2025_Q47",
+      "CS2_2025_Q46",
+      "CS1_2026_Q65"
+    ]
+  },
+  {
+    "id": "dbms_index_txn",
+    "section_id": "dbms",
+    "section_name": "Databases",
+    "title": "B/B+ Trees, Indexing, Transactions & Concurrency Control",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 21,
+    "deadline_date": "2027-01-13",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "Conflict serializability (precedence graph cycles) & conflict equivalence",
+      "ACID properties, cascading aborts & Two-Phase Locking (2PL)",
+      "B+ tree insertion & node splitting",
+      "Dense vs sparse indexing & file scan I/O efficiency"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Transactions & 2PL",
+        "points": [
+          "Conflicting operations: two operations from DIFFERENT transactions on the SAME data item where at least one is a WRITE (`R-W`, `W-R`, `W-W`). Two reads (`R-R`) NEVER conflict.",
+          "A schedule is conflict-serializable iff its precedence graph (edges `Ti -> Tj` for every conflict `op_i` before `op_j`) is ACYCLIC; valid serial equivalents are topological sorts of that graph.",
+          "2PL: growing phase (only acquire locks) then shrinking phase (only release locks). Guarantees conflict-serializability, does NOT prevent deadlocks or cascading aborts (Strict 2PL prevents cascading aborts)."
+        ],
+        "formulas": [
+          "Root of B+ tree can have < 50% occupancy (min 2 children if non-leaf); all other nodes >= ceil(order/2)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Quick Conflict Graph Check",
+        "trick": "Scan schedule left-to-right per data item (`X` separately, `Y` separately). Only check pairs involving at least one `W`! A cycle `T1 -> T2` on `X` and `T2 -> T1` on `Y` immediately kills conflict-serializability.",
+        "trap_warning": "TRAP: In `B+` tree insertion, when a LEAF splits, a copy of the split key is COPIED up to the parent (stays in the leaf too!); when an INTERNAL node splits, the middle key is PUSHED up (removed from the internal nodes)!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 12,
+      "m1_count": 8,
+      "m2_count": 4,
+      "total_marks": 16,
+      "avg_marks_per_paper": 2.67,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS1_2024_Q21",
+      "CS1_2024_Q46",
+      "CS2_2024_Q19",
+      "CS2_2024_Q26",
+      "CS2_2024_Q27",
+      "CS1_2025_Q15",
+      "CS1_2025_Q21",
+      "CS2_2025_Q27",
+      "CS2_2025_Q53",
+      "CS2_2025_Q57",
+      "CS2_2026_Q20",
+      "CS2_2026_Q46"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q46",
+      "CS2_2025_Q53",
+      "CS2_2025_Q57"
+    ]
+  },
+  {
+    "id": "coa_memory",
+    "section_id": "coa",
+    "section_name": "Computer Organization & Architecture",
+    "title": "Cache Memory Mapping, Tag Bits, Write Policies & AMAT",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 22,
+    "deadline_date": "2027-01-14",
+    "recommended_q_count": 7,
+    "patterns_to_cover": [
+      "Direct-mapped / K-way set-associative address bit split (Tag | Set | Offset)",
+      "Total tag memory bits & inferring cache/MM sizes from Tag + Index bits",
+      "Direct-mapped access trace (Hit/Miss/Conflict miss with hex addresses)",
+      "2-level cache AMAT & CPI speedup with cache stalls",
+      "Write-back (dirty bit) vs Write-through eviction behavior"
+    ],
+    "prerequisites": [
+      {
+        "title": "Address Bit Splitting",
+        "explanation": "Physical Address = `Tag | Index (Set) | Block Offset`. `Offset = log2(Block_Size)`. `Sets = Cache_Size / (K * Block_Size)`, `Index = log2(Sets)`. `Tag = PA_bits - Index - Offset`."
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "Cache Formulas & Write Policies",
+        "points": [
+          "Direct-mapped (`K = 1`) -> `K = 2^L`-way set associative: sets shrink by `2^L`, so Index loses `L` bits and Tag GAINS `L` bits (`N = M + L`)!",
+          "Write-Back (`WBC`): only writes to MM when a dirty block is evicted (even on a READ miss, if the victim block has `dirty = 1`, it must be written back!).",
+          "Write-Through (`WTC`): cache and MM are always consistent, so NO dirty bit and a read/write miss NEVER writes a victim block back to MM."
+        ],
+        "formulas": [
+          "AMAT (2-level, sequential) = t1 + (1 - h1) * [t2 + (1 - h2) * t_MM]",
+          "CPI_actual = CPI_ideal + (I_miss_rate + f_mem * D_miss_rate) * Miss_Penalty",
+          "Total tag bits = (# of blocks in cache) * (Tag_bits_per_block)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Hex Address Cache Conflict Shortcut",
+        "trick": "For a 4KB direct-mapped cache with 16B blocks (`Offset = 4 bits = 1 hex digit`, `Index = 8 bits = 2 hex digits`, `Tag = upper hex digits`): literally split the hex address `0x845B32` into Tag=`0x845`, Index=`B3`, Offset=`2`! Look how `P=0x845B32` and `R=0x845B36` share BOTH Tag and Index (`0x845B3`), while `S=0x846B32` has the SAME Index (`B3`) and DIFFERENT Tag (`0x846`) — thrashing `P` and `R`!",
+        "trap_warning": "TRAP: Read whether L2 access time ALREADY includes L1 miss penalty (`CS1_2025_Q53`) vs is an incremental miss penalty (`CS2_2025_Q55`)!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 9,
+      "m1_count": 0,
+      "m2_count": 9,
+      "total_marks": 18,
+      "avg_marks_per_paper": 3.0,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS1_2024_Q53",
+      "CS1_2024_Q56",
+      "CS1_2025_Q36",
+      "CS1_2025_Q53",
+      "CS2_2025_Q39",
+      "CS2_2025_Q55",
+      "CS1_2026_Q38",
+      "CS2_2026_Q52",
+      "CS2_2026_Q56"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q53",
+      "CS1_2024_Q56",
+      "CS1_2025_Q36",
+      "CS1_2025_Q53",
+      "CS1_2026_Q38",
+      "CS2_2026_Q52",
+      "CS2_2026_Q56"
+    ]
+  },
+  {
+    "id": "coa_pipeline",
+    "section_id": "coa",
+    "section_name": "Computer Organization & Architecture",
+    "title": "Instruction Pipelining, Speedup & Hazards",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 23,
+    "deadline_date": "2027-01-15",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "Clock period with unequal stage delays + inter-stage latch",
+      "Pipelined speedup with different frequencies & hazard stall percentages",
+      "Data hazard classification (RAW, WAR, WAW) & Forwarding paths",
+      "Structural hazards & Amdahl's Law parallel overhead optimization"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Pipeline Timing & Hazards",
+        "points": [
+          "Pipeline clock cycle `T_clk = max(stage_delays) + latch_delay`.",
+          "Time to execute `N` instructions in a `k`-stage pipeline (no stalls) = `(k + N - 1) * T_clk`.",
+          "True data hazard = RAW (Read After Write). WAR and WAW are name dependencies (relevant in out-of-order / multi-cycle pipelines).",
+          "Forwarding passes EX/MEM or MEM/WB output to EX input, avoiding ALU-ALU stalls, but CANNOT eliminate the 1-cycle load-use stall (LOAD followed immediately by dependent ALU instruction)."
+        ],
+        "formulas": [
+          "Speedup = (CPI_non * T_clk_non) / ((1 + Avg_Stalls_per_instr) * T_clk_pipe)",
+          "Multicore Amdahl + overhead: T(k) = T_seq + T_par/k + overhead*(k-1)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Never Drop Frequency Difference in Speedup",
+        "trick": "When non-pipelined is 1.6 GHz and pipelined is 1.2 GHz, compute `Time/instr = CPI / freq` for both before dividing!",
+        "trap_warning": "TRAP: In `k`-stage pipeline execution time of `N` instructions, don't forget the `(k - 1)` fill cycles: `(1000 + 5 - 1) * 260 ns`, NOT `1000 * 260 ns`!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 8,
+      "m1_count": 3,
+      "m2_count": 5,
+      "total_marks": 13,
+      "avg_marks_per_paper": 2.17,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS1_2024_Q30",
+      "CS1_2024_Q55",
+      "CS2_2024_Q31",
+      "CS2_2024_Q58",
+      "CS2_2025_Q56",
+      "CS1_2026_Q16",
+      "CS1_2026_Q60",
+      "CS2_2026_Q57"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q55",
+      "CS2_2024_Q58",
+      "CS2_2025_Q56",
+      "CS1_2026_Q60",
+      "CS2_2026_Q57"
+    ]
+  },
+  {
+    "id": "coa_isa_alu",
+    "section_id": "coa",
+    "section_name": "Computer Organization & Architecture",
+    "title": "ISA, Instruction Encoding, Addressing Modes, ALU & Booth's",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 24,
+    "deadline_date": "2027-01-16",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "Fixed & Variable-length (expanding) opcode encoding",
+      "Addressing modes matching (Immediate, Indirect, Base+Index, Base+Offset)",
+      "Load-store architecture assembly translation",
+      "Booth's multiplication add/sub count & CPI table clock-period calculation"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "ISA Encoding & Booth's Shortcut",
+        "points": [
+          "For `R` registers, each register operand needs `ceil(log2 R)` bits.",
+          "Expanding Opcodes: Suppose shortest opcode has `b` bits (`2^b` codes). Using `u` codes leaves `(2^b - u)` prefixes, which expand into `(2^b - u) * 2^d` codes of length `b + d`!",
+          "Load-Store architecture: ONLY `LOAD` and `STORE` access memory; all arithmetic (`ADD`) operates solely on registers."
+        ],
+        "formulas": [
+          "Booth's algorithm add/sub operations = number of bit transitions in (Q appended with Q_{-1}=0)!",
+          "Avg CPI = sum(CPI_i * count_i) / total_count; T_clk = Total_Time / (sum(CPI_i * count_i))"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Booth's Bit-Transition Shortcut",
+        "trick": "Append `0` to the right of multiplier `Q` (`Q_0 Q_{-1}`). Every `10` pair does `A = A - M`, every `01` pair does `A = A + M`, `00`/`11` do nothing! So total add+sub ops = number of adjacent `0<->1` flips in `Q + '0'`!",
+        "trap_warning": "TRAP: In `CS2_2025_Q61` (clock duration), compute total clock cycles `sum(CPI_i * N_i)` carefully — don't mix up `10^8` exponents!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 10,
+      "m1_count": 5,
+      "m2_count": 5,
+      "total_marks": 15,
+      "avg_marks_per_paper": 2.5,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS2_2024_Q57",
+      "CS2_2024_Q61",
+      "CS1_2025_Q27",
+      "CS1_2025_Q37",
+      "CS2_2025_Q28",
+      "CS2_2025_Q32",
+      "CS2_2025_Q61",
+      "CS1_2026_Q14",
+      "CS1_2026_Q15",
+      "CS2_2026_Q44"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q61",
+      "CS2_2025_Q32",
+      "CS2_2026_Q44"
+    ]
+  },
+  {
+    "id": "coa_io_dma",
+    "section_id": "coa",
+    "section_name": "Computer Organization & Architecture",
+    "title": "I/O Interface (Interrupts, Vectored/Daisy-Chain & DMA)",
+    "tier": "Tier 2",
+    "allocated_hours": 1.0,
+    "deadline_day": 24,
+    "deadline_date": "2027-01-16",
+    "recommended_q_count": 3,
+    "patterns_to_cover": [
+      "DMA cycle-stealing transfer rate calculation",
+      "Programmed I/O vs Interrupt-driven I/O vs DMA burst mode",
+      "Vectored vs Non-vectored vs Daisy-chain interrupts"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "I/O & DMA Mechanics",
+        "points": [
+          "Interrupt-driven I/O frees the CPU from busy-waiting (much better CPU utilization than Programmed I/O).",
+          "Vectored interrupt supplies ISR address directly -> faster than non-vectored (which polls). Daisy-chaining uses hardware priority wiring (not software polling!).",
+          "Asynchronous interrupt arrival sequence: (1) Finish current instruction, (2) Save PC/PSW, (3) Load ISR start address into PC."
+        ],
+        "formulas": [
+          "DMA Cycle-Stealing Rate = (% cycles stolen) * (CPU clock Hz) * (Bytes per transfer) * 8 bits/s"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Watch Bits vs Bytes in DMA Rate",
+        "trick": "Convert `8 bytes` -> `64 bits` immediately when question asks for `bits per second`!",
+        "trap_warning": "TRAP: Daisy-chain is hardware-vectored priority chaining, NOT CPU software polling!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 4,
+      "m1_count": 4,
+      "m2_count": 0,
+      "total_marks": 4,
+      "avg_marks_per_paper": 0.67,
+      "papers_appeared": 4
+    },
+    "pyq_ids": [
+      "CS1_2024_Q15",
+      "CS2_2024_Q11",
+      "CS1_2025_Q11",
+      "CS2_2026_Q18"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q11",
+      "CS2_2026_Q18",
+      "CS1_2025_Q11"
+    ]
+  },
+  {
+    "id": "cn_ip_routing",
+    "section_id": "cn",
+    "section_name": "Computer Networks",
+    "title": "IPv4 Addressing, CIDR, Fragmentation, NAT & Routing",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 25,
+    "deadline_date": "2027-01-17",
+    "recommended_q_count": 7,
+    "patterns_to_cover": [
+      "Longest Prefix Match (LPM) forwarding tables",
+      "CIDR supernetting block alignment & subnet usable hosts",
+      "IPv4 multi-router fragmentation (MTU, 8-byte alignment!)",
+      "NAT & router header modifications (TTL, Checksum, Src IP)"
+    ],
+    "prerequisites": [
+      {
+        "title": "CIDR Alignment & 8-Byte Fragment Rule",
+        "explanation": "A `/N` block has `2^(32-N)` addresses and its starting IP MUST be divisible by `2^(32-N)`. For IPv4 fragmentation, every non-last fragment's PAYLOAD (excluding 20B IP header) MUST be a multiple of `8` bytes!"
+      }
+    ],
+    "concepts": [
+      {
+        "heading": "IPv4 & Routing Essentials",
+        "points": [
+          "Every router ALWAYS decrements `TTL` by 1 and recomputes `Header Checksum` (Source/Dest IP stay untouched unless NAT is performed!).",
+          "NAT outbound packet modifies `Source IP` (and TCP/UDP source port + Header/TCP Checksums), NOT Destination IP or Total Length.",
+          "IPv4 fragmentation can happen at source or ANY router; reassembly happens ONLY at destination.",
+          "Distance Vector uses Bellman-Ford; Link State (OSPF) uses Dijkstra. RIP runs over UDP (not directly over IP protocol field), whereas ICMP, IGMP, and OSPF sit directly inside IPv4 (protocol numbers 1, 2, 89)."
+        ],
+        "formulas": [
+          "Usable host IPs in /N subnet = 2^(32 - N) - 2",
+          "Max data per IP fragment = floor((MTU - 20) / 8) * 8"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Floor-to-Multiple-of-8 Every Hop!",
+        "trick": "At `MTU = 542`: `542 - 20 = 522 -> floor(522/8)*8 = 520` bytes payload! Never forget `floor(.../8)*8`, AND remember when a fragment enters a smaller-MTU second link, each incoming fragment splits independently!",
+        "trap_warning": "TRAP: In CIDR block assignment (`202.17.24.0/19` vs `202.17.64.0/19`), `/19` means 3rd octet step = `2^(24-19) = 32`! `24` is NOT a multiple of `32`, so `202.17.24.0/19` is an INVALID CIDR block!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 14,
+      "m1_count": 8,
+      "m2_count": 6,
+      "total_marks": 20,
+      "avg_marks_per_paper": 3.33,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q31",
+      "CS1_2024_Q58",
+      "CS1_2024_Q65",
+      "CS2_2024_Q28",
+      "CS2_2024_Q32",
+      "CS2_2024_Q38",
+      "CS1_2025_Q40",
+      "CS1_2025_Q57",
+      "CS2_2025_Q17",
+      "CS2_2025_Q18",
+      "CS2_2025_Q23",
+      "CS1_2026_Q56",
+      "CS2_2026_Q22",
+      "CS2_2026_Q33"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q58",
+      "CS1_2024_Q65",
+      "CS2_2024_Q38",
+      "CS1_2026_Q56",
+      "CS2_2026_Q33"
+    ]
+  },
+  {
+    "id": "cn_layer_mac",
+    "section_id": "cn",
+    "section_name": "Computer Networks",
+    "title": "Switching, Performance Metrics, CRC, Stop-and-Wait & Sliding Window",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 26,
+    "deadline_date": "2027-01-18",
+    "recommended_q_count": 6,
+    "patterns_to_cover": [
+      "Pipelined chunk transmission delay across routers",
+      "Stop-and-Wait & Sliding Window utilization / minimum window W",
+      "CSMA/CD Ethernet minimum frame size (`L_min >= 2 * Tp * R`)",
+      "CRC polynomial remainder modulo-2 XOR division",
+      "Sequence number bits from wrap-around & BDP requirements"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Transmission, Propagation & Flow Control",
+        "points": [
+          "Transmission time `T_t = L / R`. Propagation time `T_p = d / v`. Ratio `a = T_p / T_t`.",
+          "Stop-and-Wait efficiency = `1 / (1 + 2a) = T_t / (T_t + 2*T_p)`.",
+          "Sliding Window for 100% link utilization: `W >= 1 + 2a` (round up to integer frames if fractional!).",
+          "CSMA/CD collision detection condition: `T_t >= 2 * T_p => L_min = 2 * T_p * R`.",
+          "In a multi-link store-and-forward path without propagation delay, bottleneck link (`min R_i`) determines transfer time of a large file."
+        ],
+        "formulas": [
+          "CRC with k-bit generator appends (k - 1) zeros to data and divides via XOR",
+          "L_min (CSMA/CD) = 2 * (d / v) * R",
+          "W_min (100% utilization) = ceil(1 + 2 * Tp / Tt)"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Pipelined Packet-Switching Formula",
+        "trick": "For `N` equal-size packets over `K` identical links (`T_t` per packet per link): Total time = `(N + K - 1) * T_t + K * T_p`! For `1000` packets over 2 links (`T_t = 0.008 s`), `(1000 + 2 - 1) * 0.008 = 8.008 s`!",
+        "trap_warning": "TRAP: In `100 kbps` vs `1000 bits`, `1k = 10^3` in networking bandwidth (`1000 / 100000 = 10 ms`), whereas memory/file sizes often say `1K = 2^10` — check the Note!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 10,
+      "m1_count": 4,
+      "m2_count": 6,
+      "total_marks": 16,
+      "avg_marks_per_paper": 2.67,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q36",
+      "CS2_2024_Q23",
+      "CS2_2024_Q55",
+      "CS1_2025_Q16",
+      "CS2_2025_Q16",
+      "CS2_2025_Q36",
+      "CS1_2026_Q45",
+      "CS2_2026_Q21",
+      "CS2_2026_Q43",
+      "CS2_2026_Q65"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q36",
+      "CS2_2025_Q36",
+      "CS1_2026_Q45",
+      "CS2_2026_Q43",
+      "CS2_2026_Q65"
+    ]
+  },
+  {
+    "id": "cn_tcp_app",
+    "section_id": "cn",
+    "section_name": "Computer Networks",
+    "title": "TCP (Handshake, Congestion Control), DNS & HTTP",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 26,
+    "deadline_date": "2027-01-18",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "TCP 3-way handshake SYN/ACK sequence numbers & flags",
+      "TCP Slow Start exponential growth & Congestion Avoidance AIMD",
+      "HTTP 1.1 persistent + pipelined connections & DNS ordering",
+      "TCP full-duplex teardown & piggybacking"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "TCP Handshake & Congestion Control",
+        "points": [
+          "3-way handshake: P1 `SYN=1, seq=N_P`; P2 `SYN=1, ACK=1, seq=N_S, ack=N_P+1`; P3 `SYN=0, ACK=1, ack=N_S+1`.",
+          "On TIMEOUT (packet loss): `ssthresh = max(cwnd / 2, 2*MSS)` and `cwnd = 1 MSS` (enters Slow Start!).",
+          "During Slow Start: `cwnd` DOUBLES every RTT (`1, 2, 4, 8, ...` MSS) until reaching `ssthresh`. Above `ssthresh`: Congestion Avoidance (`+1 MSS` per RTT).",
+          "HTTP 1.1 supports persistent connections (multiple objects & webpages on SAME server over ONE TCP connection) and pipelining (send multiple requests without waiting)."
+        ],
+        "formulas": [
+          "After Slow Start round k (0-indexed: cwnd = 2^k), cumulative segments sent = 2^(k+1) - 1"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Slow Start Cumulative Sum = 2^(k+1) - 1",
+        "trick": "Round 0 (`t=0`) sends 1 seg (`cum=1`); Round 1 (`t=1`) sends 2 (`cum=3`); ... Round 9 (`t=9`) ends at `cum=1023`; Round 10 (`t=10 ms`) sends segs `1024..2047` -> seg `2000` starts at `t = 10 ms`!",
+        "trap_warning": "TRAP: Read whether a TCP question asks for `cwnd` DURING the 3rd RTT vs AFTER the 3rd RTT, or rounds to REACH Congestion Avoidance (`1 -> 2 -> 4 -> 8 MSS = 16KB` reaches `ssthresh` after `3` RTTs of slow start)!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 8,
+      "m1_count": 5,
+      "m2_count": 3,
+      "total_marks": 11,
+      "avg_marks_per_paper": 1.83,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS1_2024_Q16",
+      "CS1_2024_Q29",
+      "CS2_2024_Q54",
+      "CS1_2025_Q22",
+      "CS1_2026_Q18",
+      "CS1_2026_Q19",
+      "CS1_2026_Q44",
+      "CS2_2026_Q58"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q29",
+      "CS1_2026_Q44",
+      "CS2_2026_Q58"
+    ]
+  },
+  {
+    "id": "toc_reg_fa",
+    "section_id": "toc",
+    "section_name": "Theory of Computation",
+    "title": "Finite Automata (DFA/NFA), Regex & Regular Language Properties",
+    "tier": "Tier 1",
+    "allocated_hours": 3.5,
+    "deadline_day": 27,
+    "deadline_date": "2027-01-19",
+    "recommended_q_count": 7,
+    "patterns_to_cover": [
+      "DFA <-> Regex equivalence & substring/modulo-n DFA construction",
+      "Minimal DFA state count (Myhill-Nerode / modulo residues)",
+      "NFA to minimal DFA state bounds (1 .. 2^n)",
+      "Regular vs Non-Regular classification & closure traps (non-regular complement!)"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Regular Languages & Automata Bounds",
+        "points": [
+          "Regular languages are closed under union, intersection, complement, concatenation, Kleene star, reversal.",
+          "Wait: Non-regular `L3` -> `L3'` is also non-regular (if `L3'` were regular, `L3 = (L3')'` would be regular!). HOWEVER `L1 U L3` CAN be regular (e.g. `L1 = Sigma*`)!",
+          "If `L1 cap L2` and `L2` are regular, `L1` does NOT have to be regular (take `L2 = empty`, `L1` = any non-regular language!).",
+          "An NFA with `n` states can have a minimal DFA with at most `2^n` states (NEVER `> 2^n`, so for `n = 6`, `65` is impossible? Wait: `2^6 = 64`, so `65` and `128` are BOTH `> 64`! Let's check `CS1_2026_Q26`!)."
+        ],
+        "formulas": [
+          "Minimal DFA states from n-state NFA <= 2^n",
+          "Myhill-Nerode: minimal DFA states = number of equivalence classes of R_L"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Test Shortest Strings on DFA Diagrams!",
+        "trick": "Instead of doing Arden's Theorem algebra on a DFA/NFA diagram, test 4–5 short strings (`eps, 0, 1, 01, 10, bab, abab`) to eliminate wrong regexes or language descriptions in 20 seconds!",
+        "trap_warning": "TRAP: In `L1 = {alpha beta alpha | alpha in {a,b}+, beta in {a,b}+}`: `alpha` can just be a single letter `a` or `b`! Wait: `w in L1` iff `w` has length `>= 3` AND its first and last symbols (wait: if `alpha = x` of length 1, `x beta x` matches ANY string starting & ending with same char? What if `w = abba` -> `alpha=a, beta=bb`! What if `w = ab`? No; `aba`: `alpha=a, beta=b`! Thus `L1` IS REGULAR!! Whereas `L2 = {a^k beta a^k}` has unbounded matching `a`'s on both ends -> NOT regular!!)."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 14,
+      "m1_count": 4,
+      "m2_count": 10,
+      "total_marks": 24,
+      "avg_marks_per_paper": 4.0,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q23",
+      "CS1_2024_Q50",
+      "CS1_2024_Q61",
+      "CS2_2024_Q22",
+      "CS2_2024_Q41",
+      "CS2_2024_Q62",
+      "CS1_2025_Q28",
+      "CS1_2025_Q44",
+      "CS1_2025_Q50",
+      "CS2_2025_Q52",
+      "CS2_2025_Q60",
+      "CS1_2026_Q26",
+      "CS1_2026_Q51",
+      "CS2_2026_Q47"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q61",
+      "CS2_2024_Q22",
+      "CS2_2025_Q60",
+      "CS1_2026_Q26"
+    ]
+  },
+  {
+    "id": "toc_cfg_pda",
+    "section_id": "toc",
+    "section_name": "Theory of Computation",
+    "title": "Context-Free Grammars, CNF, PDA & CFL Properties",
+    "tier": "Tier 1",
+    "allocated_hours": 2.5,
+    "deadline_day": 28,
+    "deadline_date": "2027-01-20",
+    "recommended_q_count": 5,
+    "patterns_to_cover": [
+      "CNF derivation step count (`2|w| - 1`)",
+      "Reading symbol-count invariants directly from CFG productions",
+      "CFL vs Non-CFL (`a^m b^n c^(m+n)` vs `a^m b^m c^(m+n)`)",
+      "DPDA vs NPDA acceptance power (DCFL subset CFL, Reg subset DCFL)"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "CFG, CNF & PDA Facts",
+        "points": [
+          "In Chomsky Normal Form (CNF), deriving any string `w` (`|w| >= 1`) takes `|w| - 1` binary rules (`A -> BC`) + `|w|` terminal rules (`A -> a`) = `2|w| - 1` steps ALWAYS!",
+          "Stack matching (`PDA`): `{a^m b^n c^(m+n)}` IS context-free (push `a`'s, push `b`'s, pop one per `c`), whereas `{a^m b^m c^(m+n)}` requires matching 3 counts simultaneously (`a=b` and `c >= a+b`? Wait: `a^m b^m` pushes `a`, pops for `b`, then needs `m+n` `c`'s — impossible after `a`'s were popped! So NOT CFL!).",
+          "Every Regular language is accepted by a DPDA (`REG subset DCFL subset CFL`)."
+        ],
+        "formulas": [
+          "CNF derivation length for string w (|w|>=1) = 2|w| - 1",
+          "Token invariants from CFG: check change in (na, nb, nc) per production!"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Production Delta Invariant Trick",
+        "trick": "For questions like `CS2_2024_Q52` (`S -> aS | aSbS | c`) or `CS1_2026_Q52`, track `(na - nb)` or `(nc - nb)` per rule! Rule `S -> c` gives `nc=1, nb=0`; `S -> aSbS` adds 1 `b` and 1 extra `S` (which eventually produces 1 extra `c`!), keeping `nc = nb + 1`!",
+        "trap_warning": "TRAP: In `{a^i b^j c^k d^l}`: `i=k and j=l` (crossing dependencies!) is NOT CFL, whereas `i=l and j=k` (nested dependencies!) IS CFL!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 7,
+      "m1_count": 2,
+      "m2_count": 5,
+      "total_marks": 12,
+      "avg_marks_per_paper": 2.0,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q59",
+      "CS2_2024_Q52",
+      "CS1_2025_Q19",
+      "CS1_2025_Q45",
+      "CS2_2025_Q24",
+      "CS1_2026_Q52",
+      "CS2_2026_Q48"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q59",
+      "CS1_2025_Q45",
+      "CS2_2026_Q48"
+    ]
+  },
+  {
+    "id": "toc_tm_undec",
+    "section_id": "toc",
+    "section_name": "Theory of Computation",
+    "title": "Turing Machines, Decidability & Closure Matrix",
+    "tier": "Tier 2",
+    "allocated_hours": 1.0,
+    "deadline_day": 28,
+    "deadline_date": "2027-01-20",
+    "recommended_q_count": 3,
+    "patterns_to_cover": [
+      "Decidability table for Regular, CFG & TM problems",
+      "Closure properties table (REG, DCFL, CFL, REC, RE)",
+      "TM decides vs TM recognizes (halts on all inputs)"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Decidability & Closure Cheat-Sheet",
+        "points": [
+          "CFG Emptiness (`L(G) = empty`) and Membership (`w in L(G)`) are DECIDABLE. CFG Equivalence (`L(G1)=L(G2)`), Intersection Emptiness (`L(G1) cap L(G2) = empty`), and `L(G) = L(R)` are UNDECIDABLE!",
+          "CFL: closed under Union, Concatenation, Star; NOT closed under Intersection or Complementation.",
+          "Recursive (Decidable) languages: closed under ALL (Union, Intersection, Complement, Concatenation, Star).",
+          "TM `M` decides `L` iff `M` halts on ALL inputs in `Sigma*` (accepting `L` and rejecting `Sigma* - L`)."
+        ],
+        "formulas": []
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Memorize Only the 4 Decidable CFG Problems",
+        "trick": "For CFGs, ONLY Emptiness, Finiteness, Infiniteness, and Membership are decidable. Almost everything else (equivalence, ambiguity, `L(G)=Sigma*`, `L(G)=L(R)`, disjointness) is UNDECIDABLE!",
+        "trap_warning": "TRAP: `L(G) = L(R)` (comparing a CFG to a Regular expression) is UNDECIDABLE (even though `L(R1) = L(R2)` is decidable!)."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 3,
+      "m1_count": 3,
+      "m2_count": 0,
+      "total_marks": 3,
+      "avg_marks_per_paper": 0.5,
+      "papers_appeared": 2
+    },
+    "pyq_ids": [
+      "CS2_2025_Q25",
+      "CS2_2025_Q30",
+      "CS2_2026_Q13"
+    ],
+    "solved_ids": [
+      "CS2_2025_Q25",
+      "CS2_2026_Q13",
+      "CS2_2025_Q30"
+    ]
+  },
+  {
+    "id": "cd_lex_parse",
+    "section_id": "cd",
+    "section_name": "Compiler Design",
+    "title": "Lexical Analysis, Ambiguity, FIRST/FOLLOW, LL(1) & LR Parsers",
+    "tier": "Tier 1",
+    "allocated_hours": 3.0,
+    "deadline_day": 30,
+    "deadline_date": "2027-01-22",
+    "recommended_q_count": 7,
+    "patterns_to_cover": [
+      "Maximal munch lexical tokenization count",
+      "FIRST & FOLLOW set computation & LL(1) parsing table fill",
+      "LR(0) / SLR(1) / LALR(1) / CLR(1) GOTO items & Shift-Reduce conflicts",
+      "Ambiguous grammar & parser hierarchy (LL(1) < LR(0) < SLR(1) < LALR(1) < CLR(1))"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Parsing & Lexical Rules",
+        "points": [
+          "Longest-match (Maximal Munch): `x1` is 1 `id`; `23mm` splits into `23` (`number`) and `mm` (`id`) because `id` cannot start with a digit!",
+          "LL(1) table: Place `A -> alpha` in `M[A, a]` for `a in FIRST(alpha)`. If `eps in FIRST(alpha)`, ALSO place `A -> alpha` in `M[A, b]` for every `b in FOLLOW(A)`!",
+          "LR(0) Shift-Reduce conflict occurs in a state containing BOTH a complete item `B -> gamma .` AND a shift item `C -> u . t v` (with terminal `t` next), putting a conflict in cell `[state, t]`.",
+          "Parser hierarchy: `LL(1)` cannot handle left recursion or ambiguity, has NO backtracking, and is strictly weaker than `SLR(1)` (Wait: actually some non-SLR(1) grammars are LL(1), e.g., `S->AaAb|BbBa, A->eps, B->eps`, wait: `SLR` vs `LL(1)` are incomparable in general, though `LL(1) subset CLR(1)`! Look at `CS1_2026_Q28`: 'LL(1) is more powerful than SLR' is FALSE!)."
+        ],
+        "formulas": [
+          "Number of LR(0) items in GOTO(I0, S) = kernel + closure of non-terminals after dot"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Dangling-Else Grammar Check (G1 vs G2)",
+        "trick": "`G1: S -> if E then S | if E then S else S | a` is AMBIGUOUS (thus neither LL(1) nor LR), whereas `G2` (split matched `M` vs unmatched `S`) is unambiguous — wait: `G2` in `CS2_2025_Q51` has `S -> if E then S | M` where BOTH start with `if` (`FIRST` overlap!), so `G2` is ALSO NOT LL(1)!",
+        "trap_warning": "TRAP: Never forget `$` is ONLY in `FOLLOW(S)`, NEVER in `FIRST(S)`! And `eps` is NEVER in any `FOLLOW` set!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 13,
+      "m1_count": 6,
+      "m2_count": 7,
+      "total_marks": 20,
+      "avg_marks_per_paper": 3.33,
+      "papers_appeared": 6
+    },
+    "pyq_ids": [
+      "CS1_2024_Q26",
+      "CS1_2024_Q38",
+      "CS2_2024_Q21",
+      "CS2_2024_Q40",
+      "CS2_2024_Q65",
+      "CS1_2025_Q46",
+      "CS2_2025_Q40",
+      "CS2_2025_Q51",
+      "CS1_2026_Q25",
+      "CS1_2026_Q28",
+      "CS2_2026_Q29",
+      "CS2_2026_Q35",
+      "CS2_2026_Q41"
+    ],
+    "solved_ids": [
+      "CS2_2024_Q65",
+      "CS2_2026_Q35",
+      "CS2_2026_Q41"
+    ]
+  },
+  {
+    "id": "cd_sdt_icg",
+    "section_id": "cd",
+    "section_name": "Compiler Design",
+    "title": "Syntax-Directed Translation (SDT), S/L-Attributed & 3-Address Code",
+    "tier": "Tier 2",
+    "allocated_hours": 1.5,
+    "deadline_day": 31,
+    "deadline_date": "2027-01-23",
+    "recommended_q_count": 4,
+    "patterns_to_cover": [
+      "Evaluating SDD parse-tree attribute values",
+      "Classifying S-attributed vs L-attributed rules",
+      "Triples / Quadruples / 3-Address Code reconstruction",
+      "Backpatching & Symbol Table lifetime across compiler phases"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "S-Attributed vs L-Attributed & Triples",
+        "points": [
+          "S-attributed SDD: ONLY synthesized attributes (LHS attribute depends only on RHS children attributes).",
+          "L-attributed SDD: synthesized OR inherited attributes where each RHS symbol `X_j`'s inherited attribute depends ONLY on LHS's inherited attributes or attributes of symbols `X_1..X_{j-1}` to its LEFT! (Every S-attributed is L-attributed!).",
+          "Triples `(op, arg1, arg2)`: use `=[] arr idx` for array read `arr[idx]`, and `[]= arr idx val` (or `[]= target idx`) for array write `arr[idx] = val`. Wait: check `(6) []= x i` then `(7) = (6) (5)` vs `(6) []= x (5)`!"
+        ],
+        "formulas": []
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Check Right-to-Left Dependency to Kill L-Attributed",
+        "trick": "In `R -> A B { B.i = R.i - 1; A.i = B.i; ... }`, `A.i` depends on `B.i` (to its RIGHT!), immediately violating L-attributed AND using inherited attributes (not S-attributed)!",
+        "trap_warning": "TRAP: Symbol table is used across ALL phases (Lexical, Syntax, Semantic, ICG, Optimization, Code Gen) — NOT discarded after parsing!"
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 7,
+      "m1_count": 4,
+      "m2_count": 3,
+      "total_marks": 10,
+      "avg_marks_per_paper": 1.67,
+      "papers_appeared": 5
+    },
+    "pyq_ids": [
+      "CS1_2024_Q37",
+      "CS2_2024_Q29",
+      "CS2_2024_Q43",
+      "CS1_2025_Q12",
+      "CS2_2025_Q21",
+      "CS2_2025_Q22",
+      "CS1_2026_Q53"
+    ],
+    "solved_ids": [
+      "CS1_2024_Q37",
+      "CS2_2025_Q21",
+      "CS2_2025_Q22"
+    ]
+  },
+  {
+    "id": "cd_opt_dfa",
+    "section_id": "cd",
+    "section_name": "Compiler Design",
+    "title": "Basic Blocks, Control Flow Graphs & Data-Flow Analysis",
+    "tier": "Tier 2",
+    "allocated_hours": 2.0,
+    "deadline_day": 31,
+    "deadline_date": "2027-01-23",
+    "recommended_q_count": 4,
+    "patterns_to_cover": [
+      "Identifying Leaders & counting Basic Blocks in 3-Address Code",
+      "Available Expressions / Common Subexpression Elimination across CFG",
+      "Live Variable Analysis (backward data flow: In/Out sets)",
+      "Optimization-to-analysis matching (Live vars -> Register allocation)"
+    ],
+    "prerequisites": [],
+    "concepts": [
+      {
+        "heading": "Leaders, Available Expressions & Liveness",
+        "points": [
+          "Leader Rules: (1) First instruction is a leader; (2) Target of any conditional/unconditional `goto` is a leader; (3) Instruction immediately FOLLOWING any `goto` is a leader!",
+          "Available Expressions (Forward, MUST / Intersection): an expression `x + y` is available at entry of `B` iff it is computed on EVERY path to `B` and neither `x` nor `y` is redefined after its last evaluation.",
+          "Live Variables (Backward, MAY / Union): `Out[B] = Union_{S in succ(B)} In[S]`, `In[B] = use[B] U (Out[B] - def[B])`."
+        ],
+        "formulas": [
+          "# of Basic Blocks = # of Leaders"
+        ]
+      }
+    ],
+    "tricks": [
+      {
+        "title": "Leader Rule #3 Never Fails",
+        "trick": "Mark every `L_target` of a `goto` AND the very next line AFTER every `if/goto` + line 1. Number of marked lines = exact number of basic blocks!",
+        "trap_warning": "TRAP: Available expressions use INTERSECTION at join points (must hold on ALL incoming paths!), while Live variables use UNION at branch points (may be used on ANY outgoing path!)."
+      }
+    ],
+    "pyq_stats": {
+      "total_qs": 5,
+      "m1_count": 1,
+      "m2_count": 4,
+      "total_marks": 9,
+      "avg_marks_per_paper": 1.5,
+      "papers_appeared": 4
+    },
+    "pyq_ids": [
+      "CS1_2024_Q39",
+      "CS1_2025_Q13",
+      "CS1_2025_Q52",
+      "CS1_2026_Q42",
+      "CS2_2026_Q45"
+    ],
+    "solved_ids": [
+      "CS1_2025_Q52",
+      "CS1_2026_Q42",
+      "CS2_2026_Q45"
+    ]
+  }
+]

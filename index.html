@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE CS 2027 Rank Command Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky Command Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <button id="menuToggleBtn" class="hamburger-btn hover-lift" title="Open Navigation Menu" aria-label="Toggle Navigation Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand-badge">GATE<br/>CS '27</div>
+        <div>
+          <h1>PSU &amp; Top-Rank Command Center <span id="activeViewBadge" class="badge badge-tier1" style="margin-left:6px;vertical-align:middle;">📊 Dashboard &amp; Deadlines</span></h1>
+          <p class="subtitle">3-Year PYQ-Driven Execution (2024–2026 • 390 Questions • 132h Budget)</p>
+        </div>
+      </div>
+
+      <div class="topbar-metrics">
+        <div class="metric-pill hover-lift" title="Exam Date: Feb 6, 2027">
+          <span class="metric-label">Countdown</span>
+          <strong id="countdownText">-- days left</strong>
+        </div>
+        <div class="metric-pill hover-lift">
+          <span class="metric-label">Hours Logged / Budget</span>
+          <strong><span id="hoursLoggedTop">0.0</span> / 132h</strong>
+        </div>
+        <div class="metric-pill hover-lift">
+          <span class="metric-label">Topics Mastered</span>
+          <strong><span id="topicsDoneTop">0</span> / 39</strong>
+        </div>
+        <div class="metric-pill hover-lift">
+          <span class="metric-label">PYQs Solved</span>
+          <strong><span id="pyqsSolvedTop">0</span> / 390</strong>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="timer-widget" title="Study stopwatch — persists across refresh & auto-logs +1h every 60 minutes">
+          <span id="studyTimerDisplay">00:00:00</span>
+          <button id="timerToggleBtn" class="btn btn-sm btn-accent">Start</button>
+        </div>
+        <button id="openCalcBtn" class="btn btn-sm btn-ghost" title="GATE Virtual Scientific Calculator">🧮 Calc</button>
+        <button id="openAiChatBtn" class="btn btn-sm btn-accent" title="Chat with Gemini AI Tutor">🤖 Ask AI</button>
+        <button id="openGeminiKeyBtn" class="btn btn-sm btn-ghost" title="Configure Gemini API Key">🔑 AI Key</button>
+        <span id="saveIndicator" class="save-badge">Synced ✓</span>
+      </div>
+    </header>
+
+    <!-- Collapsible Navigation Sidebar (Opened via 3 horizontal lines) -->
+    <div id="navBackdrop" class="nav-backdrop hidden" onclick="closeNavSidebar()"></div>
+    <aside id="navSidebar" class="nav-sidebar hidden" aria-label="Main Navigation">
+      <div class="nav-sidebar-header">
+        <strong>☰ Navigation</strong>
+        <button class="btn btn-sm btn-ghost" onclick="closeNavSidebar()">✕</button>
+      </div>
+      <nav class="nav-sidebar-links" role="tablist">
+        <button class="nav-tab active" data-tab="dashboard">📊 Dashboard &amp; Deadlines</button>
+        <button class="nav-tab" data-tab="topics">🧠 Topic Lab &amp; Solved Sets</button>
+        <button class="nav-tab" data-tab="roadmap">📅 44-Day Roadmap (3h/day)</button>
+        <button class="nav-tab" data-tab="archive">📚 Full 390-PYQ Explorer</button>
+        <button class="nav-tab" data-tab="vault">⚡ Revision Vault &amp; Cram Sheet</button>
+        <button class="nav-tab" data-tab="mocks">📝 Mock Exam History &amp; Review</button>
+      </nav>
+    </aside>
+
+    <!-- Main View Container -->
+    <main class="main-content">
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="grid-4" id="dashboardKpis"></div>
+
+        <div id="todayMissionCard" class="card hover-card mb-16"></div>
+
+        <div class="dash-two-col">
+          <div class="card hover-card">
+            <div class="card-header">
+              <h2>⏰ Topic Completion Deadlines ("Complete Before Date")</h2>
+              <span class="badge badge-warn" id="deadlineWindowBadge">Prep Starts Dec 24</span>
+            </div>
+            <p class="muted">Stay ahead of these hard checkpoints so all 39 topics finish by Jan 25, leaving Jan 26–Feb 5 for Mocks &amp; Revision.</p>
+            <div id="deadlineList" class="deadline-list"></div>
+          </div>
+
+          <div class="card hover-card">
+            <div class="card-header">
+              <h2>📈 Empirical 3-Year Marks Breakdown (Avg Marks / 100)</h2>
+              <span class="badge badge-info">6 Papers • 600 Marks</span>
+            </div>
+            <p class="muted">Computed directly from CS1 &amp; CS2 across 2024, 2025, and 2026. Click any section bar to jump into its topics.</p>
+            <div id="sectionChart" class="section-chart"></div>
+          </div>
+        </div>
+
+        <div class="card hover-card mt-16">
+          <div class="card-header">
+            <h2>⏱️ Quick Session &amp; Progress Logger</h2>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-ghost" onclick="addQuickHours(0.5)">+0.5h</button>
+              <button class="btn btn-sm btn-ghost" onclick="addQuickHours(1.0)">+1.0h</button>
+              <button class="btn btn-sm btn-accent" onclick="addQuickHours(3.0)">+3.0h (Full Day)</button>
+              <button class="btn btn-sm btn-ghost" onclick="addQuickHours(-0.5)">-0.5h</button>
+            </div>
+          </div>
+          <div class="progress-bar-outer">
+            <div id="overallHourBar" class="progress-bar-inner" style="width: 0%"></div>
+          </div>
+          <div class="progress-caption">
+            <span id="hourSummaryCaption">0.0h completed • 132.0h remaining across 44 days</span>
+            <button class="btn btn-sm btn-accent" id="resumeTopicBtn">Resume Current Topic →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TOPIC MASTER & CONCEPT LAB -->
+      <section id="tab-topics" class="tab-panel">
+        <div id="topicLayout" class="topic-layout">
+          <aside id="topicSidebar" class="topic-sidebar card">
+            <div class="topic-sidebar-head">
+              <span class="topic-sidebar-label">📚 Topics (39)</span>
+              <button id="topicSidebarToggleBtn" class="arrow-toggle-btn hover-lift" onclick="toggleTopicSidebar()" title="Collapse / Expand Topics Sidebar">◀</button>
+            </div>
+            <div id="topicSidebarBody" class="topic-sidebar-body">
+              <div class="sidebar-filters">
+                <input type="text" id="topicSearchInput" class="input" placeholder="Search 39 topics..." />
+                <div class="filter-row">
+                  <select id="topicSectionFilter" class="select">
+                    <option value="all">All 11 Sections</option>
+                  </select>
+                  <select id="topicTierFilter" class="select">
+                    <option value="all">All Tiers</option>
+                    <option value="Tier 1">Tier 1 (Core)</option>
+                    <option value="Tier 2">Tier 2</option>
+                  </select>
+                </div>
+                <select id="topicStatusFilter" class="select">
+                  <option value="all">All Statuses</option>
+                  <option value="pending">Pending / In Progress</option>
+                  <option value="completed">Completed Only</option>
+                </select>
+              </div>
+              <div id="topicListSidebar" class="topic-sidebar-list"></div>
+            </div>
+          </aside>
+
+          <div id="topicWorkspace" class="topic-workspace"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 44-DAY ROADMAP -->
+      <section id="tab-roadmap" class="tab-panel">
+        <div class="card mb-16">
+          <div class="card-header">
+            <div>
+              <h2>📅 44-Day Execution Roadmap (Dec 24, 2026 → Feb 5, 2027)</h2>
+              <p class="muted">3 hours/day = 132 hours total (99h Concept+PYQs • 18h Mocks &amp; Patch • 15h Final Revision). Click any topic pill to study it.</p>
+            </div>
+            <div class="filter-row">
+              <button class="btn btn-sm btn-accent phase-filter active" data-phase="all">All 44 Days</button>
+              <button class="btn btn-sm btn-ghost phase-filter" data-phase="Phase 1">Phase 1 (Days 1–33)</button>
+              <button class="btn btn-sm btn-ghost phase-filter" data-phase="Phase 2">Phase 2 (Mocks)</button>
+              <button class="btn btn-sm btn-ghost phase-filter" data-phase="Phase 3">Phase 3 (Revision)</button>
+            </div>
+          </div>
+        </div>
+        <div id="roadmapGrid" class="roadmap-grid"></div>
+      </section>
+
+      <!-- TAB 4: FULL 390-PYQ ARCHIVE & MOCK ARENA -->
+      <section id="tab-archive" class="tab-panel">
+        <div class="card mb-16">
+          <div class="card-header">
+            <div>
+              <h2>📚 Full 3-Year PYQ Explorer (390 Questions • 2024–2026)</h2>
+              <p class="muted">Filter by year, paper set, syllabus section, question type, marks, or verified solutions. Includes Timed 3-Hour Mock Simulator.</p>
+            </div>
+            <div class="mock-bar">
+              <select id="mockPaperSelect" class="select" style="width:auto;" title="Choose a full 65-question GATE paper">
+                <option value="2026_CS1">2026 CS1 (65 Qs • 100m)</option>
+                <option value="2026_CS2">2026 CS2 (65 Qs • 100m)</option>
+                <option value="2025_CS1">2025 CS1 (65 Qs • 100m)</option>
+                <option value="2025_CS2">2025 CS2 (65 Qs • 100m)</option>
+                <option value="2024_CS1">2024 CS1 (65 Qs • 100m)</option>
+                <option value="2024_CS2">2024 CS2 (65 Qs • 100m)</option>
+              </select>
+              <button id="launchMockBtn" class="btn btn-sm btn-accent" onclick="launchMockExam()">📝 Start 65-Q GATE Mock CBT</button>
+              <span id="mockTimerText" class="mock-timer">03:00:00</span>
+              <button id="mockTimerBtn" class="btn btn-sm btn-ghost">Start 3h Timer</button>
+              <button id="mockResetBtn" class="btn btn-sm btn-ghost">Reset</button>
+            </div>
+          </div>
+          <div id="mockHistoryBar" class="mb-16"></div>
+
+          <div class="archive-controls">
+            <input type="text" id="archSearch" class="input" placeholder="Search question text or ID (e.g. paging, Dijkstra, CS1_2025_Q54)..." />
+            <select id="archYear" class="select">
+              <option value="all">All Years (2024–2026)</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+            <select id="archSet" class="select">
+              <option value="all">CS1 &amp; CS2</option>
+              <option value="CS1">CS1</option>
+              <option value="CS2">CS2</option>
+            </select>
+            <select id="archSection" class="select">
+              <option value="all">All Sections</option>
+            </select>
+            <select id="archType" class="select">
+              <option value="all">All Types</option>
+              <option value="MCQ">MCQ</option>
+              <option value="MSQ">MSQ</option>
+              <option value="NAT">NAT</option>
+            </select>
+            <select id="archSolvedFilter" class="select">
+              <option value="all">All Questions</option>
+              <option value="has_solution">With Verified Solution (180)</option>
+              <option value="unsolved">Not Yet Solved</option>
+              <option value="bookmarked">Bookmarked Only</option>
+              <option value="wrong">Wrong Attempts</option>
+            </select>
+          </div>
+          <div class="archive-meta">
+            <span id="archiveCountText">Showing 0 questions</span>
+          </div>
+        </div>
+
+        <div id="archiveList" class="archive-list"></div>
+        <div id="archivePagination" class="btn-row mt-16" style="justify-content:center;"></div>
+      </section>
+
+      <!-- TAB 5: REVISION VAULT & CRAM SHEET -->
+      <section id="tab-vault" class="tab-panel">
+        <div class="dash-two-col">
+          <div class="card hover-card">
+            <div class="card-header">
+              <h2>🔖 Bookmarked &amp; Wrong-Attempt Queue</h2>
+              <span class="badge badge-warn" id="vaultCountBadge">0 items</span>
+            </div>
+            <p class="muted">Re-solve these before Feb 6 until every single one turns green.</p>
+            <div id="vaultQuestionsList" class="vault-list"></div>
+          </div>
+
+          <div class="card hover-card">
+            <div class="card-header">
+              <h2>💾 Progress Backup &amp; Restore</h2>
+            </div>
+            <p class="muted">Your progress auto-saves to <code>progress.json</code> on disk (when run via <code>Start_GATE_Tracker.bat</code> / <code>server.py</code>) and to browser storage. Export a backup anytime:</p>
+            <div class="btn-row mt-12">
+              <button class="btn btn-accent" id="exportProgressBtn">⬇ Export progress.json</button>
+              <label class="btn btn-ghost" style="cursor:pointer;">
+                ⬆ Import Backup JSON
+                <input type="file" id="importProgressInput" accept=".json" hidden />
+              </label>
+              <button class="btn btn-danger" id="resetProgressBtn">Reset All Progress</button>
+            </div>
+
+            <hr class="divider" />
+            <h3>⚡ All-Subject GATE Trap &amp; Trick Cram Sheet</h3>
+            <p class="muted">Every shortcut and trap warning across all 39 topics in one rapid-scan list:</p>
+            <div id="cramTricksList" class="cram-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: MOCK EXAM HISTORY & REVIEW -->
+      <section id="tab-mocks" class="tab-panel">
+        <div class="grid-4" id="mocksSummaryKpis"></div>
+
+        <div class="card hover-card mb-16">
+          <div class="card-header">
+            <div>
+              <h2>📝 Mock Exam History &amp; Saved Score Reports</h2>
+              <p class="muted">Every submitted 65-question Mock CBT attempt is permanently stored in <code>progress.json</code> with your answers, negative-mark losses, and question-by-question breakdown.</p>
+            </div>
+            <div class="btn-row">
+              <select id="mockTabPaperSelect" class="select" style="width:auto;" title="Choose a full 65-question GATE paper">
+                <option value="2026_CS1">2026 CS1 (65 Qs • 100m)</option>
+                <option value="2026_CS2">2026 CS2 (65 Qs • 100m)</option>
+                <option value="2025_CS1">2025 CS1 (65 Qs • 100m)</option>
+                <option value="2025_CS2">2025 CS2 (65 Qs • 100m)</option>
+                <option value="2024_CS1">2024 CS1 (65 Qs • 100m)</option>
+                <option value="2024_CS2">2024 CS2 (65 Qs • 100m)</option>
+              </select>
+              <button class="btn btn-sm btn-accent" onclick="launchMockExam(document.getElementById('mockTabPaperSelect').value)">📝 Start New 65-Q Mock CBT</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <div class="card hover-card">
+            <div class="card-header">
+              <h3>📋 Saved Exam Attempts</h3>
+              <span class="badge badge-info" id="mockAttemptsCountBadge">0 exams</span>
+            </div>
+            <div id="mockAttemptsList" class="deadline-list" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card hover-card" id="mockDetailPanel">
+            <h3>🔍 Exam Breakdown</h3>
+            <p class="muted mt-6">Select any saved mock exam attempt on the left to inspect all 65 questions, answers, and score metrics.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imgModal" class="modal hidden" onclick="closeImgModal()">
+    <div class="modal-inner" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeImgModal()">✕</button>
+      <img id="modalImg" src="" alt="Original Question Paper View" />
+    </div>
+  </div>
+
+  <!-- Gemini API Settings Modal -->
+  <div id="geminiModal" class="modal hidden" onclick="closeGeminiModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="card-header">
+        <h2>🔑 Gemini AI Configuration</h2>
+        <button class="btn btn-sm btn-ghost" onclick="closeGeminiModal()">✕</button>
+      </div>
+      <p class="muted">Your API key is stored locally in <code>gemini_config.json</code> on your PC (never shared or exported with progress). Solutions fetched from Gemini are cached locally so you never pay twice for the same question.</p>
+      <div class="mt-12">
+        <label class="metric-label">Gemini API Key</label>
+        <input type="password" id="geminiKeyInput" class="input mt-6" placeholder="AIza..." />
+        <div id="geminiKeyStatus" class="muted mt-6" style="font-size:0.78rem;"></div>
+      </div>
+      <div class="mt-12">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label class="metric-label">Gemini Model</label>
+          <button type="button" class="btn btn-sm btn-ghost" id="refreshModelsBtn" onclick="refreshGeminiModels()">↻ Refresh Models</button>
+        </div>
+        <select id="geminiModelSelect" class="select mt-6">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Vision-ready — Recommended)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro (Deepest Reasoning for Hard 2-Markers)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        </select>
+      </div>
+      <div id="geminiVerifyBanner" class="feedback-banner hidden mt-12"></div>
+      <div class="btn-row mt-16" style="justify-content:flex-end;">
+        <button class="btn btn-sm btn-danger" onclick="clearGeminiKey()">Clear Key</button>
+        <button id="saveGeminiBtn" class="btn btn-sm btn-accent" onclick="saveGeminiSettings()">Save &amp; Enable AI ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GATE Virtual Scientific Calculator Modal -->
+  <div id="calcModal" class="modal hidden" onclick="closeCalcModal()">
+    <div class="modal-card calc-modal-card" onclick="event.stopPropagation()">
+      <div class="card-header" style="margin-bottom:10px;">
+        <h2>🧮 GATE Virtual Calculator</h2>
+        <button class="btn btn-sm btn-ghost" onclick="closeCalcModal()">✕</button>
+      </div>
+      <div class="calc-screen">
+        <div id="calcExprText" class="calc-expr">&nbsp;</div>
+        <input type="text" id="calcDisplay" class="calc-display" value="0" readonly />
+      </div>
+      <div class="calc-grid" id="calcGrid">
+        <button class="calc-btn calc-fn" onclick="calcFn('mc')">MC</button>
+        <button class="calc-btn calc-fn" onclick="calcFn('mr')">MR</button>
+        <button class="calc-btn calc-fn" onclick="calcFn('m+')">M+</button>
+        <button class="calc-btn calc-fn" onclick="calcFn('m-')">M-</button>
+        <button class="calc-btn calc-danger" onclick="calcAction('clear')">C</button>
+
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.sin(')">sin</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.cos(')">cos</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.tan(')">tan</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.log10(')">log₁₀</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.log(')">ln</button>
+
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.sqrt(')">√</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('**2')">x²</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('**')">xʸ</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.exp(')">eˣ</button>
+        <button class="calc-btn calc-danger" onclick="calcAction('back')">⌫</button>
+
+        <button class="calc-btn calc-fn" onclick="calcInsert('(')">(</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert(')')">)</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.PI')">π</button>
+        <button class="calc-btn calc-fn" onclick="calcInsert('Math.E')">e</button>
+        <button class="calc-btn calc-op" onclick="calcInsert('/')">÷</button>
+
+        <button class="calc-btn" onclick="calcInsert('7')">7</button>
+        <button class="calc-btn" onclick="calcInsert('8')">8</button>
+        <button class="calc-btn" onclick="calcInsert('9')">9</button>
+        <button class="calc-btn calc-fn" onclick="calcFn('inv')">1/x</button>
+        <button class="calc-btn calc-op" onclick="calcInsert('*')">×</button>
+
+        <button class="calc-btn" onclick="calcInsert('4')">4</button>
+        <button class="calc-btn" onclick="calcInsert('5')">5</button>
+        <button class="calc-btn" onclick="calcInsert('6')">6</button>
+        <button class="calc-btn calc-fn" onclick="calcFn('fact')">n!</button>
+        <button class="calc-btn calc-op" onclick="calcInsert('-')">−</button>
+
+        <button class="calc-btn" onclick="calcInsert('1')">1</button>
+        <button class="calc-btn" onclick="calcInsert('2')">2</button>
+        <button class="calc-btn" onclick="calcInsert('3')">3</button>
+        <button class="calc-btn calc-fn" onclick="calcFn('log2')">log₂</button>
+        <button class="calc-btn calc-op" onclick="calcInsert('+')">+</button>
+
+        <button class="calc-btn" onclick="calcInsert('0')">0</button>
+        <button class="calc-btn" onclick="calcInsert('.')">.</button>
+        <button class="calc-btn calc-fn" onclick="calcFn('neg')">±</button>
+        <button class="calc-btn calc-eq" style="grid-column:span 2;" onclick="calcEvaluate()">=</button>
+      </div>
+      <div class="muted mt-6" style="font-size:0.74rem;">Uses radians for trig functions • Memory: <span id="calcMemBadge">0</span></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen 65-Question GATE CBT Mock Exam Modal -->
+  <div id="mockExamModal" class="mock-cbt-overlay hidden">
+    <div class="mock-cbt-shell" id="mockCbtShell"></div>
+  </div>
+
+  <!-- Ask AI Slide-Over / Side-by-Side Split Drawer -->
+  <aside id="aiDrawer" class="ai-drawer hidden">
+    <div id="aiQuestionPane" class="ai-question-pane hidden"></div>
+    <div class="ai-chat-pane">
+      <div class="ai-drawer-header">
+        <div>
+          <strong style="font-size:1rem;">🤖 GATE CS AI Tutor</strong>
+          <div id="aiContextLabel" class="muted" style="font-size:0.76rem;">General GATE CS Prep</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-ghost" onclick="resetAiChat()" title="Clear chat">🗑 Clear</button>
+          <button class="btn btn-sm btn-ghost" onclick="closeAiDrawer()">✕</button>
+        </div>
+      </div>
+
+      <div class="ai-quick-chips">
+        <button class="chip-btn" onclick="sendQuickAiPrompt('Explain the core concept and fastest trick to solve this.')">⚡ Fast trick</button>
+        <button class="chip-btn" onclick="sendQuickAiPrompt('Why are the other options wrong?')">❌ Why others fail</button>
+        <button class="chip-btn" onclick="sendQuickAiPrompt('Give me 1 similar GATE-level practice question with answer.')">🎯 Similar Q</button>
+      </div>
+
+      <div id="aiMessages" class="ai-messages"></div>
+
+      <div class="ai-input-bar">
+        <textarea id="aiChatInput" rows="2" placeholder="Ask any doubt, trap, or follow-up question... (Enter to send)"></textarea>
+        <button id="aiSendBtn" class="btn btn-accent" onclick="sendAiMessage()">Send</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2766 @@
+{
+  "CS1_2024_Q18": {
+    "qid": "CS1_2024_Q18",
+    "pattern": "Loop termination & integer division",
+    "answer": "C",
+    "options": {
+      "A": "The program prints 9 as output",
+      "B": "The program prints 10 as output",
+      "C": "The program gets stuck in an infinite loop",
+      "D": "The program prints 6 as output"
+    },
+    "trick": "Integer division `a / 12` becomes `0` whenever `0 <= a < 12`, trapping `a` at `1` forever!",
+    "solution_steps": [
+      "Initially `a = 6`, `b = 0`. Since `6 < 10`, enter while loop.",
+      "Iteration 1: `a = 6 / 12 + 1 = 0 + 1 = 1` (integer division). `a += 0` keeps `a = 1`.",
+      "Iteration 2+: `a = 1 < 10`, so `a = 1 / 12 + 1 = 1` again.",
+      "Loop never terminates -> infinite loop. Correct: (C)."
+    ]
+  },
+  "CS1_2024_Q19": {
+    "qid": "CS1_2024_Q19",
+    "pattern": "Recursion before vs after output",
+    "answer": "C",
+    "options": {
+      "A": "The program will not terminate",
+      "B": "The program will terminate with no output",
+      "C": "The program will terminate with 4321 as output",
+      "D": "The program will terminate with 1234 as output"
+    },
+    "trick": "Recursive call happens BEFORE `putchar(a)` and `a` is local to `fX()` -> stack reversal of input!",
+    "solution_steps": [
+      "`a` is local to `fX()`, so each stack frame stores its own character.",
+      "Calls 1..4 read `'1'..'4'` and recurse immediately; Call 5 reads `'\\n'` and returns.",
+      "Unwinding prints `'4'`, `'3'`, `'2'`, `'1'` -> `4321`. Correct: (C)."
+    ]
+  },
+  "CS1_2024_Q33": {
+    "qid": "CS1_2024_Q33",
+    "pattern": "Custom operator precedence & associativity",
+    "answer": "6",
+    "options": null,
+    "trick": "Parenthesize strictly from Highest precedence (+) down to Lowest (/) respecting Left/Right associativity.",
+    "solution_steps": [
+      "Expression: `3 + 1 + 5 * 2 / 7 + 2 - 4 - 7 - 6 / 2`.",
+      "1) `+` (Highest, Left): `(3+1+5)=9` and `(7+2)=9` -> `9 * 2 / 9 - 4 - 7 - 6 / 2`.",
+      "2) `-` (High, Right): `9 - (4 - (7 - 6)) = 9 - (4 - 1) = 6` -> `9 * 2 / 6 / 2`.",
+      "3) `*` (Medium, Right): `18 / 6 / 2`.",
+      "4) `/` (Low, Right): `18 / (6 / 2) = 18 / 3 = 6`. Answer: 6."
+    ]
+  },
+  "CS2_2024_Q13": {
+    "qid": "CS2_2024_Q13",
+    "pattern": "Parameter evaluation order",
+    "answer": "A",
+    "options": {
+      "A": "20101020",
+      "B": "10202010",
+      "C": "20102010",
+      "D": "10201020"
+    },
+    "trick": "Arguments `g(10), h(20)` evaluate right-to-left (`20` then `10`), THEN `f` executes top-to-bottom (`10` then `20`)!",
+    "solution_steps": [
+      "Right-to-left argument evaluation: `h(20)` prints `20`, `g(10)` prints `10`.",
+      "Inside `f(10, 20)`: `g(10)` prints `10`, then `h(20)` prints `20`.",
+      "Combined output: `20101020`. Correct: (A)."
+    ]
+  },
+  "CS2_2024_Q36": {
+    "qid": "CS2_2024_Q36",
+    "pattern": "Pointer subtraction vs value subtraction",
+    "answer": "B",
+    "options": {
+      "A": "4,8",
+      "B": "1,5",
+      "C": "8,5",
+      "D": "1,8"
+    },
+    "trick": "`q - p` counts elements (NOT bytes!), while `*q - *p` subtracts the double values.",
+    "solution_steps": [
+      "`p = &a[0]`, `q = p + 1 = &a[1]`.",
+      "`q - p` = `1` (element offset).",
+      "`*q - *p` = `25.0 - 20.0 = 5.0` -> `(int)5.0 = 5`.",
+      "Output: `1,5`. Correct: (B)."
+    ]
+  },
+  "CS1_2025_Q61": {
+    "qid": "CS1_2025_Q61",
+    "pattern": "Recursive array run-counting",
+    "answer": "5",
+    "options": null,
+    "trick": "`foo` adds 1 at each change `S[0] != S[1]` plus 1 at the end -> counts consecutive runs!",
+    "solution_steps": [
+      "Runs in `{0, 1, 2, 2, 2, 0, 0, 1, 1}` are `[0], [1], [2,2,2], [0,0], [1,1]` -> 5 runs.",
+      "Equivalently, 4 adjacent differences (`0!=1, 1!=2, 2!=0, 0!=1`) + 1 base case = `5`."
+    ]
+  },
+  "CS1_2026_Q34": {
+    "qid": "CS1_2026_Q34",
+    "pattern": "Block shadowing in C",
+    "answer": "9",
+    "options": null,
+    "trick": "`int i = 0;` inside `if(i < j)` shadows parameter `i` and dies at the closing brace `}`!",
+    "solution_steps": [
+      "`func(9, 10)` enters `if(9 < 10)` and declares inner `int i = 0`.",
+      "Inner `i` increments to 10; outer parameter `i` stays `9`.",
+      "After `if`, `printf(\"%d\", i)` prints outer parameter `i` = `9`."
+    ]
+  },
+  "CS1_2026_Q61": {
+    "qid": "CS1_2026_Q61",
+    "pattern": "Iterated-log recursion in C",
+    "answer": "65536",
+    "options": null,
+    "trick": "`bar(n) = floor(log2(n))`, so `foo` counts iterated logs: smallest `n` for `k` steps is the tower `2^(2^(...))` -> `1, 2, 4, 16, 65536`!",
+    "solution_steps": [
+      "`bar(n) = floor(log2(n))` for `n >= 1` (`bar(1)=0, bar(2)=1, bar(4)=2, bar(16)=4, bar(65536)=16`).",
+      "`foo(1) = 1`.",
+      "For `foo(n) = 2`, need smallest `n` with `bar(n) = 1` -> `n = 2`.",
+      "For `foo(n) = 3`, need smallest `n` with `bar(n) = 2` -> `n = 4`.",
+      "For `foo(n) = 4`, need smallest `n` with `bar(n) = 4` -> `n = 16`.",
+      "For `foo(n) = 5`, need smallest `n` with `bar(n) = 16` -> `n = 2^16 = 65536`."
+    ]
+  },
+  "CS2_2026_Q60": {
+    "qid": "CS2_2026_Q60",
+    "pattern": "Pointer aliasing trace",
+    "answer": "9",
+    "options": null,
+    "trick": "`ptr = &c` points to `c` (20), while `a = *(&b)` sets `a = b` (11).",
+    "solution_steps": [
+      "`a=5, b=11, c=20` -> `ptr=&a; *ptr=c` sets `a=20`.",
+      "`ptr=&c;` -> `*ptr` is `c` (20).",
+      "`a = *(&b);` -> `a` becomes `11`.",
+      "`c = *ptr - a = 20 - 11 = 9`. Output: `9`."
+    ]
+  },
+  "CS2_2024_Q48": {
+    "qid": "CS2_2024_Q48",
+    "pattern": "Bounded two-stack permutation",
+    "answer": "D",
+    "options": {
+      "A": "100, 200, 400, 300",
+      "B": "200, 300, 400, 100",
+      "C": "400, 200, 100, 300",
+      "D": "300, 200, 400, 100"
+    },
+    "trick": "`S2` capacity is 2, so you can park at most 2 elements in `S2` while outputting from `S1`!",
+    "solution_steps": [
+      "`PushToS2` (400 -> S2), `GenerateOutput` (300), `GenerateOutput` (200).",
+      "`PushToS1` (400 -> S1), `GenerateOutput` (400), `GenerateOutput` (100).",
+      "Sequence `300, 200, 400, 100` is achievable! (A) and (B) need parking 3 items in S2; (C) cannot reverse {300,200,100} into 200,100,300. Correct: (D)."
+    ]
+  },
+  "CS2_2025_Q45": {
+    "qid": "CS2_2025_Q45",
+    "pattern": "O(1) Min-Stack augmentation",
+    "answer": "A",
+    "options": {
+      "A": "Keep with every record in the stack, a pointer to the record with the smallest key below it.",
+      "B": "Keep a pointer to the record with the smallest key in the stack.",
+      "C": "Keep an auxiliary array in which the key values of the records in the stack are maintained in sorted order.",
+      "D": "Keep a Min-Heap in which the key values of the records in the stack are maintained."
+    },
+    "trick": "Storing the running-min pointer inside EVERY stack node gives O(1) rollback on POP.",
+    "solution_steps": [
+      "Option (A) maintains O(1) PUSH, O(1) POP, and O(1) MIN.",
+      "(B) breaks on POP when min is removed; (C) & (D) worsen PUSH/POP beyond O(1). Correct: (A)."
+    ]
+  },
+  "CS1_2026_Q39": {
+    "qid": "CS1_2026_Q39",
+    "pattern": "Recursive linked list length",
+    "answer": "B",
+    "options": {
+      "A": "E1: head == NULL, E2: 1 + getListSize(head)",
+      "B": "E1: head->next == NULL, E2: 1 + getListSize(head->next)",
+      "C": "E1: head == NULL, E2: 1 + getListSize(head->next)",
+      "D": "E1: head->next == NULL, E2: 1 + getListSize(head)"
+    },
+    "trick": "`if(E1) return 1;` returns 1 (not 0), so `E1` must check the single-node base case `head->next == NULL`!",
+    "solution_steps": [
+      "List is non-empty. Single-node list has `head->next == NULL` and returns `1`.",
+      "Recursive step advances to `head->next` and adds 1: `1 + getListSize(head->next)`. Correct: (B)."
+    ]
+  },
+  "CS2_2026_Q50": {
+    "qid": "CS2_2026_Q50",
+    "pattern": "Stack + Queue output reconstruction",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "options": {
+      "A": "1S, 2Q, 3S, 4S, 5Q",
+      "B": "1Q, 2Q, 3S, 4S, 5Q",
+      "C": "1Q, 2Q, 3Q, 4S, 5S",
+      "D": "1S, 2S, 3S, 4Q, 5Q"
+    },
+    "trick": "Element `1` at position 3 can either be bottom of S or front of Q — test all 4 options directly!",
+    "solution_steps": [
+      "(A) S=[1,3,4]->pops 4,3,1; Q=[2,5]->dequeues 2,5 -> `4 3 1 2 5` (Valid).",
+      "(B) S=[3,4]->pops 4,3; Q=[1,2,5]->dequeues 1,2,5 -> `4 3 1 2 5` (Valid).",
+      "(C) gives `5 4 1 2 3`; (D) gives `3 2 1 4 5`. Correct: (A), (B)."
+    ]
+  },
+  "CS1_2024_Q41": {
+    "qid": "CS1_2024_Q41",
+    "pattern": "Bottom-up Build-Max-Heap",
+    "answer": "D",
+    "options": {
+      "A": "82, 90, 101",
+      "B": "82, 11, 93",
+      "C": "131, 11, 93",
+      "D": "131, 111, 90"
+    },
+    "trick": "Max-heapify puts global max `131` at root `A[0]`, and max of left/right subtrees (`111`, `90`) at `A[1], A[2]`.",
+    "solution_steps": [
+      "Heapify bottom-up from index 4 down to 0 on `[82, 101, 90, 11, 111, 75, 33, 131, 44, 93]`.",
+      "Index 3 (`11`) swaps with `131`; index 1 (`101`) swaps with `131`; index 0 (`82`) swaps with `131` then `111`.",
+      "Result starts with `131, 111, 90`. Correct: (D)."
+    ]
+  },
+  "CS1_2024_Q43": {
+    "qid": "CS1_2024_Q43",
+    "pattern": "Min-Heap max element index count",
+    "answer": "A",
+    "options": {
+      "A": "53",
+      "B": "52",
+      "C": "27",
+      "D": "1"
+    },
+    "trick": "In a Min-Heap of `n` distinct keys, max can sit at ANY leaf -> `ceil(n/2)` choices.",
+    "solution_steps": [
+      "Max cannot be an internal node (it would be smaller than its child).",
+      "Number of leaves in 105-node complete binary tree = `ceil(105 / 2) = 53`. Correct: (A)."
+    ]
+  },
+  "CS2_2024_Q39": {
+    "qid": "CS2_2024_Q39",
+    "pattern": "BST invariant from key set",
+    "answer": "A",
+    "options": {
+      "A": "Inorder traversal of T can be determined from V",
+      "B": "Root node of T can be determined from V",
+      "C": "Preorder traversal of T can be determined from V",
+      "D": "Postorder traversal of T can be determined from V"
+    },
+    "trick": "Inorder traversal of a BST is ALWAYS the sorted order of `V`, regardless of insertion sequence.",
+    "solution_steps": [
+      "Without insertion sequence, root, preorder, and postorder vary.",
+      "Inorder of any BST is always `sorted(V)`. Correct: (A)."
+    ]
+  },
+  "CS1_2025_Q35": {
+    "qid": "CS1_2025_Q35",
+    "pattern": "Heap height in edges",
+    "answer": "5",
+    "options": null,
+    "trick": "Height of a complete binary tree with `n` nodes = `floor(log2(n))`.",
+    "solution_steps": [
+      "For `n = 32`, `floor(log2(32)) = 5`. Answer: `5`."
+    ]
+  },
+  "CS1_2026_Q23": {
+    "qid": "CS1_2026_Q23",
+    "pattern": "1-indexed heap non-leaf indices",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "(n+1)/2",
+      "B": "(n-1)/2",
+      "C": "(n-3)/2",
+      "D": "n"
+    },
+    "trick": "For odd `n` in 1-indexed heap, internal nodes are `1 .. (n-1)/2` and leaves start at `(n+1)/2`!",
+    "solution_steps": [
+      "Last internal node = `floor(n/2) = (n-1)/2` (since `n` is odd).",
+      "Leaves are `(n+1)/2 .. n` -> `(A)` and `(D)` ARE leaves.",
+      "Both `(B) (n-1)/2` and `(C) (n-3)/2` are `<= floor(n/2)`, so neither is a leaf. Correct: (B), (C)."
+    ]
+  },
+  "CS1_2026_Q62": {
+    "qid": "CS1_2026_Q62",
+    "pattern": "BST Preorder to Postorder position",
+    "answer": "7",
+    "options": null,
+    "trick": "Split Preorder around root `50`: left `< 50` (5 nodes) all come BEFORE right `> 50` in postorder!",
+    "solution_steps": [
+      "Left subtree of `50` has 5 nodes `{25, 13, 40, 30, 47}` -> positions 1..5 in postorder.",
+      "Right subtree preorder is `75, 60, 70, 80, 77` -> root `75`, left child `60` (with right child `70`), right child `80` (with left child `77`).",
+      "Postorder of `60` subtree: `70, 60` -> so `60` is at position `5 + 2 = 7`.",
+      "Full postorder: `[13, 30, 47, 40, 25, 70, 60, 77, 80, 75, 50]` -> `60` is 7th. Answer: `7`."
+    ]
+  },
+  "CS1_2024_Q42": {
+    "qid": "CS1_2024_Q42",
+    "pattern": "T(sqrt(n)) recurrence",
+    "answer": "A",
+    "options": {
+      "A": "T(n) = Theta(n log log n)",
+      "B": "T(n) = Theta(n log n)",
+      "C": "T(n) = Theta(n^2 log n)",
+      "D": "T(n) = Theta(n^2 log log n)"
+    },
+    "trick": "Divide by `n`: `T(n)/n = T(sqrt(n))/sqrt(n) + 1`, and `sqrt` takes `log log n` steps to reach 2!",
+    "solution_steps": [
+      "Let `S(n) = T(n)/n`. Then `S(n) = S(n^(1/2)) + 1`.",
+      "Substitute `n = 2^(2^k)`: `S` drops `k -> k-1` per step, taking `k = log2(log2 n)` steps -> `S(n) = Theta(log log n)`.",
+      "Thus `T(n) = n * S(n) = Theta(n log log n)`. Correct: (A)."
+    ]
+  },
+  "CS1_2025_Q20": {
+    "qid": "CS1_2025_Q20",
+    "pattern": "Linear recurrence with n*2^n",
+    "answer": "A",
+    "options": {
+      "A": "T(n) = Theta(n^2 * 2^n)",
+      "B": "T(n) = Theta(n * 2^n)",
+      "C": "T(n) = Theta((log n)^2 * 2^n)",
+      "D": "T(n) = Theta(4^n)"
+    },
+    "trick": "Divide by `2^n`: `T(n)/2^n = T(n-1)/2^(n-1) + n`, which sums `1 + 2 + ... + n = Theta(n^2)`!",
+    "solution_steps": [
+      "Let `S(n) = T(n) / 2^n`. Then `S(n) = S(n-1) + n`, `S(0) = 1`.",
+      "`S(n) = 1 + n(n+1)/2 = Theta(n^2)`.",
+      "Multiply back by `2^n`: `T(n) = Theta(n^2 * 2^n)`. Correct: (A)."
+    ]
+  },
+  "CS1_2026_Q17": {
+    "qid": "CS1_2026_Q17",
+    "pattern": "Coupled Master Theorem recurrences",
+    "answer": "A",
+    "options": {
+      "A": "T1(n) = Theta(n^2)",
+      "B": "T1(n) = Theta(n^2 log2 n)",
+      "C": "T1(n) = Theta(n^(log4 5))",
+      "D": "T1(n) = Theta(n^(log4 5) log2 n)"
+    },
+    "trick": "Solve `T2(n)` first (`n^(log4 5) ~ n^1.16`), then plug into `T1(n)` where `n^(log2 4) = n^2` dominates `n^1.16`!",
+    "solution_steps": [
+      "For `T2(n) = 5T2(n/4) + Theta(log^2 n)`: `n^(log4 5) approx n^1.16` dominates `log^2 n` -> `T2(n) = Theta(n^(log4 5))`.",
+      "For `T1(n) = 4T1(n/2) + Theta(n^(log4 5))`: `n^(log2 4) = n^2` polynomially dominates `n^1.16` -> Case 1 of Master Theorem.",
+      "Hence `T1(n) = Theta(n^2)`. Correct: (A)."
+    ]
+  },
+  "CS2_2026_Q24": {
+    "qid": "CS2_2026_Q24",
+    "pattern": "Asymptotic growth ranking",
+    "answer": "A",
+    "options": {
+      "A": "log(n), n^(1/3), 2^(log n), log(n!)",
+      "B": "n^(1/3), log(n), log(n!), 2^(log n)",
+      "C": "log(n), n^(1/3), log(n!), 2^(log n)",
+      "D": "2^(log n), n^(1/3), log(n), log(n!)"
+    },
+    "trick": "`2^(log2 n) = n` and `log(n!) = Theta(n log n)`!",
+    "solution_steps": [
+      "Simplify: `log n`, `n^(1/3)`, `2^(log2 n) = n`, `log(n!) = Theta(n log n)`.",
+      "Increasing order: `log n < n^(1/3) < n < n log n`. Correct: (A)."
+    ]
+  },
+  "CS2_2026_Q38": {
+    "qid": "CS2_2026_Q38",
+    "pattern": "Optimal complexity of condition check",
+    "answer": "A",
+    "options": {
+      "A": "Theta(n)",
+      "B": "Theta(log n)",
+      "C": "Theta(n log n)",
+      "D": "Theta(n^2)"
+    },
+    "trick": "Strict increasing differences `(A[i+1]-A[i]) > (A[j+1]-A[j])` for all `i > j` just means adjacent differences are strictly increasing!",
+    "solution_steps": [
+      "Let `D[i] = A[i+1] - A[i]`. Condition holds iff `D[1] < D[2] < ... < D[n-1]`.",
+      "Checking adjacent pairs of `D` takes one linear scan `O(n)` and requires reading all `n` elements `Omega(n)`.",
+      "Optimal complexity: `Theta(n)`. Correct: (A)."
+    ]
+  },
+  "CS1_2024_Q17": {
+    "qid": "CS1_2024_Q17",
+    "pattern": "Single-pass sortedness check bounds",
+    "answer": "A",
+    "options": {
+      "A": "both O(N) and Omega(N)",
+      "B": "O(N) but not Omega(N)",
+      "C": "Omega(N) but not O(N)",
+      "D": "neither O(N) nor Omega(N)"
+    },
+    "trick": "Worst-case input (an already sorted array!) forces the single pass to inspect all `N-1` adjacent pairs.",
+    "solution_steps": [
+      "Upper bound: single pass makes at most `N-1` comparisons -> `O(N)`.",
+      "Worst-case lower bound: if array is sorted, loop cannot early-exit and makes `N-1` comparisons -> `Omega(N)`.",
+      "Hence both `O(N)` and `Omega(N)`. Correct: (A)."
+    ]
+  },
+  "CS1_2025_Q33": {
+    "qid": "CS1_2025_Q33",
+    "pattern": "Bubble sort swap count on reverse-sorted array",
+    "answer": "435",
+    "options": null,
+    "trick": "Reverse-sorted array has maximum inversions `n(n-1)/2` — every comparison swaps!",
+    "solution_steps": [
+      "`fun()` is Bubble Sort. On a descending array of `n = 30` distinct integers, every pair `(j, j+1)` is inverted.",
+      "Total swaps = `n(n-1)/2 = 30 * 29 / 2 = 435`."
+    ]
+  },
+  "CS1_2025_Q65": {
+    "qid": "CS1_2025_Q65",
+    "pattern": "Double hashing trace",
+    "answer": "10",
+    "options": null,
+    "trick": "Compute `h1(k) = k mod 11` and `h2(k) = 1 + (k mod 7)` step-by-step and mark occupied slots.",
+    "solution_steps": [
+      "63: `h1=8` -> slot 8.",
+      "50: `h1=6` -> slot 6.",
+      "25: `h1=3` -> slot 3.",
+      "79: `h1=2` -> slot 2.",
+      "67: `h1=1` -> slot 1.",
+      "24: `h1=2` (collision), `h2 = 1 + (24 mod 7) = 4`. `i=1`: `(2+4)%11 = 6` (collision); `i=2`: `(2+8)%11 = 10` (free!). Slot = `10`."
+    ]
+  },
+  "CS1_2026_Q24": {
+    "qid": "CS1_2026_Q24",
+    "pattern": "Linear probing empty slots",
+    "answer": "C",
+    "options": {
+      "A": "0",
+      "B": "10",
+      "C": "2",
+      "D": "1"
+    },
+    "trick": "Remember `h(x) = (x + 7) mod 11` wraps around 10 -> 0!",
+    "solution_steps": [
+      "1: `(1+7)%11 = 8` -> slot 8.",
+      "13: `(13+7)%11 = 9` -> slot 9.",
+      "22: `(22+7)%11 = 7` -> slot 7.",
+      "15: `(15+7)%11 = 0` -> slot 0.",
+      "11: `(11+7)%11 = 7` (occ) -> 8 (occ) -> 9 (occ) -> 10 (free!).",
+      "24: `(24+7)%11 = 9` (occ) -> 10 (occ) -> 0 (occ) -> 1 (free!).",
+      "Empty slots: `{2,3,4,5,6}`. Among options, ONLY `2` (C) is empty!"
+    ]
+  },
+  "CS2_2026_Q30": {
+    "qid": "CS2_2026_Q30",
+    "pattern": "Chaining longest chain",
+    "answer": "3",
+    "options": null,
+    "trick": "Compute `k mod 9` for each key and tally bucket frequencies.",
+    "solution_steps": [
+      "5%9=5, 28%9=1, 19%9=1, 15%9=6, 26%9=8, 33%9=6, 12%9=3, 17%9=8, 10%9=1.",
+      "Bucket 1 has `{28, 19, 10}` (length 3); buckets 6, 8 have length 2.",
+      "Longest chain length = `3`."
+    ]
+  },
+  "CS2_2026_Q32": {
+    "qid": "CS2_2026_Q32",
+    "pattern": "Merge sort void merges",
+    "answer": "3",
+    "options": null,
+    "trick": "Merge of sorted `L` and `R` is void iff `max(L) <= min(R)`!",
+    "solution_steps": [
+      "Level 1 pairs: `[10],[7]` (10>7, no); `[8],[19]` (8<=19, VOID #1); `[41],[35]` (41>35, no); `[25],[31]` (25<=31, VOID #2).",
+      "Level 2 pairs: `[7,10],[8,19]` (10>8, no); `[35,41],[25,31]` (41>25, no).",
+      "Level 3 root: `[7,8,10,19],[25,31,35,41]` -> `19 <= 25` (VOID #3!).",
+      "Total void merges = `3`."
+    ]
+  },
+  "CS1_2024_Q45": {
+    "qid": "CS1_2024_Q45",
+    "pattern": "Directed graph where DFS tree == BFS tree",
+    "answer": [
+      "C"
+    ],
+    "options": {
+      "A": "There are no back-edges in G with respect to the tree T",
+      "B": "There are no cross-edges in G with respect to the tree T",
+      "C": "There are no forward-edges in G with respect to the tree T",
+      "D": "The only edges in G are the edges in T"
+    },
+    "trick": "In BFS from `r`, no edge can jump forward >1 level (so forward edges are impossible!), whereas cross edges `(u,v)` at the same BFS level CAN exist in a shared DFS+BFS tree!",
+    "solution_steps": [
+      "Counterexample for (A) and (D): `r -> a -> b` with back-edge `b -> r`. `T = {r->a, a->b}` is both a DFS tree and a BFS tree.",
+      "Counterexample for (B): `r -> u, r -> v, u -> v`. BFS from `r` gives `T = {r->u, r->v}` (levels 0 and 1). DFS from `r` visiting `v` before `u` gives the SAME tree `T` and classifies `(u,v)` as a cross-edge!",
+      "For (C): Suppose `(u, v)` is a forward edge in `T` (so `u` is a proper ancestor of `v` at distance >= 2 in `T`). Then in BFS from `r`, `level(v) <= level(u) + 1`, contradicting that `T` has `v` at depth >= `depth(u) + 2`. Thus no forward edges can exist. Correct: (C)."
+    ]
+  },
+  "CS1_2024_Q60": {
+    "qid": "CS1_2024_Q60",
+    "pattern": "DFS forest edges & connected components",
+    "answer": "60",
+    "options": null,
+    "trick": "In any forest, `components = vertices - edges`!",
+    "solution_steps": [
+      "A spanning forest on `|V| = 100` vertices with `k` connected components has `|V| - k` tree edges.",
+      "`100 - k = 40` => `k = 60`."
+    ]
+  },
+  "CS2_2024_Q59": {
+    "qid": "CS2_2024_Q59",
+    "pattern": "Counting distinct MSTs",
+    "answer": "9",
+    "options": null,
+    "trick": "Lock in weight-1 edges first (`ab, af, cd, de`), then pick 1 of 3 weight-2 edges from left `{a,b,f}` to `g` and 1 of 3 weight-2 edges from right `{c,d,e}` to `g`!",
+    "solution_steps": [
+      "Weight-1 edges `ab, af, cd, de` form no cycles, so all 4 are in every MST, leaving 3 components: `{a,b,f}`, `{c,d,e}`, `{g}`.",
+      "To connect `{a,b,f}` to `{g}` with minimum cost, choose any 1 of the 3 weight-2 edges `(ag, bg, fg)` -> 3 choices.",
+      "To connect `{c,d,e}` to `{g}` with minimum cost, choose any 1 of the 3 weight-2 edges `(cg, dg, eg)` -> 3 choices.",
+      "Total distinct MSTs = `3 * 3 = 9`."
+    ]
+  },
+  "CS1_2025_Q64": {
+    "qid": "CS1_2025_Q64",
+    "pattern": "Threshold edge weight for every MST",
+    "answer": "5",
+    "options": null,
+    "trick": "Edge `(B,C)` with weight `x` is in EVERY MST iff `x` is strictly less than the heaviest edge on every alternative path from `B` to `C`!",
+    "solution_steps": [
+      "Alternative paths from B to C in the 4-vertex graph: `B-D-C` (max edge = 8), `B-A-C` (max edge = 7), `B-D-A-C` (edges 1, 6, 3 -> max edge = `6`).",
+      "The minimum over alternative paths of their bottleneck edge is `6` (via `B-D-A-C`, edge `A-D` of weight 6).",
+      "For `(B,C)` to be in EVERY MST (strictly cheaper than 6), `x < 6`. Max integer `x = 5`."
+    ]
+  },
+  "CS2_2025_Q59": {
+    "qid": "CS2_2025_Q59",
+    "pattern": "Tree diameter via two BFS runs",
+    "answer": "6",
+    "options": null,
+    "trick": "Two-BFS finds the exact diameter (longest path in edges) of any tree!",
+    "solution_steps": [
+      "From any starting node `v`, BFS reaches a farthest endpoint `u` of a diameter.",
+      "Second BFS from `u` finds `z`, the opposite endpoint of the diameter.",
+      "Tracing the longest path from the leftmost bottom leaf (depth 2 from left hub) through the spine to the rightmost leaf gives `6` edges."
+    ]
+  },
+  "CS1_2026_Q50": {
+    "qid": "CS1_2026_Q50",
+    "pattern": "DFS Parenthesis Theorem on DAG",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "d[u] < d[v] < f[v] < f[u]",
+      "B": "d[v] < d[u] < f[u] < f[v]",
+      "C": "d[v] < f[v] < d[u] < f[u]",
+      "D": "d[u] < d[v] < f[u] < f[v]"
+    },
+    "trick": "In a DAG there are NO back edges (eliminates B), and by Parenthesis Theorem intervals never partially overlap (eliminates D)!",
+    "solution_steps": [
+      "(A) Tree/Forward edge `(u,v)`: `d[u] < d[v] < f[v] < f[u]` (valid in DAG).",
+      "(C) Cross edge `(u,v)`: `d[v] < f[v] < d[u] < f[u]` (valid in DAG, e.g. `v` explored before `u`).",
+      "(B) `d[v] < d[u] < f[u] < f[v]` means `v` is an ancestor of `u`, making `(u,v)` a back-edge -> forms a cycle, impossible in a DAG!",
+      "(D) `d[u] < d[v] < f[u] < f[v]` violates the DFS Parenthesis Theorem -> impossible in any graph! Both (B) and (D) can never occur."
+    ]
+  },
+  "CS2_2026_Q37": {
+    "qid": "CS2_2026_Q37",
+    "pattern": "DAG single-source shortest path complexity",
+    "answer": "A",
+    "options": {
+      "A": "Theta(m + n)",
+      "B": "Theta(m + n log n)",
+      "C": "Theta(nm)",
+      "D": "Theta(n^3)"
+    },
+    "trick": "In a DAG, topological sort + single-pass edge relaxation runs in linear `Theta(V + E)` = `Theta(m + n)`!",
+    "solution_steps": [
+      "Run topological sort in `Theta(m + n)` time.",
+      "Process reachable vertices in topological order, relaxing each outgoing edge once -> `Theta(m + n)`. Correct: (A)."
+    ]
+  },
+  "CS2_2024_Q35": {
+    "qid": "CS2_2024_Q35",
+    "pattern": "Min replacements to sort (LNDS)",
+    "answer": "3",
+    "options": null,
+    "trick": "Keep the Longest Non-Decreasing Subsequence untouched and replace all other `n - LNDS` elements!",
+    "solution_steps": [
+      "Array `A = [2, 5, 3, 1, 4, 2, 6]` has length `7`.",
+      "Longest Non-Decreasing Subsequence: `[2, 3, 4, 6]` (length 4).",
+      "Minimum elements to replace = `7 - 4 = 3`."
+    ]
+  },
+  "CS1_2026_Q41": {
+    "qid": "CS1_2026_Q41",
+    "pattern": "Bellman-Ford k-hop DP properties",
+    "answer": "A",
+    "options": {
+      "A": "Only S1 is true",
+      "B": "Only S2 is true",
+      "C": "Both S1 and S2 are true",
+      "D": "Neither S1 nor S2 is true"
+    },
+    "trick": "Edge weights are integers (can be NEGATIVE!), so `d_k(u)` could be > `d_k(v)` if `(u,v)` has negative weight!",
+    "solution_steps": [
+      "S1: Allowing up to `k+1` edges includes all paths of length `<= k`, so `d_{k+1}(u) <= d_k(u)` is ALWAYS true.",
+      "S2: Counterexample: `s --(1)--> u --(-5)--> v` and `s --(10)--> v`? Wait: for `k=1`, `d_1(u) = 1`, `d_1(v) = 10` (Wait: with `s->v` of weight `-2` vs `u->v` of `-5`: `s->u(10)->v(-5)` has total 5; if edge `s->v` has weight `6`, `d_1(u)=10 > d_1(v)=6`, even though `(u,v)` is on shortest path `10-5=5 < 6`!). Thus S2 is FALSE. Correct: (A)."
+    ]
+  },
+  "CS2_2026_Q39": {
+    "qid": "CS2_2026_Q39",
+    "pattern": "2D DP loop dependency order",
+    "answer": "A",
+    "options": {
+      "A": "Both algorithms B1 and B2 are correct",
+      "B": "Algorithm B1 is correct, but B2 is incorrect",
+      "C": "Algorithm B2 is correct, but B1 is incorrect",
+      "D": "Both algorithms B1 and B2 are incorrect"
+    },
+    "trick": "`T[i][j]` depends on `(i-1, j)` and `(i, j-1)`, both having smaller `i+j` and smaller row/col -> both row-major and anti-diagonal work!",
+    "solution_steps": [
+      "B1 computes row-by-row (`i` increasing, `j` increasing), so `(i-1, j)` and `(i, j-1)` are already computed.",
+      "B2 computes by anti-diagonal `s = i + j` increasing from `2` to `2n`, and `(i-1)+j = i+(j-1) = s-1 < s`, so both dependencies are already computed.",
+      "Both B1 and B2 are correct. Correct: (A)."
+    ]
+  },
+  "CS1_2024_Q47": {
+    "qid": "CS1_2024_Q47",
+    "pattern": "3-var Majority function SOP/POS",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "options": {
+      "A": "F(X,Y,Z) = Pi(0,1,2,4)",
+      "B": "F(X,Y,Z) = XY + YZ + XZ",
+      "C": "F(X,Y,Z) is independent of input Y",
+      "D": "F(X,Y,Z) is independent of input X"
+    },
+    "trick": "`sum m(3,5,6,7)` is the 3-input Majority function (`XY + YZ + XZ`)!",
+    "solution_steps": [
+      "Complementary maxterms are `{0,1,2,4}` -> (A) is TRUE.",
+      "3-var K-map groups `(3,7)=YZ`, `(5,7)=XZ`, `(6,7)=XY` -> (B) is TRUE.",
+      "Depends symmetrically on all 3 variables X, Y, Z -> (C),(D) FALSE. Correct: (A), (B)."
+    ]
+  },
+  "CS1_2025_Q42": {
+    "qid": "CS1_2025_Q42",
+    "pattern": "4-var K-map minimization",
+    "answer": "A",
+    "options": {
+      "A": "b1'b0' + b2'b0' + b1 b2' b3",
+      "B": "b1'b0' + b2'b0'",
+      "C": "b2'b0' + b1 b2 b3",
+      "D": "b0'b2' + b3'"
+    },
+    "trick": "Notice minterm `11` (`1011`) is the only odd minterm (`b0 = 1`), so the minimal SOP MUST have a term with `b3 b2' b1`!",
+    "solution_steps": [
+      "Minterms: `0, 2, 4, 8, 10, 11, 12`.",
+      "Quad `{0, 4, 8, 12}` = `b1' b0'`; Quad `{0, 2, 8, 10}` = `b2' b0'`; Pair `{10, 11}` = `b3 b2' b1`.",
+      "Minimal SOP = `b1'b0' + b2'b0' + b3 b2' b1`. Correct: (A)."
+    ]
+  },
+  "CS2_2025_Q43": {
+    "qid": "CS2_2025_Q43",
+    "pattern": "4-var K-map symmetry",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "options": {
+      "A": "w'x'y'z' + wx'y'z' + w'x'yz' + wx'yz' + xz",
+      "B": "w'x'y'z' + w'x'yz' + wx'yz + xz",
+      "C": "w'x'y'z' + wx'y'z' + wx'y'z + xz",
+      "D": "x'z' + xz"
+    },
+    "trick": "Notice the K-map is `x'z' + xz` (XNOR of `x` and `z`!) — AND option (A) just splits `x'z'` into 4 explicit minterms!",
+    "solution_steps": [
+      "From the K-map, 1s appear in rows `00, 10` (`x'=1`) at cols `00, 10` (`z'=1`) -> quad `x'z'`.",
+      "And in rows `01, 11` (`x=1`) at cols `01, 11` (`z=1`) -> quad `xz`.",
+      "Option (D) is `x'z' + xz`. Option (A) expands `x'z'` into its 4 minterms + `xz`, which is also identically equal! Correct: (A), (D)."
+    ]
+  },
+  "CS1_2026_Q21": {
+    "qid": "CS1_2026_Q21",
+    "pattern": "Boolean XOR/XNOR equivalence",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "options": {
+      "A": "(P XOR Q)'",
+      "B": "P XOR Q",
+      "C": "P' XOR Q",
+      "D": "P' XOR Q'"
+    },
+    "trick": "Test all 4 truth-table rows `(P,Q) in {00, 01, 10, 11}`!",
+    "solution_steps": [
+      "For `(0,0)`: `(1+0) XOR (0) = 1 XOR 0 = 1`.",
+      "For `(0,1)`: `(1+1) XOR (1) = 1 XOR 1 = 0`.",
+      "For `(1,0)`: `(0+0) XOR (0) = 0 XOR 0 = 0`.",
+      "For `(1,1)`: `(0+1) XOR (0) = 1 XOR 0 = 1`.",
+      "This is `P XNOR Q`, which equals `(A) (P XOR Q)'` AND `(C) P' XOR Q`. Correct: (A), (C)."
+    ]
+  },
+  "CS2_2026_Q40": {
+    "qid": "CS2_2026_Q40",
+    "pattern": "4-var K-map octet reduction",
+    "answer": "B",
+    "options": {
+      "A": "A' + B' + C' + D'",
+      "B": "B'",
+      "C": "A'.B' + A.B",
+      "D": "A'"
+    },
+    "trick": "8 minterms `{0,1,2,3,8,9,10,11}` = ALL binary numbers where bit `B = 0`!",
+    "solution_steps": [
+      "In `ABCD`, `0..3` have `A=0, B=0` and `8..11` have `A=1, B=0`, covering all combinations of `A, C, D` with `B=0`.",
+      "Minimal SOP = `B'`. Correct: (B)."
+    ]
+  },
+  "CS1_2024_Q64": {
+    "qid": "CS1_2024_Q64",
+    "pattern": "Cascaded 2:1 MUX circuit",
+    "answer": "4",
+    "options": null,
+    "trick": "`X1=X2=1` fixes M1 output `Q1=1`; `X3=X4=0` fixes M2 output `Q2=0`!",
+    "solution_steps": [
+      "`Q1 = 1` regardless of `A`, and `Q2 = 0` regardless of `B`.",
+      "M3 selects `Q1` when `C=0` and `Q2` when `C=1`, so `Y = C'`.",
+      "Out of 8 `(A, B, C)` combos, `C=0` gives 4 combinations (`A in {0,1}, B in {0,1}`). Answer: `4`."
+    ]
+  },
+  "CS1_2025_Q59": {
+    "qid": "CS1_2025_Q59",
+    "pattern": "FSM state minimization",
+    "answer": "5",
+    "options": null,
+    "trick": "Group states by output pair `(f|0, f|1)` first, then split only if next states fall into different groups!",
+    "solution_steps": [
+      "0-equivalence (by outputs): `{A, B, C, E}` (0,0), `{D, H}` (1,0), `{F}` (1,1), `{G}` (0,1).",
+      "Check `{A,B,C,E}` on `X=0`: `A->F(1,1), C->F(1,1)`, while `B->D(1,0), E->D(1,0)`. So `{A, C}` and `{B, E}` split!",
+      "Check `A` vs `C`: on `X=0` both `->F`; on `X=1` `A->B, C->E` (same class `{B,E}`) -> `A ~ C`.",
+      "Check `B` vs `E`: both `-> D` on 0 and `-> C` on 1 -> `B ~ E`. Check `D` vs `H`: both `-> G` on 0 and `-> A` on 1 -> `D ~ H`.",
+      "Minimal equivalence classes: `{A,C}, {B,E}, {D,H}, {F}, {G}` -> `5` states."
+    ]
+  },
+  "CS2_2025_Q34": {
+    "qid": "CS2_2025_Q34",
+    "pattern": "Ripple counter frequency division",
+    "answer": "250",
+    "options": null,
+    "trick": "4-bit ripple counter divides clock frequency by `2^4 = 16`, so `f_clk = 16 / T_last`!",
+    "solution_steps": [
+      "Period at 4th flip-flop = `64 us` -> frequency at 4th FF = `1 / (64 * 10^-6) = 15.625 kHz`.",
+      "Input ripple counter clock frequency = `16 * 15.625 kHz = 250 kHz`."
+    ]
+  },
+  "CS1_2026_Q37": {
+    "qid": "CS1_2026_Q37",
+    "pattern": "Synchronous D-FF counter design",
+    "answer": "B",
+    "options": {
+      "A": "D1 = P Q1 + P' Q0 + Q1 Q0, D0 = P Q0 + P' Q1 + Q1 Q0'",
+      "B": "D1 = P' Q1 + P' Q0 + Q1 Q0, D0 = P' Q0' + P' Q1 + Q1 Q0'",
+      "C": "D1 = P' Q1' + P' Q0 + Q1 Q0, D0 = P' Q0 + P' Q1 + Q1 Q0'",
+      "D": "D1 = P Q1' + P' Q0 + Q1 Q0, D0 = P Q0' + P' Q1 + Q1 Q0'"
+    },
+    "trick": "Plug row `(P=0, Q1=1, Q0=1 -> Q1+=1, Q0+=1)` and `(P=1, Q1=0, Q0=1 -> Q1+=0, Q0+=0)` into options!",
+    "solution_steps": [
+      "Since D-FFs are used, `D1 = Q1+` and `D0 = Q0+`.",
+      "K-map for `Q1+` (`minterms (P,Q1,Q0) = 1, 2, 3, 7`) gives `P'Q1 + P'Q0 + Q1Q0`.",
+      "K-map for `Q0+` (`minterms 0, 2, 3, 6`) gives `P'Q0' + P'Q1 + Q1Q0'`. Correct: (B)."
+    ]
+  },
+  "CS2_2026_Q59": {
+    "qid": "CS2_2026_Q59",
+    "pattern": "2:4 Decoder + 4:1 MUX counting",
+    "answer": "6",
+    "options": null,
+    "trick": "Fix `(S1, S0)` case-by-case and count valid `(A, B)` pairs!",
+    "solution_steps": [
+      "`S1 S0 = 00`: `Y = D0 = A'B'` -> 1 combo (`00`).",
+      "`S1 S0 = 01`: `Y = 0` -> 0 combos.",
+      "`S1 S0 = 10`: `Y = 1` -> 4 combos (any A,B).",
+      "`S1 S0 = 11`: `Y = D3 = AB` -> 1 combo (`11`).",
+      "Total = `1 + 0 + 4 + 1 = 6`."
+    ]
+  },
+  "CS1_2024_Q13": {
+    "qid": "CS1_2024_Q13",
+    "pattern": "5-bit 2's complement overflow",
+    "answer": "B",
+    "options": {
+      "A": "A + B",
+      "B": "A - B",
+      "C": "B - A",
+      "D": "2 * B"
+    },
+    "trick": "Convert to signed decimal immediately! 5-bit 2's complement range is `[-16, +15]`.",
+    "solution_steps": [
+      "`A = 01010_2 = +10`, `B = 11010_2 = -16 + 8 + 2 = -6`.",
+      "`A + B = 4` (in range); `B - A = -16` (in range); `2 * B = -12` (in range).",
+      "`A - B = 10 - (-6) = +16`, which exceeds `+15` -> OVERFLOW! Correct: (B)."
+    ]
+  },
+  "CS2_2024_Q14": {
+    "qid": "CS2_2024_Q14",
+    "pattern": "Largest finite IEEE 754 float",
+    "answer": "B",
+    "options": {
+      "A": "S=0, E=01111111, M=all 1s",
+      "B": "S=0, E=11111110, M=all 1s",
+      "C": "S=0, E=11111111, M=all 1s",
+      "D": "S=0, E=01111111, M=all 0s"
+    },
+    "trick": "`E = 11111111` (255) is reserved for `Inf` / `NaN`, NOT a valid finite number!",
+    "solution_steps": [
+      "(C) has `E = 255` and `M != 0`, which encodes `NaN`.",
+      "Largest valid finite floating-point number has `S=0`, `E=254 (11111110)`, `M = all 1s`. Correct: (B)."
+    ]
+  },
+  "CS2_2024_Q49": {
+    "qid": "CS2_2024_Q49",
+    "pattern": "Cross-radix number equality",
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "64 in radix-10",
+      "B": "100 in radix-8",
+      "C": "50 in radix-16",
+      "D": "121 in radix-7"
+    },
+    "trick": "Convert `224_5` to decimal (`64`), then convert 64 to bases 8, 16, 7.",
+    "solution_steps": [
+      "`224_5 = 2*25 + 2*5 + 4 = 50 + 10 + 4 = 64_10` -> (A) is TRUE.",
+      "`100_8 = 8^2 = 64_10` -> (B) is TRUE.",
+      "`50_16 = 5*16 = 80_10` -> (C) FALSE.",
+      "`121_7 = 49 + 14 + 1 = 64_10` -> (D) is TRUE. Correct: (A), (B), (D)."
+    ]
+  },
+  "CS1_2025_Q25": {
+    "qid": "CS1_2025_Q25",
+    "pattern": "2's complement sign extension",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "1000 1010 in 8-bits",
+      "B": "1111 1010 in 8-bits",
+      "C": "1000 0000 0000 1010 in 16-bits",
+      "D": "1111 1111 1111 1010 in 16-bits"
+    },
+    "trick": "Sign-extension replicates the sign bit (`1`), NOT zeros!",
+    "solution_steps": [
+      "`-6` in 4-bit 2's complement is `1010`.",
+      "Extending to 8 bits copies `1` -> `1111 1010` (B); extending to 16 bits -> `1111 1111 1111 1010` (D). Correct: (B), (D)."
+    ]
+  },
+  "CS2_2025_Q49": {
+    "qid": "CS2_2025_Q49",
+    "pattern": "IEEE 754 hex decoding & relations",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "4(X + Y) + Z = 0",
+      "B": "2Y - Z = 0",
+      "C": "4X + 3Z = 0",
+      "D": "X + Y + Z = 0"
+    },
+    "trick": "Decode top 3 hex nibbles directly to `(S, E, top M)`!",
+    "solution_steps": [
+      "`RX = 0xC1100000`: `1 10000010 0010...` -> `S=1, E=130 (+3), 1.001_2 = 1.125` -> `X = -1.125 * 8 = -9`.",
+      "`RY = 0x40C00000`: `0 10000001 1000...` -> `S=0, E=129 (+2), 1.1_2 = 1.5` -> `Y = +1.5 * 4 = 6`.",
+      "`RZ = 0x41400000`: `0 10000010 1000...` -> `S=0, E=130 (+3), 1.1_2 = 1.5` -> `Z = +1.5 * 8 = 12`.",
+      "Check: `4(-9+6)+12 = 0` (A), `2(6)-12 = 0` (B), `4(-9)+3(12) = 0` (C), `-9+6+12 = 9 != 0` (D). Correct: (A), (B), (C)."
+    ]
+  },
+  "CS1_2026_Q36": {
+    "qid": "CS1_2026_Q36",
+    "pattern": "IEEE 754 single-precision addition",
+    "answer": "C",
+    "options": {
+      "A": "35C80000",
+      "B": "35CC0000",
+      "C": "35E80000",
+      "D": "35EC0000"
+    },
+    "trick": "Align smaller exponent to larger exponent (`exp_X - exp_Y = 2`), add mantissas!",
+    "solution_steps": [
+      "`X = 0x35C00000`: `E = 0x6B = 107`, mantissa `1.1_2` -> `1.1_2 * 2^(-20)`.",
+      "`Y = 0x34A00000`: `E = 0x69 = 105`, mantissa `1.01_2` -> `1.01_2 * 2^(-22) = 0.0101_2 * 2^(-20)`.",
+      "`Z = X + Y = (1.1000 + 0.0101)_2 * 2^(-20) = 1.1101_2 * 2^(-20)`.",
+      "Sign=0, E=0x6B (`0110 1011`), Mantissa top nibble `1101 = D`? Wait: `0|01101011|110100...` grouped by 4 bits: `0011 0101 1110 1000 ...` = `0x35E80000`! Correct: (C)."
+    ]
+  },
+  "CS2_2026_Q34": {
+    "qid": "CS2_2026_Q34",
+    "pattern": "IEEE 754 hex to decimal NAT",
+    "answer": "-60.25",
+    "options": null,
+    "trick": "`0xC2710000` -> `1 10000100 11100010...` -> `E = 132 (exp +5)` -> shift binary point right 5 places!",
+    "solution_steps": [
+      "`C2710000` = `1100 0010 0111 0001 0000...`",
+      "`S = 1` (negative), `E = 10000100_2 = 132`, exponent = `132 - 127 = 5`.",
+      "Mantissa = `1.1110001_2`. Multiply by `2^5`: `111100.01_2` = `60 + 0.25 = 60.25`.",
+      "With sign `1`: `-60.25`."
+    ]
+  },
+  "CS1_2024_Q27": {
+    "qid": "CS1_2024_Q27",
+    "pattern": "Probability set laws & independence",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "The two events A and B are independent",
+      "B": "P(A U B) = 0.7",
+      "C": "P(A cap B^c) = 0.2",
+      "D": "P(A^c cap B^c) = 0.4"
+    },
+    "trick": "Check `P(A)*P(B) = 0.15 != 0.1`, then use Venn diagram regions `0.2 | 0.1 | 0.4` (outside `0.3`, NOT `0.4`)!",
+    "solution_steps": [
+      "`P(A)*P(B) = 0.3 * 0.5 = 0.15 != 0.1 = P(A cap B)` -> NOT independent (A is false).",
+      "`P(A U B) = 0.3 + 0.5 - 0.1 = 0.7` -> (B) is TRUE.",
+      "`P(A cap B^c) = P(A) - P(A cap B) = 0.3 - 0.1 = 0.2` -> (C) is TRUE.",
+      "`P(A^c cap B^c) = 1 - P(A U B) = 1 - 0.7 = 0.3 != 0.4` -> (D) is FALSE. Correct: (B), (C)."
+    ]
+  },
+  "CS1_2024_Q63": {
+    "qid": "CS1_2024_Q63",
+    "pattern": "Conditional probability without replacement",
+    "answer": "0.375",
+    "options": null,
+    "trick": "Once the 1st ball is known to be red, the bag has 9 red and 15 blue balls left (`9 / 24`)!",
+    "solution_steps": [
+      "Remaining balls after 1st red drawn: `9` red, `15` blue (`24` total).",
+      "`P(2nd red | 1st red) = 9 / 24 = 3 / 8 = 0.375`."
+    ]
+  },
+  "CS1_2025_Q32": {
+    "qid": "CS1_2025_Q32",
+    "pattern": "Bayes' Theorem coin problem",
+    "answer": "0.5",
+    "options": null,
+    "trick": "4 regular coins each give `P(HH)=1/4` (total weight `4 * 1/4 = 1`); 1 fake coin gives `P(HH)=1` (total weight `1`) -> `1 / (1 + 1) = 0.5`!",
+    "solution_steps": [
+      "`P(Fake) = 1/5`, `P(HH | Fake) = 1`. `P(Reg) = 4/5`, `P(HH | Reg) = (0.5)^2 = 0.25`.",
+      "`P(Fake | HH) = (0.2 * 1) / (0.2 * 1 + 0.8 * 0.25) = 0.2 / (0.2 + 0.2) = 0.50`."
+    ]
+  },
+  "CS1_2025_Q58": {
+    "qid": "CS1_2025_Q58",
+    "pattern": "Continuous PDF normalization & interval probability",
+    "answer": "0.302",
+    "options": null,
+    "trick": "Since `P(2<=x<=3) / P(1<=x<=4)` cancels `C`, just compute `(3^3 - 2^3) / (4^3 - 1^3) = 19 / 63`!",
+    "solution_steps": [
+      "`int_1^4 C x^2 dx = C [x^3 / 3]_1^4 = C (64 - 1)/3 = 21C = 1 => C = 1/21`.",
+      "`P(2 <= X <= 3) = (1/21) * (27 - 8)/3 = 19 / 63 approx 0.30158 -> 0.302`."
+    ]
+  },
+  "CS2_2025_Q65": {
+    "qid": "CS2_2025_Q65",
+    "pattern": "Expected length of uniform random subinterval",
+    "answer": "0.74",
+    "options": null,
+    "trick": "Split at `U = 0.4`: if `U < 0.4`, length is `1 - U`; if `U > 0.4`, length is `U`!",
+    "solution_steps": [
+      "`E[L] = int_0^{0.4} (1 - u) du + int_{0.4}^1 u du`.",
+      "`= [u - u^2/2]_0^{0.4} + [u^2/2]_{0.4}^1 = (0.4 - 0.08) + (0.5 - 0.08) = 0.32 + 0.42 = 0.74`."
+    ]
+  },
+  "CS1_2026_Q58": {
+    "qid": "CS1_2026_Q58",
+    "pattern": "Discrete expectation E[X]",
+    "answer": "4.25",
+    "options": null,
+    "trick": "Group equal-probability terms before adding: `(1+2+5+7)/6 + (3+4+6+8)/12`!",
+    "solution_steps": [
+      "`E[X] = (1+2+5+7)*(1/6) + (3+4+6+8)*(1/12) = 15/6 + 21/12 = 30/12 + 21/12 = 51/12 = 17/4 = 4.25`."
+    ]
+  },
+  "CS2_2026_Q63": {
+    "qid": "CS2_2026_Q63",
+    "pattern": "Conditional probability over overlapping coin toss subsets",
+    "answer": "0.5",
+    "options": null,
+    "trick": "In `E2` (2H, 2T on `{1,2,3,5}`), toss #2 is H with probability `1/2`, and tosses `{4,6}` are independent!",
+    "solution_steps": [
+      "Given `E2`, tosses `{1,2,3,5}` have 2 heads and 2 tails, so by symmetry `P(toss 2 = H | E2) = 1/2`.",
+      "Tosses 4 and 6 are completely independent of `E2` (each H with prob 1/2).",
+      "Case 1 (`toss 2 = H`, prob 1/2): need >=1 H in `{4,6}` -> prob `3/4`.",
+      "Case 2 (`toss 2 = T`, prob 1/2): need both `{4,6}` to be H -> prob `1/4`.",
+      "`P(E1 | E2) = (1/2)*(3/4) + (1/2)*(1/4) = 1/2 = 0.5`."
+    ]
+  },
+  "CS1_2024_Q12": {
+    "qid": "CS1_2024_Q12",
+    "pattern": "Product of eigenvalues = determinant",
+    "answer": "B",
+    "options": {
+      "A": "-1",
+      "B": "0",
+      "C": "1",
+      "D": "2"
+    },
+    "trick": "Rows `[1,2,3], [4,5,6], [7,8,9]` are in arithmetic progression (`R1 + R3 = 2*R2`), so `det = 0`!",
+    "solution_steps": [
+      "Product of all eigenvalues equals `det(A)`.",
+      "Since `R3 - R2 = (3,3,3) = R2 - R1`, the rows are linearly dependent, so `det(A) = 0`. Correct: (B)."
+    ]
+  },
+  "CS1_2024_Q49": {
+    "qid": "CS1_2024_Q49",
+    "pattern": "Rank-Nullity for n x m (m > n) Ax = 0",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "options": {
+      "A": "There exist at least m - n linearly independent solutions to this system",
+      "B": "There exist m - n linearly independent vectors such that every solution is a linear combination of these vectors",
+      "C": "There exists a non-zero solution in which at least m - n variables are 0",
+      "D": "There exists a solution in which at least n variables are non-zero"
+    },
+    "trick": "Test `A = 0` (zero matrix) to kill (B) and (D), wait: if `A = 0`, ALL `m` vars can be non-zero, wait: for (C) if `A` has `n` pivot columns and `m-n` free vars, set `m-n-1` free vars to 0 and 1 free var to 1 -> wait: then at least `m - n - 1` vars are 0 (OR pick `n+1` columns -> dependent -> linear combo = 0 using `<= n+1` nonzeros, so `>= m - n - 1` zeros! Wait: can you ALWAYS have `m - n` zeros? Let `A = [1, 1]` (`n=1, m=2`, `m-n=1`): any nonzero solution `x1 + x2 = 0` has `x1 = -x2 != 0`, so ZERO variables are 0!! Thus (C) is FALSE!!).",
+    "solution_steps": [
+      "WAIT — always test a tiny `1 x 2` matrix like `A = [1, 1]` (`n=1, m=2, m-n=1`)!",
+      "(A): `rank(A) <= n => nullity(A) = m - rank(A) >= m - n`, so there exist AT LEAST `m - n` linearly independent solutions -> TRUE!",
+      "(B): If `A = 0`, `nullity = m > m - n`, so `m - n` vectors cannot span the whole null space -> FALSE.",
+      "(C): For `A = [1, 1]` (`m-n = 1`), any non-zero solution `(t, -t)` has NO zero entries (`0 < 1`) -> FALSE.",
+      "(D): `x = 0` is a solution, wait: 'There exists A solution in which at least n variables are non-zero' — what if `A = [1, 0]` (`n=1, m=2`)? Wait: `(0, 1)` has 1 non-zero (`>= n`), what if `A = [[1,0,0],[0,0,0]]` (`n=2, m=3`)? Solutions `(0, a, b)` -> pick `a=1, b=1` (2 non-zeros >= n)! What if `A = I_n | 0`? Wait: if `rank = n`, e.g., `n=2, m=3`, `A = [[1,0,1],[0,1,1]]`, solution `(-1,-1,1)` has 3 nonzeros! Wait: when can EVERY nonzero solution have `< n` nonzeros? If `A = [[1,1,0],[0,0,1]]` (`n=2, m=3`): `x3=0, x1=-x2`, pick `(1,-1,0)` -> `2 >= n` nonzeros! Wait: what if `n=2, m=3` and `A = [[1,0,0],[0,1,0]]`? Then `x1=0, x2=0, x3=t` -> AT MOST 1 variable (`x3`) can be non-zero!! `1 < n = 2`!! So (D) is ALSO FALSE!!",
+      "Therefore ONLY (A) is always TRUE!"
+    ]
+  },
+  "CS1_2025_Q41": {
+    "qid": "CS1_2025_Q41",
+    "pattern": "Eigenvalues of A^13 via A^2 = cI",
+    "answer": "D",
+    "options": {
+      "A": "1, -1",
+      "B": "2*sqrt(2), -2*sqrt(2)",
+      "C": "4*sqrt(2), -4*sqrt(2)",
+      "D": "64*sqrt(2), -64*sqrt(2)"
+    },
+    "trick": "`A^2 = 2I`, so eigenvalues of `A` are `+-sqrt(2)`, and of `A^13` are `+-(sqrt(2))^13 = +-64*sqrt(2)`!",
+    "solution_steps": [
+      "Characteristic equation: `(1-L)(-1-L) - 1 = L^2 - 2 = 0 => L = +-sqrt(2)`.",
+      "Eigenvalues of `A^13` are `(+-sqrt(2))^13 = +- 2^6 * sqrt(2) = +- 64*sqrt(2)`. Correct: (D)."
+    ]
+  },
+  "CS2_2025_Q11": {
+    "qid": "CS2_2025_Q11",
+    "pattern": "Matrix power A^8",
+    "answer": "C",
+    "options": {
+      "A": "25 I",
+      "B": "125 I",
+      "C": "625 I",
+      "D": "3125 I"
+    },
+    "trick": "`A^2 = 5I`, so `A^8 = (A^2)^4 = 5^4 I = 625 I`!",
+    "solution_steps": [
+      "Compute `A^2 = [[1,2],[2,-1]]^2 = [[5,0],[0,5]] = 5I`.",
+      "`A^8 = (5I)^4 = 625I`. Correct: (C)."
+    ]
+  },
+  "CS1_2026_Q20": {
+    "qid": "CS1_2026_Q20",
+    "pattern": "Null space vector implications",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "Determinant of M is 1",
+      "B": "Determinant of M is 0",
+      "C": "Rank of M is 1",
+      "D": "There are at least two non-zero vectors in the null space of M"
+    },
+    "trick": "A non-zero vector `v` in `Null(M)` immediately makes `M` singular (`det(M) = 0`), AND `2v, 3v, ...` are infinitely many non-zero vectors in `Null(M)`!",
+    "solution_steps": [
+      "Since `(0,1,0,...,0) != 0` is in `Null(M)`, `M` is not invertible -> `det(M) = 0` -> (B) TRUE, (A) FALSE.",
+      "(C) Rank can be anything in `0..n-1` -> FALSE.",
+      "(D) `Null(M)` is a vector space over `R`, so any nonzero scalar multiple `c * v` (`c != 0`) is also in `Null(M)` -> infinitely many non-zero vectors -> (D) TRUE. Correct: (B), (D)."
+    ]
+  },
+  "CS2_2026_Q31": {
+    "qid": "CS2_2026_Q31",
+    "pattern": "2x2 system with multiple solutions",
+    "answer": "24",
+    "options": null,
+    "trick": "For `a1 x + b1 y = c1` and `a2 x + b2 y = c2` to have infinite solutions: `a1/a2 = b1/b2 = c1/c2`!",
+    "solution_steps": [
+      "`a / 16 = 1 / a = b / 24`.",
+      "`a^2 = 16 => a = +-4`. If `a = 4`, `b = 24/4 = 6 => ab = 24`. If `a = -4`, `b = -6 => ab = 24`.",
+      "Product `a * b = 24` in both cases."
+    ]
+  },
+  "CS2_2026_Q62": {
+    "qid": "CS2_2026_Q62",
+    "pattern": "Determinant scaling det(kA)",
+    "answer": "48",
+    "options": null,
+    "trick": "`det(kA) = k^n * det(A)` for an `n x n` matrix!",
+    "solution_steps": [
+      "Order `n = 4`, `det(A) = 3`.",
+      "`det(2A) = 2^4 * det(A) = 16 * 3 = 48`."
+    ]
+  },
+  "CS1_2024_Q11": {
+    "qid": "CS1_2024_Q11",
+    "pattern": "Non-differentiable points of max{x, x^3}",
+    "answer": "D",
+    "options": {
+      "A": "{-1, 1, 2}",
+      "B": "{-2, -1, 1}",
+      "C": "{0, 1}",
+      "D": "{-1, 0, 1}"
+    },
+    "trick": "Corners of `max{f, g}` occur where `f(x) = g(x)` AND `f'(x) != g'(x)`!",
+    "solution_steps": [
+      "Solve `x = x^3 => x(x^2 - 1) = 0 => x in {-1, 0, 1}`.",
+      "At `x = -1`: `1 != 3(-1)^2 = 3`. At `x = 0`: `1 != 0`. At `x = 1`: `1 != 3`.",
+      "All three points are sharp corners -> `{-1, 0, 1}`. Correct: (D)."
+    ]
+  },
+  "CS2_2024_Q16": {
+    "qid": "CS2_2024_Q16",
+    "pattern": "King's property definite integral",
+    "answer": "B",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "-1"
+    },
+    "trick": "Replace `x` with `2 - x` inside `int_0^2 f(x) dx` and add!",
+    "solution_steps": [
+      "`I = int_0^2 f(x) dx = int_0^2 f(2 - x) dx`.",
+      "Add both: `2I = int_0^2 (f(x) + f(2 - x)) dx = int_0^2 1 dx = 2 => I = 1`. Correct: (B)."
+    ]
+  },
+  "CS1_2025_Q31": {
+    "qid": "CS1_2025_Q31",
+    "pattern": "Piecewise differentiability at boundary",
+    "answer": "-2.0",
+    "options": null,
+    "trick": "Match derivatives at `x=1` to get `a`, then match values at `x=1` to get `b`!",
+    "solution_steps": [
+      "For `x >= 1`, `f(1) = 1 + 1 + 1 = 3` and `f'(x) = 3x^2 + 2x => f'(1+) = 5`.",
+      "For `x < 1`, `f'(1-) = a`, so `a = 5`.",
+      "Continuity at `x = 1`: `a(1) + b = 3 => 5 + b = 3 => b = -2.0`."
+    ]
+  },
+  "CS1_2026_Q32": {
+    "qid": "CS1_2026_Q32",
+    "pattern": "Continuity with log singularity",
+    "answer": "3",
+    "options": null,
+    "trick": "`ln(1/x) -> +infinity` as `x -> 0+`, forcing `c2 = 0` immediately!",
+    "solution_steps": [
+      "As `x -> 0+`, `e^x -> 1` and `ln(1/x) -> +infinity`.",
+      "For `lim_{x->0+} f(x)` to equal `f(0) = 3`, we must have `c2 = 0` and `c1 * 1 = 3`.",
+      "Thus `c1 + c2 = 3 + 0 = 3`."
+    ]
+  },
+  "CS2_2026_Q64": {
+    "qid": "CS2_2026_Q64",
+    "pattern": "Discontinuities of decimal-digit indicator",
+    "answer": "40",
+    "options": null,
+    "trick": "Within each `0.d0 .. 0.d9` block (`d=0..9`), `f` jumps at `.d2` (0->1), `.d4` (1->0), `.d6` (0->1), and `.d8` (1->0) -> 4 jumps per tenth!",
+    "solution_steps": [
+      "Using standard decimal representation (where `0.d2000...` has 2nd digit 2, while `0.d1999...` has 2nd digit 1), `f` transitions `0 <-> 1` ONLY at `0.d2, 0.d4, 0.d6, 0.d8` for each `d in {0,...,9}`.",
+      "At `0.d3` (digit 2 -> 3) and `0.d7` (digit 6 -> 7), `f` stays `1` on both sides (continuous). At `0.d0` (digit 9 -> 0), `f` stays `0` on both sides.",
+      "Total points of discontinuity in `(0, 1)` = `10 * 4 = 40`."
+    ]
+  },
+  "CS1_2024_Q34": {
+    "qid": "CS1_2024_Q34",
+    "pattern": "Spanning trees in K_n (Cayley)",
+    "answer": "16",
+    "options": null,
+    "trick": "Cayley's formula: labeled spanning trees in `K_n` = `n^(n-2)`.",
+    "solution_steps": [
+      "For `n = 4`, number of labeled spanning trees = `4^(4-2) = 4^2 = 16`."
+    ]
+  },
+  "CS2_2024_Q60": {
+    "qid": "CS2_2024_Q60",
+    "pattern": "Chromatic number of 3-cube graph",
+    "answer": "2",
+    "options": null,
+    "trick": "Check if the graph is bipartite by greedy 2-coloring alternating around the outer octagon `(0,1,0,1,0,1,0,1)`!",
+    "solution_steps": [
+      "Label octagon vertices `0..7` in order with alternating colors `0, 1, 0, 1, 0, 1, 0, 1`.",
+      "Every outer edge, horizontal/vertical chord, and diagonal chord connects an even index to an odd index (no odd cycle exists — it's isomorphic to the 3-cube `Q_3`!).",
+      "Since it has edges and is bipartite, chromatic number = `2`."
+    ]
+  },
+  "CS1_2026_Q47": {
+    "qid": "CS1_2026_Q47",
+    "pattern": "Vertex forced into every min vertex cover",
+    "answer": "A",
+    "options": {
+      "A": "The degree of v is at least k + 1",
+      "B": "The vertex v is on a path of length k + 1",
+      "C": "The vertex v is on a cycle of length k + 1",
+      "D": "The vertex v is a part of a clique of size k"
+    },
+    "trick": "If `deg(v) >= k + 1` and `v not in S`, all `>= k+1` neighbors of `v` must be in `S`, impossible since `|S| = k`!",
+    "solution_steps": [
+      "Every edge incident to `v` must have at least one endpoint in `S`. If `v not in S`, all `deg(v)` neighbors must belong to `S`, forcing `|S| >= k + 1` — contradiction! So (A) always guarantees `v in S`.",
+      "For (D): in `K_k` (k=3, say `K_3` wait: min VC of `K_3` is `2`, so take `K_{k+1}`? No, take `K_k` + isolated edges so min VC=k; in `K_k`, any `k-1` vertices cover `K_k`, so one vertex of `K_k` can be omitted!). Correct: (A)."
+    ]
+  },
+  "CS1_2026_Q57": {
+    "qid": "CS1_2026_Q57",
+    "pattern": "Counting matchings in path P_n",
+    "answer": "34",
+    "options": null,
+    "trick": "Matchings (including empty matching) in path `P_n` satisfy Fibonacci `M(n) = M(n-1) + M(n-2)` with `M(1)=1, M(2)=2`!",
+    "solution_steps": [
+      "For vertex `n`: either unmatched (`M(n-1)` ways) or matched to vertex `n-1` (`M(n-2)` ways).",
+      "`M(1)=1, M(2)=2, M(3)=3, M(4)=5, M(5)=8, M(6)=13, M(7)=21, M(8)=34`."
+    ]
+  },
+  "CS2_2026_Q36": {
+    "qid": "CS2_2026_Q36",
+    "pattern": "Minimum Jaccard similarity of spanning trees in K_n",
+    "answer": "C",
+    "options": {
+      "A": "1/n",
+      "B": "1/(2n-3)",
+      "C": "0",
+      "D": "1/(n-1)"
+    },
+    "trick": "For `n >= 4`, `K_n` has `n(n-1)/2 >= 2(n-1)` edges, so you can pack TWO completely edge-disjoint spanning trees!",
+    "solution_steps": [
+      "E.g. for `n = 5` (`K_5` has 10 edges, each spanning tree has 4 edges): `T1` = path `1-2-3-4-5`, `T2` = path `2-4-1-3-5` -> 0 shared edges!",
+      "Since `|T1 cap T2| = 0`, Jaccard coefficient = `0 / |T1 U T2| = 0`. Correct: (C)."
+    ]
+  },
+  "CS2_2024_Q34": {
+    "qid": "CS2_2024_Q34",
+    "pattern": "Linear extensions of a partial order",
+    "answer": "5",
+    "options": null,
+    "trick": "Draw Hasse constraints `1 < 2`, `3 < 2`, `3 < 4`, then place `4` relative to `{1, 2}`!",
+    "solution_steps": [
+      "`3` must precede both `2` and `4`, and `1` must precede `2`.",
+      "Valid orders on `{1,3}` before `2`: either `(1,3,2)` or `(3,1,2)` — wait: `4` just needs to come anywhere AFTER `3`!",
+      "Start with `3, 1, 2` -> `4` can go after `3` in 3 spots: `(3,4,1,2), (3,1,4,2), (3,1,2,4)` (3 orders).",
+      "Start with `1, 3, 2` -> `4` can go after `3` in 2 spots: `(1,3,4,2), (1,3,2,4)` (2 orders).",
+      "Total = `3 + 2 = 5`."
+    ]
+  },
+  "CS2_2024_Q63": {
+    "qid": "CS2_2024_Q63",
+    "pattern": "Self-inverse elements in Z_a x Z_b x Z_c",
+    "answer": "4",
+    "options": null,
+    "trick": "In `(Z_n, +_n)`, `x + x = 0 (mod n)` has 2 solutions if `n` is even, 1 if `n` is odd. Multiply counts!",
+    "solution_steps": [
+      "In `Z_2`: `0` and `1` are self-inverses (2).",
+      "In `Z_3`: only `0` is self-inverse (1).",
+      "In `Z_4`: `0` and `2` are self-inverses (2).",
+      "Total in `Z_2 x Z_3 x Z_4` = `2 * 1 * 2 = 4`."
+    ]
+  },
+  "CS1_2025_Q17": {
+    "qid": "CS1_2025_Q17",
+    "pattern": "Surjectivity of function composition f(g(x))",
+    "answer": "D",
+    "options": {
+      "A": "g must be onto",
+      "B": "g must be 1-1",
+      "C": "g must be bijective",
+      "D": "g is not required to be 1-1 or onto"
+    },
+    "trick": "If `f` is onto (say `B={1,2}, C={c}, f(1)=f(2)=c`) and `A={a1,a2}` both map to `1` under `g`, `f(g)` is onto even though `g` is neither 1-1 nor onto!",
+    "solution_steps": [
+      "Let `A={1,2}, B={3,4}, C={5}`. Define `g(1)=g(2)=3` (neither 1-1 nor onto) and `f(3)=f(4)=5` (onto).",
+      "Then `f(g(1))=f(g(2))=5`, so `f o g` is onto. Thus `g` need not be 1-1 or onto. Correct: (D)."
+    ]
+  },
+  "CS2_2026_Q26": {
+    "qid": "CS2_2026_Q26",
+    "pattern": "Relation properties: x*y is a perfect square",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "Reflexive",
+      "B": "Symmetric",
+      "C": "Transitive",
+      "D": "Antisymmetric"
+    },
+    "trick": "`xy` is a square <=> `x` and `y` have the same square-free part — which is an equivalence relation!",
+    "solution_steps": [
+      "Reflexive: `x * x = x^2` is always a square -> TRUE.",
+      "Symmetric: `xy = yx` -> TRUE.",
+      "Transitive: if `xy = a^2` and `yz = b^2`, then `xz = (ab/y)^2`, an integer square -> TRUE.",
+      "Antisymmetric: `(1, 4) in R` and `(4, 1) in R` with `1 != 4` -> FALSE. Correct: (A), (B), (C)."
+    ]
+  },
+  "CS2_2024_Q12": {
+    "qid": "CS2_2024_Q12",
+    "pattern": "Propositional logic English translation",
+    "answer": "A",
+    "options": {
+      "A": "q -> ~p",
+      "B": "q -> p",
+      "C": "p -> q",
+      "D": "~p -> q"
+    },
+    "trick": "'X when Y' means 'if Y then X': here `Y = q` (>50%) and `X = ~p` (fail grade cannot be given).",
+    "solution_steps": [
+      "`p`: fail grade can be given; `q`: score > 50%.",
+      "'Fail grade cannot be given (`~p`) when score > 50% (`q`)' translates directly to `q -> ~p`. Correct: (A)."
+    ]
+  },
+  "CS1_2025_Q48": {
+    "qid": "CS1_2025_Q48",
+    "pattern": "FOL uniqueness quantifier ('exactly one')",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "forall x exists y exists z (mother(y,x) & ~mother(z,x))",
+      "B": "forall x exists y [mother(y,x) & forall z (noteq(z,y) -> ~mother(z,x))]",
+      "C": "forall x forall y [mother(y,x) -> exists z (mother(z,x) & ~noteq(z,y))]",
+      "D": "forall x exists y [mother(y,x) & ~exists z (noteq(z,y) & mother(z,x))]"
+    },
+    "trick": "`forall z (noteq(z,y) -> ~mother(z,x))` is logically identical to `~exists z (noteq(z,y) & mother(z,x))`!",
+    "solution_steps": [
+      "(A) allows multiple mothers (just says someone else isn't a mother).",
+      "(B) says everyone has a mother `y`, and any `z != y` is not `x`'s mother -> exactly one.",
+      "(C) vacuously holds if someone has NO mother (`mother(y,x)` always false).",
+      "(D) uses `~exists z (noteq(z,y) & mother(z,x))`, which is equivalent to (B). Correct: (B), (D)."
+    ]
+  },
+  "CS2_2026_Q11": {
+    "qid": "CS2_2026_Q11",
+    "pattern": "FOL quantifier order (celebrity problem)",
+    "answer": "A",
+    "options": {
+      "A": "(exists y)(forall x)((x!=y) -> (M(x,y) & ~M(y,x)))",
+      "B": "(forall y)(exists x)...",
+      "C": "(exists y)(exists x)...",
+      "D": "(forall y)(forall x)..."
+    },
+    "trick": "'There is a person (`exists y`) ... for everyone else (`forall x`)' fixes `exists y` OUTSIDE `forall x`!",
+    "solution_steps": [
+      "Celebrity `y` must exist first (`exists y`), and for every other person `x != y` (`forall x`), `x` knows `y` (`M(x,y)`) and `y` does not know `x` (`~M(y,x)`). Correct: (A)."
+    ]
+  },
+  "CS2_2024_Q15": {
+    "qid": "CS2_2024_Q15",
+    "pattern": "Linear recurrence exact solution check",
+    "answer": "A",
+    "options": {
+      "A": "T(n) = Theta(2^n)",
+      "B": "T(n) = Theta(n 2^n)",
+      "C": "T(n) = Theta(3^n)",
+      "D": "T(n) = Theta(n 3^n)"
+    },
+    "trick": "ALWAYS check initial values! `T(0)=1, T(1)=2` gives `T(n) = 2^n` identically — coefficient of `3^n` is ZERO!",
+    "solution_steps": [
+      "Characteristic roots of `r^2 - 5r + 6 = 0` are `r = 2, 3`, so `T(n) = A*2^n + B*3^n`.",
+      "`T(0) = A + B = 1`, `T(1) = 2A + 3B = 2` => `B = 0, A = 1`.",
+      "Hence `T(n) = 2^n = Theta(2^n)`. Correct: (A)."
+    ]
+  },
+  "CS1_2025_Q30": {
+    "qid": "CS1_2025_Q30",
+    "pattern": "Complementary string counting",
+    "answer": "195",
+    "options": null,
+    "trick": "Count strings with NO adjacent identical letters (`3 * 2^4 = 48`) and subtract from `3^5 = 243`!",
+    "solution_steps": [
+      "Total ternary strings of length 5 = `3^5 = 243`.",
+      "Strings with NO consecutive identical letters: 3 choices for pos 1, and 2 choices for each of pos 2..5 = `3 * 2^4 = 48`.",
+      "Strings with at least one `'aa'`, `'bb'`, or `'cc'` = `243 - 48 = 195`."
+    ]
+  },
+  "CS1_2026_Q12": {
+    "qid": "CS1_2026_Q12",
+    "pattern": "Even-parity 4x4 binary matrices",
+    "answer": "A",
+    "options": {
+      "A": "512",
+      "B": "1025",
+      "C": "1023",
+      "D": "255"
+    },
+    "trick": "Top-left `3 x 3` entries are completely free (`2^9 = 512`); last row & column are uniquely forced by parity!",
+    "solution_steps": [
+      "Fill the top-left `3 x 3` submatrix freely in `2^9 = 512` ways.",
+      "Each row 1..3 has a unique 4th bit making its sum even; each col 1..3 has a unique 4th bit making its sum even; corner `(4,4)` automatically makes both row 4 and col 4 even (total sum of 3x3 parity). Correct: (A)."
+    ]
+  },
+  "CS1_2024_Q04": {
+    "qid": "CS1_2024_Q04",
+    "pattern": "Denomination ratio & percentage",
+    "answer": "C",
+    "options": {
+      "A": "21%",
+      "B": "14 2/7%",
+      "C": "10%",
+      "D": "30%"
+    },
+    "trick": "Take literal coin counts `5, 3, 13`!",
+    "solution_steps": [
+      "Value = `5*1 + 3*5 + 13*10 = 5 + 15 + 130 = 150`.",
+      "Money in Rs 5 coins = `15 / 150 = 10%`. Correct: (C)."
+    ]
+  },
+  "CS1_2024_Q05": {
+    "qid": "CS1_2024_Q05",
+    "pattern": "Logarithm algebra identity",
+    "answer": "A",
+    "options": {
+      "A": "79",
+      "B": "81",
+      "C": "9",
+      "D": "83"
+    },
+    "trick": "Remove `log` to get `(p^2 + q^2)/(pq) = 9`, then square it!",
+    "solution_steps": [
+      "`p^2 + q^2 = 9pq => p/q + q/p = 9`.",
+      "Square both sides: `p^2/q^2 + q^2/p^2 + 2 = 81 => (p^4 + q^4)/(p^2 q^2) = 79`. Correct: (A)."
+    ]
+  },
+  "CS1_2025_Q03": {
+    "qid": "CS1_2025_Q03",
+    "pattern": "Mean correction error",
+    "answer": "C",
+    "options": {
+      "A": "25",
+      "B": "28",
+      "C": "30",
+      "D": "32"
+    },
+    "trick": "`N = (new_sum - old_sum) / (new_avg - old_avg)`!",
+    "solution_steps": [
+      "Sum increased by `42 - 24 = 18`; average increased by `31.4 - 30.8 = 0.6`.",
+      "Number of students `N = 18 / 0.6 = 30`. Correct: (C)."
+    ]
+  },
+  "CS1_2025_Q10": {
+    "qid": "CS1_2025_Q10",
+    "pattern": "Stars and bars combinations",
+    "answer": "B",
+    "options": {
+      "A": "4",
+      "B": "20",
+      "C": "24",
+      "D": "48"
+    },
+    "trick": "`C(n + r - 1, r)` with `n = 4` flavors and `r = 3` scoops!",
+    "solution_steps": [
+      "Number of non-negative solutions to `x1 + x2 + x3 + x4 = 3` is `C(4 + 3 - 1, 3) = C(6, 3) = 20`. Correct: (B)."
+    ]
+  },
+  "CS1_2024_Q08": {
+    "qid": "CS1_2024_Q08",
+    "pattern": "Pie chart + table DI",
+    "answer": "C",
+    "options": {
+      "A": "44.4",
+      "B": "77.8",
+      "C": "100",
+      "D": "3,600"
+    },
+    "trick": "Total fat % = `20 + 20 + 5 = 45%` of `2000 kcal = 900 kcal`; divide by `9 kcal/g`!",
+    "solution_steps": [
+      "Fat percentage = `20% (Unsaturated) + 20% (Saturated) + 5% (Trans) = 45%`.",
+      "Fat calories = `0.45 * 2000 = 900 kcal`. Grams = `900 / 9 = 100 g`. Correct: (C)."
+    ]
+  },
+  "CS1_2024_Q10": {
+    "qid": "CS1_2024_Q10",
+    "pattern": "Line symmetry grid reflection",
+    "answer": "A",
+    "options": {
+      "A": "6",
+      "B": "4",
+      "C": "5",
+      "D": "7"
+    },
+    "trick": "Reflect every existing square across `AB`: any square whose mirror image is empty adds 1!",
+    "solution_steps": [
+      "1 square is above `AB` (no mirror below -> +1). 5 squares are below `AB` (none have mirrors above -> +5).",
+      "Total squares to add = `1 + 5 = 6`. Correct: (A)."
+    ]
+  },
+  "CS2_2024_Q10": {
+    "qid": "CS2_2024_Q10",
+    "pattern": "Grid neighbor constraint deduction",
+    "answer": "A",
+    "options": {
+      "A": "11",
+      "B": "10",
+      "C": "12",
+      "D": "9"
+    },
+    "trick": "Count non-X neighbors directly for each of the 4 bottom-row cells!",
+    "solution_steps": [
+      "Row 3 is `[num, X, num, X]`, and Row 4 has no crosses: `[?, ?, ?, ?]`.",
+      "Cell (4,1) sees `(3,1), (4,2)` -> `2`; (4,2) sees `(3,1), (3,3), (4,1), (4,3)` -> `4`.",
+      "Cell (4,3) sees `(3,3), (4,2), (4,4)` -> `3`; (4,4) sees `(3,3), (4,3)` -> `2`.",
+      "Sum = `2 + 4 + 3 + 2 = 11`. Correct: (A)."
+    ]
+  },
+  "CS2_2025_Q10": {
+    "qid": "CS2_2025_Q10",
+    "pattern": "Minimum bridges spanning tree",
+    "answer": "B",
+    "options": {
+      "A": "Bridges on P, Q, and T",
+      "B": "Bridges on P, Q, S, and T",
+      "C": "Bridges on Q, R, T, and V",
+      "D": "Bridges on P, Q, S, U, and V"
+    },
+    "trick": "5 zones require `5 - 1 = 4` bridges forming a spanning tree (no disconnected zone like Z5)!",
+    "solution_steps": [
+      "5 zones need at least `4` bridges (eliminates A=3, D=5).",
+      "In (C), `Q, R, T, V` leaves `Z5` isolated (S and U are not included). (B) `P, Q, S, T` connects all 5 zones. Correct: (B)."
+    ]
+  },
+  "CS1_2025_Q01": {
+    "qid": "CS1_2025_Q01",
+    "pattern": "Articles by phonetic sound",
+    "answer": "A",
+    "options": {
+      "A": "a; a; an",
+      "B": "the; an; a",
+      "C": "a; an; a",
+      "D": "an; an; a"
+    },
+    "trick": "`university` starts with `'yoo'` consonant sound -> `a`; `honorable` has silent `h` -> `an`!",
+    "solution_steps": [
+      "'a younger brother', 'a university' (consonant 'y' sound), 'an honorable man' (vowel 'o' sound). Correct: (A)."
+    ]
+  },
+  "CS1_2026_Q05": {
+    "qid": "CS1_2026_Q05",
+    "pattern": "Logical implication & contrapositive",
+    "answer": "C",
+    "options": {
+      "A": "If any student is not standing silently, then the teacher is not in the room.",
+      "B": "If the teacher is in the room, then no student is talking.",
+      "C": "If all students are standing silently, then the teacher is in the room.",
+      "D": "If the teacher is not in the room, students may or may not stand silently."
+    },
+    "trick": "Given `P -> Q`, the converse `Q -> P` is NOT necessarily true!",
+    "solution_steps": [
+      "`P`: teacher in room; `Q`: all students stand silently. Given `P -> Q`.",
+      "(A) is contrapositive `~Q -> ~P` (always true). (C) is converse `Q -> P` (not necessarily true!). Correct: (C)."
+    ]
+  },
+  "CS2_2025_Q06": {
+    "qid": "CS2_2025_Q06",
+    "pattern": "Counterfactual verbal inference",
+    "answer": "B",
+    "options": {
+      "A": "Ramya knew that Josephine was in the hospital.",
+      "B": "Ramya did not know that Josephine was in the hospital.",
+      "C": "Ramya and Josephine were once close friends; but now, they are not.",
+      "D": "Josephine was in the hospital due to an injury to her leg."
+    },
+    "trick": "'Even if I had known...' is a counterfactual past conditional meaning she did NOT know!",
+    "solution_steps": [
+      "'Even if I had known' directly indicates Ramya did not know Josephine was in the hospital. Correct: (B)."
+    ]
+  },
+  "CS1_2024_Q24": {
+    "qid": "CS1_2024_Q24",
+    "pattern": "Thread shared vs private resources",
+    "answer": "D",
+    "options": {
+      "A": "Threads can only be implemented in kernel space",
+      "B": "Each thread has its own file descriptor table for open files",
+      "C": "All the threads belonging to a process share a common stack",
+      "D": "Threads belonging to a process are by default not protected from each other"
+    },
+    "trick": "Threads share address space (heap, globals, FD table) -> no memory protection between sibling threads!",
+    "solution_steps": [
+      "(A) False: user-level threads exist. (B) False: threads share the process FD table.",
+      "(C) False: each thread has its own private stack. (D) True: threads share one virtual address space, so no memory isolation. Correct: (D)."
+    ]
+  },
+  "CS1_2024_Q57": {
+    "qid": "CS1_2024_Q57",
+    "pattern": "fork() inside loop with printf",
+    "answer": "14",
+    "options": null,
+    "trick": "Track process count per iteration: `x=3 -> 2` prints, `x=2 -> 4` prints, `x=1 -> 8` prints!",
+    "solution_steps": [
+      "Start: 1 process (`x=3`).",
+      "Iter 1 (`x=3`): `fork()` makes 2 processes; both print `\"hello\"` (+2), `wait()` waits if parent, both decrement `x` to 2.",
+      "Iter 2 (`x=2`): each forks -> 4 processes; all 4 print `\"hello\"` (+4), `x` becomes 1.",
+      "Iter 3 (`x=1`): each forks -> 8 processes; all 8 print `\"hello\"` (+8), `x` becomes 0 -> exit.",
+      "Total `printf` executions = `2 + 4 + 8 = 14`."
+    ]
+  },
+  "CS2_2024_Q37": {
+    "qid": "CS2_2024_Q37",
+    "pattern": "SRTF vs NP-SJF average waiting time",
+    "answer": "B",
+    "options": {
+      "A": "SRTF = 6, NP-SJF = 7",
+      "B": "SRTF = 6, NP-SJF = 7.5",
+      "C": "SRTF = 7, NP-SJF = 7.5",
+      "D": "SRTF = 7, NP-SJF = 8.5"
+    },
+    "trick": "Remember `WT = Completion - Arrival - Burst`!",
+    "solution_steps": [
+      "SRTF: `A` runs `0..2` (rem 8), `B` runs `2..4` (rem 4), `C` runs `4..7` (done), `B` runs `7..11` (done), `D` runs `11..18` (done), `A` runs `18..26` (done).",
+      "SRTF WT: `A: 26-0-10=16`, `B: 11-2-6=3`, `C: 7-4-3=0`, `D: 18-6-7=5` -> `(16+3+0+5)/4 = 6.0`.",
+      "NP-SJF: `A: 0..10`, `C: 10..13`, `B: 13..19`, `D: 19..26`.",
+      "NP-SJF WT: `A: 0`, `C: 10-4=6`, `B: 13-2=11`, `D: 19-6=13` -> `(0+6+11+13)/4 = 7.5`. Correct: (B)."
+    ]
+  },
+  "CS1_2025_Q38": {
+    "qid": "CS1_2025_Q38",
+    "pattern": "Dual-processor priority scheduling",
+    "answer": "A",
+    "options": {
+      "A": "9.00",
+      "B": "8.75",
+      "C": "6.50",
+      "D": "7.50"
+    },
+    "trick": "`M1` picks `P1` (20ms) and `M2` picks `P2` (16ms) at `t=0`; `M2` finishes first at `t=16` and takes `P3`!",
+    "solution_steps": [
+      "`t=0`: `M1` picks highest (`P1`, burst 20); `M2` picks highest (`P2`, burst 16).",
+      "`t=16`: `M2` finishes `P2`; among `{P3, P4}`, `M2` prefers `P3` (burst 25 -> runs `16..41`).",
+      "`t=20`: `M1` finishes `P1` and takes remaining `P4` (`20..30`).",
+      "Waiting times: `P1=0, P2=0, P3=16, P4=20` -> avg = `36 / 4 = 9.00`. Correct: (A)."
+    ]
+  },
+  "CS1_2026_Q63": {
+    "qid": "CS1_2026_Q63",
+    "pattern": "fork() linear process chain",
+    "answer": "4",
+    "options": null,
+    "trick": "`if(fork()==0) continue; break;` makes ONLY the child iterate, creating a chain of 1 parent + 3 children = 4!",
+    "solution_steps": [
+      "`i=0`: Parent forks C1 and breaks -> prints once. C1 continues to `i=1`.",
+      "`i=1`: C1 forks C2 and breaks -> prints once. C2 continues to `i=2`.",
+      "`i=2`: C2 forks C3 and breaks -> prints once. C3 finishes loop (`i=3`) -> prints once.",
+      "Total `printf` calls = `4`."
+    ]
+  },
+  "CS1_2024_Q40": {
+    "qid": "CS1_2024_Q40",
+    "pattern": "Two-thread atomic statement interleavings",
+    "answer": "A",
+    "options": {
+      "A": "(4,4); (3,3); (4,3)",
+      "B": "(3,4); (4,3); (3,3)",
+      "C": "(4,4); (4,3); (3,4)",
+      "D": "(2,2); (2,3); (3,4)"
+    },
+    "trick": "Check `(3, 4)` vs `(4, 3)`: to get `a = 3`, `T2: a*=2` MUST run before `T1: a+=1`, which forces `T2: b*=2` (already ran!) BEFORE `T1: b+=1`, forcing `b = 3` too (`(3, 3)`)! So `(3, 4)` is IMPOSSIBLE!",
+    "solution_steps": [
+      "T1: (1) `a = a + 1`, (2) `b = b + 1`. T2: (1) `b = 2 * b`, (2) `a = 2 * a`.",
+      "Case `T1` all before `T2`: `(4, 4)`. Case `T2` all before `T1`: `(3, 3)`.",
+      "Interleaving `a=a+1` -> `b=2*b` -> `b=b+1` -> `a=2*a`: `(4, 3)`.",
+      "Can we get `(a=3, b=4)`? `a=3` requires `a*=2` before `a+=1`, which forces `b*=2` before `b+=1`, giving `b=3 != 4`. Thus `(3, 4)` is impossible! Correct: (A)."
+    ]
+  },
+  "CS2_2024_Q46": {
+    "qid": "CS2_2024_Q46",
+    "pattern": "Semaphore deadlock vs completion",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "T1 runs first and prints 1, T2 runs next and prints 2",
+      "B": "T2 runs first and prints 1, T1 runs next and prints 2",
+      "C": "T1 runs first and prints 1, T2 does not print anything (deadlock)",
+      "D": "T2 runs first and prints 1, T1 does not print anything (deadlock)"
+    },
+    "trick": "`T1` holds `s1` while calling `wait(s2)` (initially 0!) — if `T1` gets `s1` first, `T1` blocks forever on `s2`, and `T2` blocks forever on `s1`!",
+    "solution_steps": [
+      "If `T1` runs `wait(s1)` first: `s1` becomes 0, `T1` increments `x=1`, prints `1`, and blocks on `wait(s2)` while STILL holding `s1`. Then `T2` blocks on `wait(s1)` -> DEADLOCK! (C is possible, A is impossible).",
+      "If `T2` runs `wait(s1)` first: `T2` prints `1`, calls `signal(s2)` (`s2=1`), `signal(s1)` (`s1=1`). Then `T1` enters `wait(s1)`, prints `2`, consumes `wait(s2)`, `signal(s1)` -> (B is possible, D impossible). Correct: (B), (C)."
+    ]
+  },
+  "CS2_2025_Q48": {
+    "qid": "CS2_2025_Q48",
+    "pattern": "RAG cycles & aborting one process",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "options": {
+      "A": "Aborting P1 makes the system deadlock free.",
+      "B": "Aborting P3 makes the system deadlock free.",
+      "C": "Aborting P2 makes the system deadlock free.",
+      "D": "Aborting P1 and P4 makes the system deadlock free."
+    },
+    "trick": "Find ALL cycles in the directed RAG (`R->P` and `P->R`): any process set hitting EVERY cycle breaks all deadlocks!",
+    "solution_steps": [
+      "Cycle 1: `P1 -> R2 -> P2 -> R3 -> P3 -> R1 -> P1`.",
+      "Cycle 2: `P2 -> R4 -> P4 -> R2 -> P2`.",
+      "`P2` is in BOTH cycles -> aborting `P2` (C) breaks both cycles!",
+      "Aborting `P1` and `P4` (D) breaks Cycle 1 (via P1) and Cycle 2 (via P4)! Aborting only `P1` leaves Cycle 2; aborting only `P3` leaves Cycle 2. Correct: (C), (D)."
+    ]
+  },
+  "CS1_2026_Q35": {
+    "qid": "CS1_2026_Q35",
+    "pattern": "Minimum deadlock-free resource instances",
+    "answer": "6",
+    "options": null,
+    "trick": "Worst-case: give each of 5 processes `2 - 1 = 1` unit (`5`), then add `+1` (`6`)!",
+    "solution_steps": [
+      "`N = 5` processes, each needs max `M = 2` instances.",
+      "Minimum `k` guaranteeing no deadlock = `N*(M - 1) + 1 = 5*(2 - 1) + 1 = 6`."
+    ]
+  },
+  "CS1_2024_Q62": {
+    "qid": "CS1_2024_Q62",
+    "pattern": "Basic paging VA to PA translation",
+    "answer": "6596",
+    "options": null,
+    "trick": "Page number = `VA // PageSize`, Offset = `VA % PageSize`, `PA = Frame * PageSize + Offset`!",
+    "solution_steps": [
+      "Page size = `2 KB = 2048` bytes. `VA = 2500`.",
+      "Page number = `2500 // 2048 = 1`, Offset = `2500 - 2048 = 452`.",
+      "Page `1` is in Frame `3`. `PA = 3 * 2048 + 452 = 6144 + 452 = 6596`."
+    ]
+  },
+  "CS2_2024_Q64": {
+    "qid": "CS2_2024_Q64",
+    "pattern": "2-level page table min/max pages",
+    "answer": "1028",
+    "options": null,
+    "trick": "1024 PTEs fit in one 4KB inner PT page. Min packs 2000 pages into `ceil(2000/1024)=2` inner pages; Max spreads across all `1024` inner pages!",
+    "solution_steps": [
+      "Entries per 4KB page = `4096 / 4 = 1024`.",
+      "Outer directory always uses `1` page (contains 1024 entries).",
+      "Min inner PT pages for 2000 pages = `ceil(2000 / 1024) = 2` => `X = 1 + 2 = 3`.",
+      "Max inner PT pages (at most 1024 exist!) = `1024` => `Y = 1 + 1024 = 1025`.",
+      "`X + Y = 3 + 1025 = 1028`."
+    ]
+  },
+  "CS1_2025_Q54": {
+    "qid": "CS1_2025_Q54",
+    "pattern": "Lookahead-k Optimal page replacement",
+    "answer": "6",
+    "options": null,
+    "trick": "On a fault when frames are full, inspect ONLY the next 3 references (`window = 4` includes current page) to pick the victim!",
+    "solution_steps": [
+      "Ref `1, 3, 2`: 3 cold misses (`[1,3,2]`, faults=3).",
+      "Ref `4` (next 3: `2,3,1`): `1` is farthest (`pos 3`) -> evict `1`, frames `[4,3,2]` (faults=4).",
+      "Ref `2, 3`: hits.",
+      "Ref `1` (next 3: `2,4,3`): `3` is farthest (`pos 3`) -> evict `3`, frames `[4,1,2]` (faults=5).",
+      "Ref `2, 4`: hits.",
+      "Ref `3` (next 3: `1,4`): `2` does not appear -> evict `2`, frames `[4,1,3]` (faults=6).",
+      "Ref `1, 4`: hits. Total page faults = `6`."
+    ]
+  },
+  "CS2_2025_Q58": {
+    "qid": "CS2_2025_Q58",
+    "pattern": "2-level hierarchical paging bit split",
+    "answer": "11",
+    "options": null,
+    "trick": "`VPN = 32 - 12 = 20` bits; inner PT entries per page = `4096 / 8 = 512 = 2^9` -> `b = 20 - 9 = 11`!",
+    "solution_steps": [
+      "Logical address = `32` bits, page size = `4096 = 2^12` -> page offset = `12` bits, total VPN = `20` bits.",
+      "Inner PT fits `4096 / 8 = 512 = 2^9` entries -> inner PT index = `9` bits.",
+      "Outer PT index `b = 20 - 9 = 11` bits."
+    ]
+  },
+  "CS1_2026_Q54": {
+    "qid": "CS1_2026_Q54",
+    "pattern": "TLB + Page Table + Cache valid sequences",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "TLB miss, Page table hit, Cache hit",
+      "B": "TLB hit, Page table miss, Cache hit",
+      "C": "TLB miss, Page table miss, Cache hit",
+      "D": "TLB miss, Page table miss, Cache miss"
+    },
+    "trick": "Page Table miss = page is NOT in RAM, and evicted pages invalidate cache blocks -> Cache hit is IMPOSSIBLE after Page Table miss!",
+    "solution_steps": [
+      "(B) TLB hit implies valid translation in page table (cannot have Page Table miss) -> IMPOSSIBLE.",
+      "(C) Page Table miss means page was evicted from RAM and its cache lines were invalidated -> Cache hit is IMPOSSIBLE.",
+      "(A) and (D) are normal valid sequences. Correct: (B), (C)."
+    ]
+  },
+  "CS1_2026_Q59": {
+    "qid": "CS1_2026_Q59",
+    "pattern": "Hard disk seek + rotational + transfer time",
+    "answer": "77.3",
+    "options": null,
+    "trick": "Seek happens ONCE per track (`0->5->12->7 = 17` tracks * 1ms), while rotational+transfer (`2.01 ms`) happens for each of the `30` random sectors!",
+    "solution_steps": [
+      "15000 RPM = `250 rev/s` -> 1 rotation = `4 ms`. Avg rotational latency = `2 ms`. Sector transfer = `4 / 400 = 0.01 ms`.",
+      "Total seek distance: `|5-0| + |12-5| + |7-12| = 5 + 7 + 5 = 17` tracks -> `17 * 1 ms = 17 ms`.",
+      "30 random sectors * `(2 + 0.01) ms = 60.3 ms`.",
+      "Total time = `17 + 60.3 = 77.3 ms`."
+    ]
+  },
+  "CS2_2026_Q54": {
+    "qid": "CS2_2026_Q54",
+    "pattern": "TLB reach & hardware size in bytes",
+    "answer": "1536",
+    "options": null,
+    "trick": "`TLB entries = TLB_Reach / Page_Size = 1MB / 4KB = 256`!",
+    "solution_steps": [
+      "Number of TLB entries = `2^20 / 2^12 = 256`.",
+      "VAS `64 GB = 2^36` -> VPN = `36 - 12 = 24` bits. PAS `1 GB = 2^30` -> PFN = `30 - 12 = 18` bits.",
+      "Bits per entry = `4 (PID) + 24 (VPN) + 18 (PFN) + 2 (ctrl) = 48` bits = `6` bytes.",
+      "Total TLB size = `256 * 6 = 1536` bytes."
+    ]
+  },
+  "CS2_2026_Q55": {
+    "qid": "CS2_2026_Q55",
+    "pattern": "Best-fit contiguous allocation",
+    "answer": "3",
+    "options": null,
+    "trick": "Pick the smallest hole `>= request` for each process in arrival order!",
+    "solution_steps": [
+      "Initial holes: `[20, 4, 25, 18, 7, 9, 15, 12]`.",
+      "Allocate `P1 = 16 KB`: smallest `>= 16` is `18` -> leaves `2 KB`.",
+      "Allocate `P2 = 9 KB`: smallest `>= 9` is `9` -> leaves `0 KB` (gone).",
+      "Remaining holes `< 8 KB`: `4 KB, 7 KB, 2 KB` -> `3` holes."
+    ]
+  },
+  "CS1_2024_Q35": {
+    "qid": "CS1_2024_Q35",
+    "pattern": "Relational Algebra equijoin + selection",
+    "answer": "2",
+    "options": null,
+    "trick": "Match `R.A == S.A` pairs first, then count rows where `B < C`!",
+    "solution_steps": [
+      "`R = {(10,20), (20,30), (30,40), (30,50), (50,95)}` and `S = {(10,90), (30,45), (40,80)}`.",
+      "Equijoin `R join_{R.A = S.A} S` produces `(10, 20, 90)`, `(30, 40, 45)`, `(30, 50, 45)`.",
+      "Selection `B < C` keeps `(10, 20, 90)` and `(30, 40, 45)` (`50 < 45` fails). Total tuples = `2`."
+    ]
+  },
+  "CS2_2024_Q45": {
+    "qid": "CS2_2024_Q45",
+    "pattern": "Minimum cross-products for 'at least 3'",
+    "answer": "B",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "trick": "To check 3 distinct people in the same city without `GROUP BY/COUNT`, you need 3 copies `P1 x P2 x P3` -> `2` cross products!",
+    "solution_steps": [
+      "Form `P1 x P2 x P3` (using 2 cross-product operations) and select `P1.city = P2.city AND P2.city = P3.city AND P1.pid != P2.pid AND P2.pid != P3.pid AND P1.pid != P3.pid`, then project `city`.",
+      "1 cross product can only compare pairs (`>= 2`). Minimum required = `2`. Correct: (B)."
+    ]
+  },
+  "CS1_2025_Q55": {
+    "qid": "CS1_2025_Q55",
+    "pattern": "Nested SQL IN + MIN aggregate",
+    "answer": "26",
+    "options": null,
+    "trick": "Evaluate inner subquery bottom-up: `Mark (102) -> team MI (10) -> pid {1, 3} -> min(31, 26) = 26`!",
+    "solution_steps": [
+      "`coach`: `'Mark'` has `cid = 102`.",
+      "`team`: `cid = 102` matches `tid = 10` (`MI`).",
+      "`members`: `tid = 10` has `pid = 1` (Jasprit, 31) and `pid = 3` (Ishan, 26).",
+      "`MIN(P.age) = min(31, 26) = 26`."
+    ]
+  },
+  "CS1_2026_Q43": {
+    "qid": "CS1_2026_Q43",
+    "pattern": "TRC to Relational Algebra translation",
+    "answer": "B",
+    "options": {
+      "A": "pi_P(R join_{R.P=S.X} S)",
+      "B": "pi_P(S join_{S.X=R.Q} R)",
+      "C": "pi_P(R join_{R.P=S.Y} S)",
+      "D": "pi_P(S join_{S.Y=R.Q} R)"
+    },
+    "trick": "In `<u, v> in R(P, Q)` and `<v, w> in S(X, Y)`, the shared variable `v` sits at `R.Q` and `S.X`!",
+    "solution_steps": [
+      "`<u, v> in R(P, Q)` binds `u = R.P`, `v = R.Q`. `<v, w> in S(X, Y)` binds `v = S.X`, `w = S.Y`.",
+      "Join condition is `R.Q = S.X`, and output `<u >` projects `P`. Since natural/theta join commutes, `pi_P(S join_{S.X=R.Q} R)` matches! Correct: (B)."
+    ]
+  },
+  "CS2_2024_Q56": {
+    "qid": "CS2_2024_Q56",
+    "pattern": "Counting disjoint non-empty FDs",
+    "answer": "50",
+    "options": null,
+    "trick": "Each of 4 attributes goes into `X`, `Y`, or `Neither` (`3^4 = 81`), minus cases where `X=empty` (`2^4`) or `Y=empty` (`2^4`), plus double-counted `X=Y=empty` (`+1`)!",
+    "solution_steps": [
+      "Total partitions `(X, Y, Neither)` = `3^4 = 81`.",
+      "Subtract `X = empty` (`2^4 = 16`) and `Y = empty` (`2^4 = 16`), add back `X = Y = empty` (`1`):",
+      "`81 - 16 - 16 + 1 = 50`."
+    ]
+  },
+  "CS1_2025_Q47": {
+    "qid": "CS1_2025_Q47",
+    "pattern": "BCNF & lossless decomposition check",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "team is NOT in BCNF",
+      "B": "t1 and t2 are in BCNF",
+      "C": "decomposition is lossless join",
+      "D": "team is NOT in 3NF"
+    },
+    "trick": "`name -> city, owner` makes `name` a candidate key (superkey!) of `team`, so `team` IS ALREADY in BCNF and 3NF!",
+    "solution_steps": [
+      "`name+ = {name, city, owner}` -> `name` is the only candidate key, and both FDs have `name` on LHS -> `team` is in BCNF and 3NF (A, D false).",
+      "Each 2-attribute relation `t1(name, city)` and `t2(name, owner)` is in BCNF (B true), and `t1 cap t2 = {name}` is a key of both -> lossless join (C true). Correct: (B), (C)."
+    ]
+  },
+  "CS2_2025_Q46": {
+    "qid": "CS2_2025_Q46",
+    "pattern": "3NF check on two schemas",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "options": {
+      "A": "R1 is in 3NF",
+      "B": "R2 is in 3NF",
+      "C": "R1 is NOT in 3NF",
+      "D": "R2 is NOT in 3NF"
+    },
+    "trick": "Find candidate keys FIRST! `AD` is the only CK of `R1` (so `D -> E` violates 3NF), and `C` is the only CK of `R2` (so `A -> D` violates 3NF)!",
+    "solution_steps": [
+      "`R1(A,B,C,D,E)`: `A, D` are absent on all RHS -> `AD+ = {A,D,E,B,C}` -> `AD` is the unique CK (prime: `A, D`). `D -> E` has non-superkey LHS `D` and non-prime RHS `E` -> `R1` is NOT in 3NF (`(C)` TRUE).",
+      "`R2(A,B,C,D)`: `C` is absent on all RHS -> `C+ = {C,A,D,B}` -> `C` is the unique CK (prime: `C`). `A -> D` has non-superkey `A` and non-prime `D` -> `R2` is NOT in 3NF (`(D)` TRUE). Correct: (C), (D)."
+    ]
+  },
+  "CS1_2026_Q65": {
+    "qid": "CS1_2026_Q65",
+    "pattern": "Counting superkeys from candidate keys",
+    "answer": "6",
+    "options": null,
+    "trick": "`|SK| = |superset(AB)| + |superset(AC)| - |superset(ABC)| = 2^2 + 2^2 - 2^1`!",
+    "solution_steps": [
+      "Superkeys containing `AB` (`C, D` free): `2^2 = 4`.",
+      "Superkeys containing `AC` (`B, D` free): `2^2 = 4`.",
+      "Overlap containing `ABC` (`D` free): `2^1 = 2`.",
+      "Total superkeys = `4 + 4 - 2 = 6`."
+    ]
+  },
+  "CS1_2024_Q46": {
+    "qid": "CS1_2024_Q46",
+    "pattern": "Conflict serializable equivalent order",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "T1 T2 T3",
+      "B": "T1 T3 T2",
+      "C": "T3 T2 T1",
+      "D": "T3 T1 T2"
+    },
+    "trick": "Check conflicts on `Y`: `w3(y)` precedes `r2(y)` and `w2(y)`, forcing `T3 -> T2`, while `T1` only touches `z` (disjoint from `T2, T3`)!",
+    "solution_steps": [
+      "`T1` only accesses `z`; `T2` accesses `x, y`; `T3` accesses `y`. Thus `T1` has NO conflicts with `T2` or `T3`.",
+      "On `y`: `r3(y), w3(y)` appear before `r2(y), w2(y)`, creating forced edge `T3 -> T2`.",
+      "Any topological order placing `T3` before `T2` is conflict-equivalent: `T1 T3 T2` (B) AND `T3 T1 T2` (D). Correct: (B), (D)."
+    ]
+  },
+  "CS2_2025_Q53": {
+    "qid": "CS2_2025_Q53",
+    "pattern": "Testing 4 schedules for conflict serializability",
+    "answer": [
+      "B"
+    ],
+    "options": {
+      "A": "R1(X), W2(X), W1(Y), W2(Y), R1(X), W1(X), COMMIT(T2), COMMIT(T1)",
+      "B": "W2(X), R1(X), W2(Y), W1(Y), R1(X), COMMIT(T2), W1(X), COMMIT(T1)",
+      "C": "R1(X), W1(Y), W2(X), W2(Y), R1(X), W1(X), COMMIT(T1), COMMIT(T2)",
+      "D": "W2(X), R1(X), W1(Y), W2(Y), R1(X), COMMIT(T2), W1(X), COMMIT(T1)"
+    },
+    "trick": "In a 2-transaction schedule, it's conflict-serializable iff all cross-transaction conflicts point ONE way (`T1->T2` or `T2->T1`)!",
+    "solution_steps": [
+      "(A): `R1(X)->W2(X)` (`1->2`) and `W2(X)->R1(X)` (`2->1`) -> CYCLE.",
+      "(B): `W2(X)->R1(X), W1(X)` (`2->1`) and `W2(Y)->W1(Y)` (`2->1`) -> Acyclic (`T2 -> T1`)! Conflict serializable!",
+      "(C): `R1(X)->W2(X)` (`1->2`) and `W2(X)->R1(X)` (`2->1`) -> CYCLE.",
+      "(D): `W2(X)->R1(X)` (`2->1`) and `W1(Y)->W2(Y)` (`1->2`) -> CYCLE. Correct: (B)."
+    ]
+  },
+  "CS2_2025_Q57": {
+    "qid": "CS2_2025_Q57",
+    "pattern": "B+ tree insertion & double split",
+    "answer": "33",
+    "options": null,
+    "trick": "Inserting `23` overflows leaf `C` and cascades into parent `B=(7,19,33,44)`, splitting `B` into `(7,19)` and `(33,44)`!",
+    "solution_steps": [
+      "Leaf `C=(20*,22*,25*,26*)` receives `23*` -> 5 keys -> splits into `(20*,22*)` and `(23*,25*,26*)` (or `(20*,22*,23*)` and `(25*,26*)`).",
+      "Split key (`23` or `25`) is copied up to `B=(7,19,33,44)` -> 5 keys -> `B` splits into `B1=(7,19)` and `B2=(33,44)`, pushing middle key (`23` or `25`) up to root `A`.",
+      "Since `25* >= 25` (and `>= 23`), its leaf sits under `B2 = (33, 44)`. Smallest key in `B2` = `33`."
+    ]
+  },
+  "CS1_2024_Q53": {
+    "qid": "CS1_2024_Q53",
+    "pattern": "Write-Back vs Write-Through cache policies",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "A read miss in WBC never evicts a dirty block",
+      "B": "A read miss in WTC never triggers a write back operation of a cache block to main memory",
+      "C": "A write hit in WBC can modify the value of the dirty bit of a cache block",
+      "D": "A write miss in WTC always writes the victim cache block to main memory before loading the missed block to the cache"
+    },
+    "trick": "WTC has NO dirty blocks and NEVER writes back victims to MM; WBC sets `dirty=1` on write hit and can evict a dirty block on ANY miss (even a read miss)!",
+    "solution_steps": [
+      "(A) False: a read miss in a full set of WBC may evict a dirty LRU block, writing it back.",
+      "(B) True: WTC updates MM on every write, so blocks are never dirty and never written back on eviction.",
+      "(C) True: a write hit on a clean block in WBC sets its dirty bit from 0 to 1.",
+      "(D) False: WTC never writes back victim blocks on miss. Correct: (B), (C)."
+    ]
+  },
+  "CS1_2024_Q56": {
+    "qid": "CS1_2024_Q56",
+    "pattern": "CPI speedup with I-cache & D-cache misses",
+    "answer": "3.0",
+    "options": null,
+    "trick": "`CPI_actual = CPI_ideal + I_miss*penalty + (load/store fraction)*D_miss*penalty`!",
+    "solution_steps": [
+      "`CPI_ideal = 2`. I-cache stall/instr = `0.02 * 100 = 2.0`. D-cache stall/instr = `0.25 * 0.08 * 100 = 2.0`.",
+      "`CPI_actual = 2 + 2 + 2 = 6`.",
+      "Speedup with perfect cache = `6 / 2 = 3.00`."
+    ]
+  },
+  "CS1_2025_Q36": {
+    "qid": "CS1_2025_Q36",
+    "pattern": "Direct-mapped total tag bits",
+    "answer": "A",
+    "options": {
+      "A": "6 * 2^10",
+      "B": "8 * 2^10",
+      "C": "2^12",
+      "D": "2^14"
+    },
+    "trick": "`Blocks = 16KB / 16B = 2^10`, `Tag = 20 - 14 = 6` bits -> `6 * 2^10` bits!",
+    "solution_steps": [
+      "Number of cache blocks = `16 KB / 16 B = 2^14 / 2^4 = 2^10`.",
+      "Address = `20` bits: Offset = `4` bits, Index = `10` bits, Tag = `20 - 14 = 6` bits.",
+      "Total tag bits = `6 * 2^10`. Correct: (A)."
+    ]
+  },
+  "CS1_2025_Q53": {
+    "qid": "CS1_2025_Q53",
+    "pattern": "2-level cache AMAT (inclusive penalties)",
+    "answer": "11.85",
+    "options": null,
+    "trick": "Notice diagram says `20 ns (including L1 penalty)` and `200 ns (including L1 and L2 penalty)` -> just weight the 3 mutually exclusive hit cases!",
+    "solution_steps": [
+      "L1 hit (`0.95`): `10 ns`.",
+      "L1 miss, L2 hit (`0.05 * 0.85 = 0.0425`): `20 ns`.",
+      "L1 miss, L2 miss (`0.05 * 0.15 = 0.0075`): `200 ns`.",
+      "AMAT = `0.95*10 + 0.0425*20 + 0.0075*200 = 9.5 + 0.85 + 1.5 = 11.85 ns`."
+    ]
+  },
+  "CS1_2026_Q38": {
+    "qid": "CS1_2026_Q38",
+    "pattern": "Tag bit shift direct-mapped vs K-way",
+    "answer": "A",
+    "options": {
+      "A": "N = M + L",
+      "B": "N = M - L",
+      "C": "N = M + K",
+      "D": "N = M - K"
+    },
+    "trick": "Making cache `2^L`-way reduces number of sets by `2^L`, shrinking Index by `L` bits -> Tag GROWS by `L` bits!",
+    "solution_steps": [
+      "Direct-mapped sets = `2^23 / 128 = 2^16` -> Index = `16` bits, `M = 32 - 16 - 7 = 9` bits.",
+      "`2^L`-way sets = `2^(16 - L)` -> Index = `16 - L` bits, `N = 32 - (16 - L) - 7 = 9 + L = M + L`. Correct: (A)."
+    ]
+  },
+  "CS2_2026_Q52": {
+    "qid": "CS2_2026_Q52",
+    "pattern": "Hex address direct-mapped cache trace",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "options": {
+      "A": "Every access to P results in a cache miss",
+      "B": "Every access to R results in a cache hit",
+      "C": "Every access to Q results in a cache miss",
+      "D": "Except the first access to S, all subsequent accesses to S result in cache hits"
+    },
+    "trick": "Split 24-bit hex address (`16 MB`): `[Tag: 12 bits | Index: 8 bits | Offset: 4 bits]` = `[3 hex | 2 hex | 1 hex]`!",
+    "solution_steps": [
+      "`P=0x845B32` (Tag `845`, Idx `B3`); `Q=0x845B26` (Tag `845`, Idx `B2`); `R=0x845B36` (Tag `845`, Idx `B3`); `S=0x846B32` (Tag `846`, Idx `B3`).",
+      "Look at Index `B3`: sequence is `P(845), R(845), S(846), P(845), R(845), S(846)...`!",
+      "`P` always finds `S(846)` in slot `B3` -> MISS every time (`A` true)! `R` immediately follows `P(845)` (same tag `845`!) -> HIT after first round (`B` false, since 1st access to R is a hit too!). Wait: `S` finds `845` every time -> MISS every time (`D` false).",
+      "Wait: what about `Q` (`Idx B2`)?! Nobody else touches `Idx B2`! So `Q` misses ONLY the 1st time and hits 9 times (`C` is FALSE!).",
+      "Check `(B)`: on 1st round `P(845)` loads block `B3` (which has 16 bytes `0x845B30..3F`), so EVEN the 1st access to `R(0x845B36)` is a CACHE HIT!! Thus EVERY access to `R` (all 10!) is a cache hit! Correct: (A), (B)!"
+    ]
+  },
+  "CS2_2026_Q56": {
+    "qid": "CS2_2026_Q56",
+    "pattern": "Inferring max cache size from block number",
+    "answer": "128",
+    "options": null,
+    "trick": "Convert `0xA2C28` and `176 = 0b10110000` to binary and slide `176` until leading zeros hit the first `1`!",
+    "solution_steps": [
+      "`0xA2C28` = `1010 0010 1100 0010 1000_2` (20 bits). `176_10` = `1011 0000_2`.",
+      "Looking inside `0xA2C28`: `10110000` occurs starting at bit 6 (`offset = 6` bits, i.e. 64B block).",
+      "Bits `[17:6]` are `1 00010110000` — bit 17 is `1` (while bits 16, 15, 14 are `0`), so the largest contiguous index window matching `176` is `11` bits (`bits [16:6] = 00010110000 = 176`).",
+      "Max cache size = `2^(11 + 6) = 2^17` bytes = `128 KB`."
+    ]
+  },
+  "CS1_2024_Q55": {
+    "qid": "CS1_2024_Q55",
+    "pattern": "Multicore Amdahl + overhead minimization",
+    "answer": "3",
+    "options": null,
+    "trick": "`T(k) = 10 + 90/k + 10(k-1)`: minimize `90/k + 10k` (AM-GM gives `k = sqrt(9) = 3`)!",
+    "solution_steps": [
+      "`T(k) = 10 + 90/k + 10*(k - 1) = 90/k + 10k`.",
+      "Check integers: `T(2) = 65`, `T(3) = 60`, `T(4) = 62.5`. Minimum at `k = 3` cores."
+    ]
+  },
+  "CS2_2024_Q58": {
+    "qid": "CS2_2024_Q58",
+    "pattern": "Pipeline speedup with data & control stalls",
+    "answer": "3.0",
+    "options": null,
+    "trick": "Same clock frequency (2 GHz), so `Speedup = CPI_non / (1 + stalls)`!",
+    "solution_steps": [
+      "`CPI_non = 6`. `CPI_pipe = 1 + 0.20*2 + 0.20*3 = 1 + 0.4 + 0.6 = 2.0`.",
+      "`Speedup = 6 / 2.0 = 3.0`."
+    ]
+  },
+  "CS2_2025_Q56": {
+    "qid": "CS2_2025_Q56",
+    "pattern": "Pipeline time for N instructions with latch delay",
+    "answer": "261.04",
+    "options": null,
+    "trick": "`T_clk = max(stages) + latch = 260 ns`, Total = `(5 + 1000 - 1) * 260 ns`!",
+    "solution_steps": [
+      "`T_clk = max(180, 250, 150, 170, 250) + 10 = 260 ns`.",
+      "Time for 1000 instructions = `(5 + 1000 - 1) * 260 ns = 1004 * 260 ns = 261040 ns = 261.04 us`."
+    ]
+  },
+  "CS1_2026_Q60": {
+    "qid": "CS1_2026_Q60",
+    "pattern": "Structural stall cycles from EX latency",
+    "answer": "95",
+    "options": null,
+    "trick": "An instruction taking `t_EX` ns occupies EX for `ceil(t_EX)` clock cycles, stalling for `ceil(t_EX) - 1` extra cycles!",
+    "solution_steps": [
+      "LOAD (1.8->2, +1 stall)*15 = 15; IMUL (1.5->2, +1)*10 = 10; IDIV (2.5->3, +2)*5 = 10.",
+      "FADD (1.7->2, +1)*10 = 10; FSUB (1.7->2, +1)*5 = 5; FMUL (2.8->3, +2)*15 = 30; FDIV (3.2->4, +3)*5 = 15.",
+      "Others (<1.0): 0 stalls. Total stall cycles = `15+10+10+10+5+30+15 = 95`."
+    ]
+  },
+  "CS2_2026_Q57": {
+    "qid": "CS2_2026_Q57",
+    "pattern": "Pipeline speedup across different clock frequencies",
+    "answer": "2.34",
+    "options": null,
+    "trick": "Divide `T_instr = CPI / f` for non-pipelined (`5 / 1.6`) by pipelined (`1.6 / 1.2`)!",
+    "solution_steps": [
+      "`T_non = 5 / 1.6 = 3.125 ns/instr`.",
+      "`CPI_pipe = 1 + 0.30 * 2 = 1.6`, `T_pipe = 1.6 / 1.2 = 1.3333 ns/instr`.",
+      "`Speedup = 3.125 / (4/3) = 9.375 / 4 = 2.34375 -> 2.34`."
+    ]
+  },
+  "CS2_2024_Q61": {
+    "qid": "CS2_2024_Q61",
+    "pattern": "R-type / I-type instruction field bit math",
+    "answer": "34",
+    "options": null,
+    "trick": "75 instructions per type needs `ceil(log2 75) = 7` bits + 1 type bit = 8-bit OPCODE (`Y=8`), and 50 regs needs `ceil(log2 50) = 6` bits!",
+    "solution_steps": [
+      "`150 / 2 = 75` instructions of each type -> `7` bits for operation + `1` type bit => `Y = 8`.",
+      "`50` registers -> `6` bits per register field.",
+      "R-type: `8 + X + 3*6 = 32 => X = 6`. I-type: `8 + 2*6 + Z = 32 => Z = 12`.",
+      "`X + 2Y + Z = 6 + 16 + 12 = 34`."
+    ]
+  },
+  "CS2_2025_Q32": {
+    "qid": "CS2_2025_Q32",
+    "pattern": "Booth's algorithm add/sub operation count",
+    "answer": "13",
+    "options": null,
+    "trick": "Count adjacent bit transitions (`01` or `10`) in `Q + '0'`!",
+    "solution_steps": [
+      "`Q = 1010 0100 1010 1010`, append `Q_{-1} = 0`: `10100100101010100`.",
+      "Count `0<->1` transitions across the 16 pairs: `1-0 (1), 0-1 (2), 1-0 (3), 0-0, 0-1 (4), 1-0 (5), 0-0, 0-1 (6), 1-0 (7), 0-1 (8), 1-0 (9), 0-1 (10), 1-0 (11), 0-1 (12), 1-0 (13), 0-0`.",
+      "Total add + sub operations = `13`."
+    ]
+  },
+  "CS2_2026_Q44": {
+    "qid": "CS2_2026_Q44",
+    "pattern": "Expanding (variable-length) opcode count",
+    "answer": "B",
+    "options": {
+      "A": "8",
+      "B": "4",
+      "C": "64",
+      "D": "16"
+    },
+    "trick": "Calculate remaining prefix slots tier-by-tier: M-type (2-bit opcode) -> R-type (4-bit) -> C-type (6-bit)!",
+    "solution_steps": [
+      "16-bit instruction, 4 bits/register.",
+      "M-type uses `2*4 + 6 = 14` bits -> `2`-bit opcode (`4` slots). 2 used -> `2` prefixes left.",
+      "R-type uses `3*4 = 12` bits -> `4`-bit opcode (`2 * 2^2 = 8` slots). 7 used -> `1` prefix left.",
+      "C-type uses `1*4 + 6 = 10` bits -> `6`-bit opcode (`1 * 2^2 = 4` slots). Correct: (B)."
+    ]
+  },
+  "CS2_2024_Q11": {
+    "qid": "CS2_2024_Q11",
+    "pattern": "DMA cycle-stealing transfer rate",
+    "answer": "C",
+    "options": {
+      "A": "2,56,000",
+      "B": "3,200",
+      "C": "25,60,000",
+      "D": "32,000"
+    },
+    "trick": "`1%` of `4 * 10^6` cycles/sec = `40,000` cycles/sec, each moving `8 * 8 = 64` bits!",
+    "solution_steps": [
+      "DMA cycles/sec = `0.01 * 4 * 10^6 = 40,000`.",
+      "Rate = `40,000 * 8 bytes * 8 bits/byte = 2,560,000 bps`. Correct: (C)."
+    ]
+  },
+  "CS2_2026_Q18": {
+    "qid": "CS2_2026_Q18",
+    "pattern": "Vectored vs Daisy-chain interrupts",
+    "answer": "C",
+    "options": {
+      "A": "Both S1 and S2 are true",
+      "B": "Both S1 and S2 are false",
+      "C": "S1 is true and S2 is false",
+      "D": "S1 is false and S2 is true"
+    },
+    "trick": "Daisy-chain uses hardware grant propagation + vector (NO CPU polling of every device!).",
+    "solution_steps": [
+      "S1 is TRUE: non-vectored interrupts must poll/check sources to find the ISR address, taking longer than vectored interrupts.",
+      "S2 is FALSE: daisy-chaining passes the interrupt-ack signal through hardware in priority order without CPU polling all devices. Correct: (C)."
+    ]
+  },
+  "CS1_2025_Q11": {
+    "qid": "CS1_2025_Q11",
+    "pattern": "Interrupt handling step order",
+    "answer": "A",
+    "options": {
+      "A": "(iii), (i), (ii)",
+      "B": "(i), (iii), (ii)"
+    },
+    "trick": "CPU NEVER aborts an instruction mid-execution for an external async interrupt — it finishes the current instruction first!",
+    "solution_steps": [
+      "(iii) Finish the current instruction cleanly -> (i) Save current PC onto stack -> (ii) Load ISR start address into PC. Correct: (A)."
+    ]
+  },
+  "CS1_2024_Q58": {
+    "qid": "CS1_2024_Q58",
+    "pattern": "Longest Prefix Match forwarding table",
+    "answer": "40",
+    "options": null,
+    "trick": "Watch `/25` (`128..255`) vs `/26` (`192..255`) overlap: `.205` matches `/25` AND `/26`, so `/26` (`R4`) wins!",
+    "solution_steps": [
+      "`.16` -> `R1 (/24)`; `.72` -> `R3 (/26: .64..127)`; `.132` -> `R2 (/25: .128..255)`; `.191` -> `R2 (/25)`; `.205` -> `R4 (/26: .192..255)`.",
+      "2 hosts (`10.1.1.132` and `10.1.1.191`) route via `R2`, 20 packets each = `40` packets."
+    ]
+  },
+  "CS1_2024_Q65": {
+    "qid": "CS1_2024_Q65",
+    "pattern": "Two-hop IPv4 fragmentation",
+    "answer": "6",
+    "options": null,
+    "trick": "Remember `floor((MTU - 20) / 8) * 8` on EVERY link!",
+    "solution_steps": [
+      "Datagram payload = `1420 - 20 = 1400` bytes.",
+      "Link 1 (`MTU = 542`): max payload = `floor(522/8)*8 = 520` -> 3 fragments of payloads `[520, 520, 360]`.",
+      "Link 2 (`MTU = 360`): max payload = `floor(340/8)*8 = 336` -> `520` splits into `(336, 184)`, `520` into `(336, 184)`, `360` into `(336, 24)`.",
+      "Total fragments arriving at receiver = `2 + 2 + 2 = 6`."
+    ]
+  },
+  "CS2_2024_Q38": {
+    "qid": "CS2_2024_Q38",
+    "pattern": "CIDR range to prefix",
+    "answer": "A",
+    "options": {
+      "A": "10.12.2.0/23",
+      "B": "10.12.2.0/24",
+      "C": "10.12.0.0/22",
+      "D": "10.12.2.0/22"
+    },
+    "trick": "`10.12.2.0` to `10.12.3.255` spans 2 `/24` blocks (`512 = 2^9` IPs -> `/23`)!",
+    "solution_steps": [
+      "3rd octet `2 = 00000010`, `3 = 00000011` -> top 7 bits of 3rd octet match -> `8 + 8 + 7 = 23` network bits -> `10.12.2.0/23`. Correct: (A)."
+    ]
+  },
+  "CS1_2026_Q56": {
+    "qid": "CS1_2026_Q56",
+    "pattern": "CIDR supernetting block alignment",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "202.16.0.0/19",
+      "B": "202.17.64.0/19",
+      "C": "202.16.32.0/19",
+      "D": "202.17.24.0/19"
+    },
+    "trick": "6000 IPs need `2^13 = 8192` -> `/19` (`3rd octet step = 32`). Every `/19` inside `202.16.0.0/15` (`202.16.0.0..202.17.255.255`) whose 3rd octet is a multiple of 32 is valid!",
+    "solution_steps": [
+      "ISP owns `202.16.0.0/15` = `202.16.0.0` to `202.17.255.255`.",
+      "Block of `>= 6000` IPs needs `13` host bits (`8192` IPs) -> `/19` mask (`255.255.224.0`, 3rd octet block size = `32`).",
+      "(A) `202.16.0.0/19` (0 % 32 == 0, inside /15 -> VALID), (B) `202.17.64.0/19` (64 % 32 == 0, inside /15 -> VALID), (C) `202.16.32.0/19` (32 % 32 == 0, inside /15 -> VALID).",
+      "(D) `202.17.24.0/19`: `24` is NOT divisible by `32` -> INVALID CIDR boundary! Correct: (A), (B), (C)."
+    ]
+  },
+  "CS2_2026_Q33": {
+    "qid": "CS2_2026_Q33",
+    "pattern": "Usable IP addresses from subnet mask",
+    "answer": "4094",
+    "options": null,
+    "trick": "`255.255.240.0` = `/20` (`240 = 11110000_2`), leaving `12` host bits (`2^12 - 2`)!",
+    "solution_steps": [
+      "Subnet mask `/20` has `32 - 20 = 12` host bits.",
+      "Assignable interface IPs (excluding network & broadcast) = `2^12 - 2 = 4096 - 2 = 4094`."
+    ]
+  },
+  "CS1_2024_Q36": {
+    "qid": "CS1_2024_Q36",
+    "pattern": "Pipelined chunk transmission over 2 links",
+    "answer": "B",
+    "options": {
+      "A": "8.000",
+      "B": "8.008",
+      "C": "15.992",
+      "D": "16.000"
+    },
+    "trick": "`(N + K - 1) * T_t`: `1000` chunks over `2` links = `1001 * 0.008 s = 8.008 s`!",
+    "solution_steps": [
+      "Number of chunks `N = 10^6 / 10^3 = 1000`. Chunk size = `8000` bits.",
+      "`T_t` per chunk per link = `8000 / 10^6 = 0.008 s`.",
+      "Total time = `1000 * 0.008 (P->Q) + 1 * 0.008 (last chunk Q->R) = 8.008 s`. Correct: (B)."
+    ]
+  },
+  "CS2_2025_Q36": {
+    "qid": "CS2_2025_Q36",
+    "pattern": "Stop-and-Wait channel utilization",
+    "answer": "A",
+    "options": {
+      "A": "88.23",
+      "B": "93.75",
+      "C": "85.44",
+      "D": "66.67"
+    },
+    "trick": "`U = T_t / (T_t + 2 * T_p)`!",
+    "solution_steps": [
+      "`T_t = 3000 / 2000 = 1.5 s`. `T_p = 100 ms = 0.1 s`.",
+      "`U = 1.5 / (1.5 + 2*0.1) = 1.5 / 1.7 = 88.235% -> 88.23%`. Correct: (A)."
+    ]
+  },
+  "CS1_2026_Q45": {
+    "qid": "CS1_2026_Q45",
+    "pattern": "Sliding window minimum W for 100% utilization",
+    "answer": "B",
+    "options": {
+      "A": "10",
+      "B": "21",
+      "C": "20",
+      "D": "11"
+    },
+    "trick": "`W_min = ceil(1 + 2 * T_p / T_t)`!",
+    "solution_steps": [
+      "`T_t = 1000 / 100000 = 10 ms`. `T_p = 100 ms` -> `a = T_p / T_t = 10`.",
+      "`W_min = 1 + 2(10) = 21` frames. Correct: (B)."
+    ]
+  },
+  "CS2_2026_Q43": {
+    "qid": "CS2_2026_Q43",
+    "pattern": "CRC remainder calculation",
+    "answer": "D",
+    "options": {
+      "A": "011",
+      "B": "101",
+      "C": "000",
+      "D": "100"
+    },
+    "trick": "Append 3 zeros (`len(1001)-1`) to `110001011` -> XOR divide by `1001`!",
+    "solution_steps": [
+      "Dividend = `110001011000`, Generator = `1001`.",
+      "Step-by-step XOR division yields 3-bit remainder `100`. Correct: (D)."
+    ]
+  },
+  "CS2_2026_Q65": {
+    "qid": "CS2_2026_Q65",
+    "pattern": "Sequence number bits for wrap-around + link util",
+    "answer": "30",
+    "options": null,
+    "trick": "Check bytes transmitted in `60s` (`7.5 * 10^8` bytes -> `ceil(log2) = 30` bits) vs `BDP` (`3.75 * 10^5` bytes -> 19 bits); `30` dominates!",
+    "solution_steps": [
+      "Bytes sent in 60s = `(10^8 bps / 8) * 60 s = 7.5 * 10^8` bytes.",
+      "Need `2^N >= 7.5 * 10^8` (`2^29 = 5.368*10^8`, `2^30 = 1.073*10^9`) => `N >= 30`.",
+      "2*BDP for full utilization is `2 * 0.015s * 12.5 MB/s = 375,000` bytes (< 2^19), so `N = 30`."
+    ]
+  },
+  "CS1_2024_Q29": {
+    "qid": "CS1_2024_Q29",
+    "pattern": "TCP 3-way handshake SYN & ACK numbers",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "options": {
+      "A": "NP is chosen randomly by P",
+      "B": "NP is always 0",
+      "C": "NQ = NP",
+      "D": "NQ = NP + 1"
+    },
+    "trick": "Initial sequence numbers are randomized for security, and SYN consumes 1 sequence number (`ack = NP + 1`)!",
+    "solution_steps": [
+      "TCP chooses initial sequence number `NP` pseudo-randomly (A true, B false).",
+      "SYN flag consumes 1 sequence number, so server Q acknowledges with `NQ = NP + 1` (D true, C false). Correct: (A), (D)."
+    ]
+  },
+  "CS1_2026_Q44": {
+    "qid": "CS1_2026_Q44",
+    "pattern": "TCP slow start segment transmission time",
+    "answer": "B",
+    "options": {
+      "A": "9 <= t < 10",
+      "B": "10 <= t < 11",
+      "C": "11 <= t < 12",
+      "D": "12 <= t < 13"
+    },
+    "trick": "Cumulative segments by end of round `k` (at `t = k ms`) = `2^(k+1) - 1`!",
+    "solution_steps": [
+      "Round 0 (`t=0 ms`): sends seg 1 (cum=1). ... Round 9 (`t=9 ms`): sends 512 segs (cum=1023).",
+      "Round 10 (`t=10 ms`): sends segs `1024..2047` -> segment 2000 starts in `10 <= t < 11` ms. Correct: (B)."
+    ]
+  },
+  "CS2_2026_Q58": {
+    "qid": "CS2_2026_Q58",
+    "pattern": "TCP rounds to reach congestion avoidance",
+    "answer": "3",
+    "options": null,
+    "trick": "Start `cwnd = 2 KB` (1 MSS), doubles per round: `2 KB -> 4 KB -> 8 KB -> 16 KB (= ssthresh)`!",
+    "solution_steps": [
+      "Round 1 sends `2 KB` (1 MSS); ACKs raise `cwnd` to `4 KB`.",
+      "Round 2 sends `4 KB` (2 MSS); ACKs raise `cwnd` to `8 KB`.",
+      "Round 3 sends `8 KB` (4 MSS); ACKs raise `cwnd` to `16 KB = ssthresh`, reaching Congestion Avoidance after `3` rounds of transmission."
+    ]
+  },
+  "CS1_2024_Q61": {
+    "qid": "CS1_2024_Q61",
+    "pattern": "Counting strings in neither regex (len <= 5)",
+    "answer": "44",
+    "options": null,
+    "trick": "Total strings len `<= 5` = `63`. Count `r = 0*+1*` (`11`) and `s = 01*+10*` (`20`, overlap `0, 1` of size 2? Wait: `0, 1, 00, 11`? Check!), subtract!",
+    "solution_steps": [
+      "Total strings of length `0..5` = `1 + 2 + 4 + 8 + 16 + 32 = 63`.",
+      "Strings in `r U s`: len 0 (`eps`, 1); len 1 (`0, 1`, 2); for each len `L = 2..5`: `r` gives 2 (`0^L, 1^L`) and `s` gives 2 (`01^{L-1}, 10^{L-1}`), all disjoint -> `4` per length `2..5` (`16`).",
+      "Total in `r U s` = `1 + 2 + 16 = 19`. Neither = `63 - 19 = 44`."
+    ]
+  },
+  "CS2_2024_Q22": {
+    "qid": "CS2_2024_Q22",
+    "pattern": "DFA to Regular Expression",
+    "answer": "A",
+    "options": {
+      "A": "0*1(0 + 10*1)*",
+      "B": "0*(10*11)*0*",
+      "C": "0*1(010*1)*0*",
+      "D": "0(1 + 0*10*1)*0*"
+    },
+    "trick": "The 2-state DFA toggles on `1` and loops on `0` -> accepts strings with an ODD number of `1`s!",
+    "solution_steps": [
+      "Start state (even 1s) loops on `0` and goes to final state on `1`. Final state (odd 1s) loops on `0` and returns on `1`.",
+      "Only `(A) 0*1(0 + 10*1)*` generates all strings with an odd number of `1`s. Correct: (A)."
+    ]
+  },
+  "CS2_2025_Q60": {
+    "qid": "CS2_2025_Q60",
+    "pattern": "Minimal DFA states for product mod 7",
+    "answer": "6",
+    "options": null,
+    "trick": "Non-zero residues mod 7 (`{1,2,3,4,5,6}`) are all reachable from 1 using `{1,2,3,4}` and are pairwise distinguishable!",
+    "solution_steps": [
+      "Track `prod(x) mod 7`: start at `1`, accepting state is `2`.",
+      "Since `gcd(d, 7) = 1`, `0` is never reached; all 6 residues `{1,2,3,4,5,6}` are reachable (e.g., `3->3`, `3*3=2`, `4->4`, `2*3=6`, `3*4=5`) and pairwise distinguishable.",
+      "Minimum DFA states = `6`."
+    ]
+  },
+  "CS1_2026_Q26": {
+    "qid": "CS1_2026_Q26",
+    "pattern": "NFA to minimal DFA state count bounds",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "32",
+      "B": "65",
+      "C": "1",
+      "D": "128"
+    },
+    "trick": "An `n = 6` state NFA has an equivalent DFA with AT MOST `2^6 = 64` states — NEVER `65` or `128`!",
+    "solution_steps": [
+      "Subset construction from a 6-state NFA yields at most `2^6 = 64` states.",
+      "Both `65` (B) and `128` (D) exceed 64, so neither can be the minimal DFA state count. Correct: (B), (D)."
+    ]
+  },
+  "CS1_2024_Q59": {
+    "qid": "CS1_2024_Q59",
+    "pattern": "CNF derivation step count",
+    "answer": "179",
+    "options": null,
+    "trick": "Any CNF derivation of string `w` (`|w| >= 1`) takes EXACTLY `2|w| - 1` steps!",
+    "solution_steps": [
+      "Length `|w| = |a^30 b^30 c^30| = 90`.",
+      "Steps = `2 * 90 - 1 = 179`."
+    ]
+  },
+  "CS1_2025_Q45": {
+    "qid": "CS1_2025_Q45",
+    "pattern": "CFL vs Non-CFL stack matching",
+    "answer": "C",
+    "options": {
+      "A": "Both L1 and L2 are CFL",
+      "B": "L1 is CFL, L2 not CFL",
+      "C": "L1 is not CFL, L2 is CFL",
+      "D": "Neither L1 nor L2 is CFL"
+    },
+    "trick": "`a^m b^n c^(m+n)` pushes `a` & `b` and pops for `c` (CFL!), whereas `a^m b^m c^(m+n)` requires 3-way coordination (NOT CFL by Pumping Lemma)!",
+    "solution_steps": [
+      "`L2 = {a^m b^n c^(m+n)}`: PDA pushes `a`s and `b`s, then pops one symbol per `c` -> CFL.",
+      "`L1 = {a^m b^m c^(m+n)}`: fails CFL Pumping Lemma when pumping `a^p b^p` (`vxy` in `a,b` increases `a,b` while `c` stays `p+1` or drops `c < a+b`? Wait: take `a^p b^p c^(2p)`: pumping inside `a,b` violates `a=b` or keeps `a=b > 2p` while `c` stays `2p`!). Correct: (C)."
+    ]
+  },
+  "CS2_2026_Q48": {
+    "qid": "CS2_2026_Q48",
+    "pattern": "4-symbol constraint CFL identification",
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "options": {
+      "A": "i + k = j + l",
+      "B": "i = k and j = l",
+      "C": "i = l and j = k",
+      "D": "i + j = k + l"
+    },
+    "trick": "A single stack handles nested `(i=l, j=k)` OR linear balance equations like `i+j = k+l` (push on `a,b`, pop on `c,d`) AND `i+k = j+l` (push/pop balance of +1 on `a,c` and -1 on `b,d`!) — ONLY crossing equality `i=k and j=l` fails!",
+    "solution_steps": [
+      "(A) `i+k = j+l` -> stack tracks `(count(a)+count(c)) - (count(b)+count(d))` -> CFL!",
+      "(B) `i=k and j=l` -> crossing dependencies (`a^i b^j c^i d^j`) -> NOT CFL!",
+      "(C) `i=l and j=k` -> nested (`a^i b^j c^j d^i`) -> CFL!",
+      "(D) `i+j = k+l` -> push `a,b`, pop `c,d` -> CFL! Correct: (A), (C), (D)."
+    ]
+  },
+  "CS2_2025_Q25": {
+    "qid": "CS2_2025_Q25",
+    "pattern": "Decidable CFG problem check",
+    "answer": "D",
+    "options": {
+      "A": "Is L(G1) = L(G2)?",
+      "B": "Is L(G1) cap L(G2) = empty?",
+      "C": "Is L(G1) = L(R)?",
+      "D": "Is L(G1) = empty?"
+    },
+    "trick": "Emptiness `L(G) = empty` is the classic decidable CFG property (check if start symbol `S` is generating)! Equivalence & disjointness are undecidable.",
+    "solution_steps": [
+      "(A), (B), (C) are all undecidable for general CFGs. Only emptiness `L(G1) = empty` is decidable. Correct: (D)."
+    ]
+  },
+  "CS2_2026_Q13": {
+    "qid": "CS2_2026_Q13",
+    "pattern": "TM deciding a language definition",
+    "answer": "D",
+    "options": {
+      "A": "TM M halts on all input strings",
+      "B": "TM M accepts all input strings in L",
+      "C": "TM M rejects all input strings in complement(L)",
+      "D": "TM M accepts all input strings in L and rejects all input strings in complement(L)"
+    },
+    "trick": "To DECIDE `L`, `M` must BOTH accept every `w in L` AND explicitly halt-and-reject every `w not in L`!",
+    "solution_steps": [
+      "(A) alone doesn't specify accepting `L` vs another language; (B) alone allows looping outside `L`; (D) gives exact decidability. Correct: (D)."
+    ]
+  },
+  "CS2_2025_Q30": {
+    "qid": "CS2_2025_Q30",
+    "pattern": "Closure properties matching (CFL/REC/REG)",
+    "answer": "B",
+    "options": {
+      "A": "(i)-(a), (ii)-(b), (iii)-(c)",
+      "B": "(i)-(b), (ii)-(a), (iii)-(c)",
+      "C": "(i)-(b), (ii)-(c), (iii)-(a)",
+      "D": "(i)-(a), (ii)-(c), (iii)-(b)"
+    },
+    "trick": "ONLY Context-Free Languages `(i)` are NOT closed under complementation `(b)` — Recursive and Regular ARE closed under union, intersection, and complement!",
+    "solution_steps": [
+      "(i) CFLs are NOT closed under complementation -> `(i)-(b)`.",
+      "(ii) Recursive languages are closed under union -> `(ii)-(a)`.",
+      "(iii) Regular languages are closed under intersection -> `(iii)-(c)`. Correct: (B)."
+    ]
+  },
+  "CS1_2024_Q37": {
+    "qid": "CS1_2024_Q37",
+    "pattern": "SDD attribute evaluation",
+    "answer": "A",
+    "options": {
+      "A": "45",
+      "B": "50",
+      "C": "55",
+      "D": "65"
+    },
+    "trick": "Parse `MMLK` into `D='MM', H='L', T=eps, U='K'` and sum each sub-tree!",
+    "solution_steps": [
+      "`D -> MM`: `5 + 5 + (-5) = 5`.",
+      "`H -> L`: `50 + (-10) = 40`.",
+      "`T -> eps`: `-5`. `U -> K`: `5`.",
+      "`S.val = 5 + 40 - 5 + 5 = 45`. Correct: (A)."
+    ]
+  },
+  "CS2_2025_Q21": {
+    "qid": "CS2_2025_Q21",
+    "pattern": "Backpatching in one-pass code generation",
+    "answer": "C",
+    "options": {
+      "A": "Only (I) is correct",
+      "B": "Only (II) is correct",
+      "C": "Both (I) and (II) are correct",
+      "D": "Neither (I) nor (II) is correct"
+    },
+    "trick": "Backpatching exists specifically to generate one-pass 3AC for BOTH Boolean expressions (`truelist`/`falselist`) AND control flow (`nextlist`)!",
+    "solution_steps": [
+      "Using `makelist`, `merge`, and `backpatch`, compilers fill target jump addresses in a single pass for both short-circuit Boolean logic (I) and `if/while` control flow (II). Correct: (C)."
+    ]
+  },
+  "CS2_2025_Q22": {
+    "qid": "CS2_2025_Q22",
+    "pattern": "S-attributed vs L-attributed classification",
+    "answer": "C",
+    "options": {
+      "A": "Rule 1: S & L; Rule 2: S & not L; Rule 3: neither",
+      "B": "Rule 1: neither; Rule 2: S & L; Rule 3: S & L",
+      "C": "Rule 1: neither; Rule 2: not S & L; Rule 3: S & L",
+      "D": "Rule 1: S & not L; Rule 2: not S & L; Rule 3: S & L"
+    },
+    "trick": "Check Rule 1 `A.i = B.i` (right-to-left -> neither S nor L!), Rule 2 `D.i = C.i + 2` (left-to-right inherited -> L-attributed, not S!), Rule 3 `Q.i = E.i + F.i` (only synthesized -> both S & L)!",
+    "solution_steps": [
+      "Rule 1 uses inherited attributes (`B.i = R.i - 1`) and violates L-attributed via `A.i = B.i` (depends on right sibling `B`) -> neither S nor L.",
+      "Rule 2 defines `D.i = C.i + 2` (inherited from left sibling `C`) -> L-attributed, NOT S-attributed.",
+      "Rule 3 defines only `Q.i` from children `E.i, F.i` -> S-attributed, hence also L-attributed. Correct: (C)."
+    ]
+  },
+  "CS2_2024_Q65": {
+    "qid": "CS2_2024_Q65",
+    "pattern": "SLR GOTO(I0, S) item count",
+    "answer": "9",
+    "options": null,
+    "trick": "Kernel of `GOTO(I0, S)` is `{S'->S., S->S.S}` — since `.S` triggers closure of ALL `S, A, B` rules, add all 7 closure items!",
+    "solution_steps": [
+      "`I0 = closure({S'->.S})`: contains `S'->.S` and all 5 `S` rules + `A->.d#` + `B->.@`.",
+      "`GOTO(I0, S)` kernel: `S'->S.` (1) and `S->S.S` (2).",
+      "Closure of `S->S.S` adds 5 `S` items (`S->.SS, .Aa, .bAc, .Bc, .bBa`), `A->.d#`, `B->.@` (7 items).",
+      "Total items in `GOTO(I0, S)` = `2 + 7 = 9`."
+    ]
+  },
+  "CS2_2026_Q35": {
+    "qid": "CS2_2026_Q35",
+    "pattern": "Maximal-munch lexical token count",
+    "answer": "13",
+    "options": null,
+    "trick": "Tokens starting with digits CANNOT be `id`, so `23mm` splits into `23` (`number`) + `mm` (`id`), while `zz5` is ONE `id`!",
+    "solution_steps": [
+      "`x1` (1: id), `23mm` -> `23` (2: num) + `mm` (3: id), `78` (4: num), `y` (5: id),",
+      "`7z` -> `7` (6: num) + `z` (7: id), `zz5` (8: id), `14A` -> `14` (9: num) + `A` (10: id),",
+      "`8H` -> `8` (11: num) + `H` (12: id), `AaYcD` (13: id). Total tokens = `13`."
+    ]
+  },
+  "CS2_2026_Q41": {
+    "qid": "CS2_2026_Q41",
+    "pattern": "LR(0) ACTION shift-reduce conflicts",
+    "answer": "D",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "trick": "In `S -> ACB` with nullable `A->aA|eps`, `C->cC|eps`, `B->bB|b`, EVERY state with `A->.eps`, `C->.eps`, or `B->b.` has a shift on `a`, `c`, or `b`!",
+    "solution_steps": [
+      "States with SR conflicts in LR(0) automaton:",
+      "1) `I0` has `A->.eps` (reduce) & `A->.aA` (shift `a`) -> 1 conflict.",
+      "2) `goto(I0, a)` has `A->.eps` & `A->.aA` (shift `a`) -> 1 conflict.",
+      "3) `goto(I0, A)` has `C->.eps` & `C->.cC` (shift `c`) -> 1 conflict.",
+      "4) `goto(goto(I0, A), c)` has `C->.eps` & `C->.cC` (shift `c`) -> 1 conflict.",
+      "5) `goto(..., b)` has `B->b.` & `B->b.B` (shift `b`) -> 1 conflict. Total = `5`. Correct: (D)."
+    ]
+  },
+  "CS1_2025_Q52": {
+    "qid": "CS1_2025_Q52",
+    "pattern": "Counting basic blocks via Leaders",
+    "answer": "6",
+    "options": null,
+    "trick": "Mark leaders: line 1001, every jump target (`1003, 1002, 1013`), and every line right after a jump (`1010, 1012`)!",
+    "solution_steps": [
+      "Leaders: `1001` (first stmt), `1002` (target of 1011), `1003` (target of 1009), `1010` (after goto 1009), `1012` (after goto 1011), `1013` (target of 1017).",
+      "Total basic blocks = `6`."
+    ]
+  },
+  "CS1_2026_Q42": {
+    "qid": "CS1_2026_Q42",
+    "pattern": "Available expressions / common subexpressions",
+    "answer": "D",
+    "options": {
+      "A": "B4: {b+i}, B5: {c+m}",
+      "B": "B4: {g*k}, B5: {c+m}",
+      "C": "B4: {g*k, b+i}, B5: {}",
+      "D": "B4: {g*k}, B5: {}"
+    },
+    "trick": "Join point `B4` takes INTERSECTION of `B2` and `B3`! `B3` redefines `b` (killing `b+i`), and `B2` never computes `c+m`!",
+    "solution_steps": [
+      "Entering B4: `Avail(B2) cap Avail(B3) = {b+i, g*k, d-f, c*4} cap {g*k, c+m} = {g*k}`.",
+      "In B4: `g*k` is redundant; `b+i` is NOT (killed in B3). In B5: `c+m` is NOT available along `B1->B2->B4->B5` -> `{}`. Correct: (D)."
+    ]
+  },
+  "CS2_2026_Q45": {
+    "qid": "CS2_2026_Q45",
+    "pattern": "Live variable analysis at block exits",
+    "answer": "A",
+    "options": {
+      "A": "B1:{a,b,c,e,f}, B2:{d,e}, B3:{b,c,e,f}, B4:empty",
+      "B": "B1:empty, B2:{d,e}, B3:{a,c,f}, B4:empty",
+      "C": "B1:{a,b,c,e,f}, B2:{d,e}, B3:{c,e,f}, B4:empty",
+      "D": "B1:empty, B2:{d,e,f}, B3:{a,b,c,e,f}, B4:empty"
+    },
+    "trick": "`B3` loops back to `B1`, so `Out[B3] = In[B1]` MUST contain `{b, c, e, f}` (all variables live entering `B1`)!",
+    "solution_steps": [
+      "`Out[B4] = empty`, `In[B4] = {d, e}` -> `Out[B2] = {d, e}`, `In[B2] = {a, e}`.",
+      "`In[B1]` needs `b, c` (used in `B1`), plus `e, f` (needed in `B2`/`B3` without redefinition in `B1`), while `a` is killed by `a = b + c` in `B1` -> `In[B1] = {b, c, e, f} = Out[B3]`.",
+      "`In[B3] = {a, f} U ({b, c, e, f} - {e}) = {a, b, c, f}` -> `Out[B1] = In[B2] U In[B3] = {a, b, c, e, f}`. Correct: (A)."
+    ]
+  }
+}

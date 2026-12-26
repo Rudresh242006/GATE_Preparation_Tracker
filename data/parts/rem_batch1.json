@@ -1,0 +1,699 @@
+{
+  "CS1_2024_Q48": {
+    "qid": "CS1_2024_Q48",
+    "pattern": "Doubling loop exponential growth bound",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "x=20, y=10 -> > 2^20",
+      "B": "x=20, y=20 -> > 2^20",
+      "C": "x=20, y=10 -> < 2^10",
+      "D": "x=10, y=20 -> > 2^20"
+    },
+    "trick": "Each iteration doubles `x` and adds `y`: after `y` steps, `x > x_0 * 2^y`!",
+    "solution_steps": [
+      "`x = 2x + y` repeated `y` times yields `2^y * x_0 + y * (2^y - 1)`.",
+      "For `x=20, y=10`: `2^10 * 20 + 10*(1023) = 20480 + 10230 = 30710`, which is between `2^10 (1024)` and `2^20 (1,048,576)` -> (A), (C) false.",
+      "For `y=20` and `x=20` or `x=10`: `x_0 * 2^20 + 20*(2^20 - 1) > 2^20` -> both (B) and (D) TRUE."
+    ]
+  },
+  "CS2_2024_Q33": {
+    "qid": "CS2_2024_Q33",
+    "pattern": "String literal vs char array in C",
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "fX(\"abcd\") always returns a value",
+      "B": "char c[]=\"abcd\"; fX(c) always returns a value",
+      "C": "Code will not compile",
+      "D": "char *c=\"abcd\"; fX(c) always returns a value"
+    },
+    "trick": "`fX` only READS `*b` (`strlen` implementation) — reading string literals is 100% valid!",
+    "solution_steps": [
+      "`fX` computes string length via `b - a` without modifying memory.",
+      "Passing a string literal directly `(A)`, a local array `(B)`, or a char pointer to literal `(D)` all compile cleanly and return `4`. Correct: (A), (B), (D)."
+    ]
+  },
+  "CS2_2024_Q42": {
+    "qid": "CS2_2024_Q42",
+    "pattern": "Sliding window 2-distinct subarray",
+    "answer": "B",
+    "options": {
+      "A": "(P) len1+1, (Q) len2+1",
+      "B": "(P) 1, (Q) len1+1",
+      "C": "(P) 1, (Q) len2+1",
+      "D": "(P) len2+1, (Q) len1+1"
+    },
+    "trick": "When a 3rd distinct element arrives (`else`), the new 2-distinct window keeps ONLY the trailing equal-element run `len1` plus the new element (`len1 + 1`)!",
+    "solution_steps": [
+      "When `X[i] == second` (`X[i] != first`), the trailing run of equal elements ending at `X[i]` resets to length `1`, so `(P) = 1`.",
+      "When a brand-new 3rd value arrives, the longest 2-distinct subarray ending at `X[i]` contains only the previous equal run (`len1` copies of `first`) plus `X[i]` -> `(Q) = len1 + 1`. Correct: (B)."
+    ]
+  },
+  "CS1_2025_Q26": {
+    "qid": "CS1_2025_Q26",
+    "pattern": "BST worst-case height & properties",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "options": {
+      "A": "Max path length from root to any node is (n-1)",
+      "B": "Inorder traversal always produces sorted sequence",
+      "C": "Finding an element takes O(log n) worst-case",
+      "D": "Every BST is also a Min-Heap"
+    },
+    "trick": "Unbalanced (skewed) BST has height `n - 1` and worst-case search `O(n)`!",
+    "solution_steps": [
+      "(A) True: skewed BST of `n` nodes has path length `n - 1`.",
+      "(B) True: BST inorder visits left < root < right -> sorted.",
+      "(C) False: worst-case search is `O(n)`. (D) False: root is not minimum. Correct: (A), (B)."
+    ]
+  },
+  "CS1_2025_Q34": {
+    "qid": "CS1_2025_Q34",
+    "pattern": "Pass-by-pointer dereference in C",
+    "answer": "25",
+    "options": null,
+    "trick": "`z = &a`, so `*p = x` inside `foo(z, b)` directly overwrites `a` with `b = 25`!",
+    "solution_steps": [
+      "`z` holds `&a`. `foo(z, 25)` executes `*p = 25`, which sets `a = 25`.",
+      "`printf(\"%d\", a)` prints `25`."
+    ]
+  },
+  "CS1_2025_Q62": {
+    "qid": "CS1_2025_Q62",
+    "pattern": "Linked list set-difference deletion",
+    "answer": "5",
+    "options": null,
+    "trick": "`ptr1 = L1` starts checking `ptr1->next`, so head node `1` is ALWAYS kept, and any subsequent node of `L1` found in `L2` is unlinked!",
+    "solution_steps": [
+      "`L1 = [1, 7, 12, 3, 9, 5, 11, 15, 8]` (9 nodes), `L2 = [1, 11, 6, 9, 15, 12, 4]`.",
+      "Head `1` is skipped by loop; among remaining `{7, 12, 3, 9, 5, 11, 15, 8}`, values `{12, 9, 11, 15}` are in `L2` and deleted.",
+      "Surviving list: `1 -> 7 -> 3 -> 5 -> 8` (`5` nodes)."
+    ]
+  },
+  "CS1_2025_Q63": {
+    "qid": "CS1_2025_Q63",
+    "pattern": "Digit extraction loop in C",
+    "answer": "46",
+    "options": null,
+    "trick": "Loop scans digits left-to-right (`1, 4, 3, 6, 2`), toggling `turn` `0, 1, 0, 1, 0` -> keeps digits at even 0-based indices (`4` and `6`)!",
+    "solution_steps": [
+      "`t` starts at `10000`. Digits extracted: `1` (turn=0 skip, turn->1), `4` (turn=1 -> newnum=4, turn->0), `3` (skip), `6` (newnum=46), `2` (skip).",
+      "Printed output: `46`."
+    ]
+  },
+  "CS2_2025_Q13": {
+    "qid": "CS2_2025_Q13",
+    "pattern": "Strict/Full binary tree 2-child node count",
+    "answer": "B",
+    "options": {
+      "A": "(n-2)/2",
+      "B": "(n-1)/2",
+      "C": "n/2",
+      "D": "(n+1)/2"
+    },
+    "trick": "In a binary tree where every node has 0 or 2 children: `leaves = internal + 1 => n = 2*internal + 1`!",
+    "solution_steps": [
+      "Let `I` = nodes with 2 children, `L` = leaves (0 children). Total nodes `n = I + L`, total edges `n - 1 = 2I`.",
+      "Hence `I = (n - 1) / 2`. Correct: (B)."
+    ]
+  },
+  "CS2_2025_Q19": {
+    "qid": "CS2_2025_Q19",
+    "pattern": "In-place overlapping string copy",
+    "answer": "D",
+    "options": {
+      "A": "@#Hello World!",
+      "B": "Hello World!",
+      "C": "ello World!",
+      "D": "Hello World!d!"
+    },
+    "trick": "Look at `while(*t) *s++ = *t++;` — it stops BEFORE copying the null terminator `'\\0'`, leaving the last 2 old chars `'d!'` intact!",
+    "solution_steps": [
+      "`a` starts as `'@#Hello World!\\0'` (14 chars + `'\\0'`). `t = a+2` shifts each non-null char 2 positions left.",
+      "At `*t == '\\0'`, the `while(*t)` loop terminates WITHOUT writing `'\\0'` at `a[12]`!",
+      "Indices `a[12..13]` still hold `'d'` and `'!'` followed by original `'\\0'` at `a[14]` -> prints `Hello World!d!`. Correct: (D)."
+    ]
+  },
+  "CS2_2025_Q33": {
+    "qid": "CS2_2025_Q33",
+    "pattern": "Euclidean subtraction GCD",
+    "answer": "21",
+    "options": null,
+    "trick": "Subtracting smaller from larger until `x == y` computes `gcd(126, 105)`!",
+    "solution_steps": [
+      "`(126, 105) -> (21, 105) -> (21, 84) -> (21, 63) -> (21, 42) -> (21, 21)`.",
+      "`x == y == 21` -> loop terminates and prints `21`."
+    ]
+  },
+  "CS2_2025_Q35": {
+    "qid": "CS2_2025_Q35",
+    "pattern": "BST insertion path length",
+    "answer": "4",
+    "options": null,
+    "trick": "Only elements on the search path for `19` matter (`10 -> 15 -> 30 -> 20 -> 19`)!",
+    "solution_steps": [
+      "Insert order: `10` (root), `-4` (L of 10), `15` (R of 10), `30` (R of 15), `20` (L of 30), `5` (R of -4), `60` (R of 30), `19` (L of 20).",
+      "Path from `19` to root `10`: `19 -> 20 -> 30 -> 15 -> 10` = `4` edges."
+    ]
+  },
+  "CS2_2025_Q38": {
+    "qid": "CS2_2025_Q38",
+    "pattern": "Data structure meld worst-case complexity",
+    "answer": "A",
+    "options": {
+      "A": "P: Theta(1), Q: Theta(n), R: Theta(n)",
+      "B": "P: Theta(1), Q: Theta(n log n), R: Theta(n)",
+      "C": "P: Theta(n), Q: Theta(n log n), R: Theta(n^2)",
+      "D": "P: Theta(1), Q: Theta(n), R: Theta(n log n)"
+    },
+    "trick": "DLL meld links `tail1->next = head2` in `Theta(1)`; Array Heap concats + `Build-Heap` in `Theta(n)`; BST flattens 2 sorted arrays + merges + builds balanced BST in `Theta(n)`!",
+    "solution_steps": [
+      "P (DLL with head/tail): link tail of L1 to head of L2 in `Theta(1)`.",
+      "Q (Array Min-Heap): append arrays (`Theta(n)`) + bottom-up `Build-Heap` (`Theta(n)`).",
+      "R (BST): two inorder traversals (`Theta(n)`), merge sorted lists (`Theta(n)`), build balanced BST from sorted array (`Theta(n)`). Correct: (A)."
+    ]
+  },
+  "CS2_2025_Q62": {
+    "qid": "CS2_2025_Q62",
+    "pattern": "Post-increment vs dereference precedence",
+    "answer": "111",
+    "options": null,
+    "trick": "`(*ptr)++` increments the VALUE `arr[1]` (50 -> 51), while `ptr++` moves the POINTER to `arr[2]` (10)!",
+    "solution_steps": [
+      "`ptr = &arr[1]` (value `50`). `a = *ptr = 50`.",
+      "`(*ptr)++` increments `arr[1]` to `51`. `ptr++` moves `ptr` to `&arr[2]` (`10`).",
+      "`a + (*ptr) + arr[1] = 50 + 10 + 51 = 111`."
+    ]
+  },
+  "CS2_2025_Q63": {
+    "qid": "CS2_2025_Q63",
+    "pattern": "Nested C function call trace",
+    "answer": "46",
+    "options": null,
+    "trick": "`f(n) = 2n + 10`, so `g(f(n)) = 2n + 20`!",
+    "solution_steps": [
+      "`n=1`: `f(1) = g(2) = 12` -> `g(12) = 22`.",
+      "`n=2`: `f(2) = g(4) = 14` -> `g(14) = 24`.",
+      "`sum = 22 + 24 = 46`."
+    ]
+  },
+  "CS1_2026_Q27": {
+    "qid": "CS1_2026_Q27",
+    "pattern": "Lexical vs Syntactic vs Semantic errors in C",
+    "answer": "C",
+    "options": {
+      "A": "S1 and S2 have syntactic errors",
+      "B": "S2 has lexical error and S3 has syntactic error",
+      "C": "S1 has lexical error and S3 has semantic error",
+      "D": "S1 has syntactic error and S3 has semantic error"
+    },
+    "trick": "Unterminated string literal `\"Hello;` in S1 fails tokenization (lexical error!); assigning `char*` string literal to `int*` in S3 is a type mismatch (semantic error)!",
+    "solution_steps": [
+      "S1 (`\"Hello;`) has an unclosed string literal -> lexical error.",
+      "S2 (`char *str2 = \"Hello;\";`) is completely valid C.",
+      "S3 (`int *str3 = \"Hello\";`) has valid syntax (`type *id = expr;`) but incompatible pointer type -> semantic error. Correct: (C)."
+    ]
+  },
+  "CS1_2026_Q33": {
+    "qid": "CS1_2026_Q33",
+    "pattern": "Max height of full binary tree (23 nodes)",
+    "answer": "11",
+    "options": null,
+    "trick": "To maximize height of a full (0 or 2 children) binary tree with `n` nodes, make a skewed caterpillar (every internal node has 1 leaf + 1 internal child) -> `h = (n - 1) / 2`!",
+    "solution_steps": [
+      "A full binary tree with `n = 23` nodes has `I = (23 - 1) / 2 = 11` internal nodes.",
+      "Placing all 11 internal nodes on one chain (each having one leaf child, and the last internal node having two leaves) gives max edge-height = `11`."
+    ]
+  },
+  "CS1_2026_Q40": {
+    "qid": "CS1_2026_Q40",
+    "pattern": "Complete BST insertion order constraints",
+    "answer": "D",
+    "options": {
+      "A": "4",
+      "B": "2",
+      "C": "10",
+      "D": "5"
+    },
+    "trick": "Complete BST on `1..15` has fixed structure: root=`8`, level-1=`{4, 12}`, level-2=`{2, 6, 10, 14}`! The 3rd element MUST sit at level 1 or level 2 — NEVER level 3 (`5`)!",
+    "solution_steps": [
+      "1st inserted must be root `8`. 2nd inserted must be `4` or `12` (level 1).",
+      "3rd inserted can only be the other level-1 child (`12` or `4`) or a level-2 child (`2, 6, 10, 14`).",
+      "`5` is at depth 3 (child of `6`), so at least 3 ancestors (`8, 4, 6`) must precede `5` -> `5` can NEVER be 3rd! Correct: (D)."
+    ]
+  },
+  "CS2_2026_Q12": {
+    "qid": "CS2_2026_Q12",
+    "pattern": "Binary tree traversal order matching",
+    "answer": "A",
+    "options": {
+      "A": "I-L, II-M, III-N",
+      "B": "I-M, II-L, III-N",
+      "C": "I-N, II-M, III-L",
+      "D": "I-L, II-N, III-M"
+    },
+    "trick": "In=LNR, Pre=NLR, Post=LRN!",
+    "solution_steps": [
+      "Inorder (I) = Left, Node, Right (L); Preorder (II) = Node, Left, Right (M); Postorder (III) = Left, Right, Node (N). Correct: (A)."
+    ]
+  },
+  "CS2_2026_Q17": {
+    "qid": "CS2_2026_Q17",
+    "pattern": "C runtime memory segment allocation",
+    "answer": "C",
+    "options": {
+      "A": "Static variable inside function",
+      "B": "Local int array inside function",
+      "C": "Array created using malloc()",
+      "D": "Return address of function"
+    },
+    "trick": "Only dynamic allocation (`malloc`/`calloc`/`realloc`) lives on the Heap!",
+    "solution_steps": [
+      "(A) goes to Data/BSS; (B) and (D) go on the Stack; (C) `malloc()` allocates on the Heap. Correct: (C)."
+    ]
+  },
+  "CS2_2026_Q19": {
+    "qid": "CS2_2026_Q19",
+    "pattern": "Variable shadowing vs same-scope redeclaration",
+    "answer": "A",
+    "options": {
+      "A": "Only P1 compiles without error",
+      "B": "Only P2 compiles without error",
+      "C": "Only P3 compiles without error",
+      "D": "All three compile without error"
+    },
+    "trick": "P1 shadows a global variable inside `main` (legal!); P2 and P3 redeclare `a` in the SAME block scope (compile error!).",
+    "solution_steps": [
+      "P1: global `a=5` is shadowed by local `a=7` in `main` -> valid.",
+      "P2 & P3: two declarations of `a` in the same scope of `main` -> redeclaration error. Correct: (A)."
+    ]
+  },
+  "CS2_2026_Q49": {
+    "qid": "CS2_2026_Q49",
+    "pattern": "BST leaf inorder-successor interval insertion",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "options": {
+      "A": "K cannot have any duplicates",
+      "B": "K will have at least one element",
+      "C": "Height of BST can increase at most by 1",
+      "D": "Number of nodes doubles"
+    },
+    "trick": "Each inserted `k_i` falls strictly in `(Val(L_i), Val(Suc(L_i)))`, making intervals disjoint -> unique keys, AND each `k_i` attaches directly as the right child of leaf `L_i`!",
+    "solution_steps": [
+      "(A) True: intervals `(Val(L_i), Val(Suc(L_i)))` are pairwise disjoint, so all `k_i` are distinct.",
+      "(B) False: if `n = 1` (single-node BST), the sole leaf has `Suc = NULL`, so `K` is empty!",
+      "(C) True: `k_i > Val(L_i)` and `< Suc(L_i)` means `k_i` always lands as the right child of leaf `L_i`, increasing tree height by at most 1.",
+      "(D) False: only leaves with non-NULL `Suc` get a child (`<= n - 1` new nodes, not `2x`!). Correct: (A), (C)."
+    ]
+  },
+  "CS2_2026_Q61": {
+    "qid": "CS2_2026_Q61",
+    "pattern": "Modulo-3 length reduction recursion",
+    "answer": "1",
+    "options": null,
+    "trick": "Only `length % 3 == 1` adds `1` — and then drops `length` to `3k`, which goes `3k -> 3k-1 -> 3k-3` (NEVER hitting `1 mod 3` again)!",
+    "solution_steps": [
+      "If `length = 3k + 1`, returns `1 + func(start, end-1)` (new length `3k`).",
+      "From `3k` (`% 3 == 0`), moves to `3k - 1` (`% 3 == 2`), then jumps by 2 to `3k - 3` (`% 3 == 0`) — cycling `0 -> 2 -> 0` down to 0!",
+      "Thus `+1` can execute at most ONCE. Maximum return value = `1`."
+    ]
+  },
+  "CS2_2024_Q51": {
+    "qid": "CS2_2024_Q51",
+    "pattern": "Parity of all spanning trees",
+    "answer": "D",
+    "options": {
+      "A": "All edges have even weight",
+      "B": "All edges even OR all edges odd",
+      "C": "In each cycle C, all edges even",
+      "D": "In each cycle C, all edges even OR all edges odd"
+    },
+    "trick": "Swapping one tree edge `e1` with a cycle-closing non-tree edge `e2` changes tree weight by `w(e2) - w(e1)`, which must stay EVEN -> `e1, e2` have same parity in EVERY cycle!",
+    "solution_steps": [
+      "Any two edges `e1, e2` sharing a fundamental cycle `C` can be exchanged between two spanning trees `T1, T2`.",
+      "Since both `T1` and `T2` have even weight, `w(e1) == w(e2) (mod 2)` along every cycle `C` (and across bridges, any weight is fine, disproving A and B!). Correct: (D)."
+    ]
+  },
+  "CS1_2025_Q18": {
+    "qid": "CS1_2025_Q18",
+    "pattern": "MST path distance vs graph shortest path",
+    "answer": "B",
+    "options": {
+      "A": "d1(u,v) = d2(u,v)",
+      "B": "d1(u,v) <= d2(u,v)",
+      "C": "d1(u,v) >= d2(u,v)",
+      "D": "d1(u,v) != d2(u,v)"
+    },
+    "trick": "Every path in `T` is ALSO a valid path in `G`, so shortest path in `G` is ALWAYS `<=` shortest path in `T`!",
+    "solution_steps": [
+      "Since `T` is a subgraph of `G`, the unique `u-v` path in `T` (of length `d2(u,v)`) exists in `G`, so the shortest `u-v` path `d1(u,v)` in `G` can never be longer than `d2(u,v)`. Correct: (B)."
+    ]
+  },
+  "CS1_2025_Q43": {
+    "qid": "CS1_2025_Q43",
+    "pattern": "Graph diameter vs BFS tree height",
+    "answer": "C",
+    "options": {
+      "A": "Height is exactly 15",
+      "B": "Height is exactly 30",
+      "C": "Height is at least 15",
+      "D": "Height is at least 30"
+    },
+    "trick": "Diameter = `30`: by triangle inequality, from ANY BFS root `r`, `d(u, v) <= d(r, u) + d(r, v) <= 2 * height(T)`, so `height(T) >= 30 / 2 = 15`!",
+    "solution_steps": [
+      "Let `u, v` be vertices with `d(u, v) = 30`. For any BFS tree `T` rooted at `r`, `30 = d(u, v) <= d(r, u) + d(r, v) <= 2 * height(T)`.",
+      "Hence `height(T) >= 15` (e.g., on a path of 31 vertices, starting BFS at the middle gives height 15, starting at an endpoint gives height 30). Correct: (C)."
+    ]
+  },
+  "CS2_2025_Q20": {
+    "qid": "CS2_2025_Q20",
+    "pattern": "Minimum comparisons for non-maximum element",
+    "answer": "A",
+    "options": {
+      "A": "1",
+      "B": "N - 1",
+      "C": "N",
+      "D": "2N - 1"
+    },
+    "trick": "Just compare ANY 2 elements (`A[0]` and `A[1]`) and return the smaller one — it is guaranteed NOT to be the largest!",
+    "solution_steps": [
+      "Since all `N` integers are distinct, comparing `A[0]` and `A[1]` (`1` comparison) reveals a smaller element, which cannot be the global maximum. Correct: (A)."
+    ]
+  },
+  "CS2_2025_Q29": {
+    "qid": "CS2_2025_Q29",
+    "pattern": "Undirected BFS & DFS properties",
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "options": {
+      "A": "DFS tree is a Shortest Path tree",
+      "B": "Every non-tree edge in DFS is forward/back edge",
+      "C": "BFS non-tree edge connects vertices within +-1 distance from s",
+      "D": "Both BFS and DFS find connected components"
+    },
+    "trick": "In undirected graphs, DFS has NO cross edges (every non-tree edge connects ancestor-descendant = back/forward edge!), and BFS levels satisfy `|dist(u) - dist(v)| <= 1`!",
+    "solution_steps": [
+      "(A) False: DFS does not find shortest paths in general.",
+      "(B) True: undirected DFS never produces cross edges.",
+      "(C) True: if `dist(v) > dist(u) + 1`, BFS from `u` would have discovered `v` at `dist(u) + 1`.",
+      "(D) True: both visit entire connected components. Correct: (B), (C), (D)."
+    ]
+  },
+  "CS2_2025_Q37": {
+    "qid": "CS2_2025_Q37",
+    "pattern": "Uniform edge weight shift +alpha on MST & SP",
+    "answer": "C",
+    "options": {
+      "A": "Every MST remains MST, every SP remains SP",
+      "B": "MSTs need not, SP remains",
+      "C": "Every MST remains MST, SPs need not remain SPs",
+      "D": "Neither remains"
+    },
+    "trick": "Every spanning tree has `n-1` edges (so all tree weights shift equally by `(n-1)*alpha`), whereas a 1-edge path gains `+alpha` while a 3-edge path gains `+3*alpha`!",
+    "solution_steps": [
+      "Adding `+alpha` to every edge adds `(n-1)*alpha` to EVERY spanning tree, preserving the exact relative ordering of spanning trees -> every MST remains an MST.",
+      "Shortest paths with more edges gain more weight (`+k*alpha`), so a multi-edge shortest path can lose to a fewer-edge path -> SPs need not remain SPs. Correct: (C)."
+    ]
+  },
+  "CS2_2025_Q41": {
+    "qid": "CS2_2025_Q41",
+    "pattern": "Searching in a bitonic array",
+    "answer": "D",
+    "options": {
+      "A": "Theta(n)",
+      "B": "Theta(1)",
+      "C": "Theta(log^2 n)",
+      "D": "Theta(log n)"
+    },
+    "trick": "1) Binary search for the peak `i` in `O(log n)`, then 2) binary search `[1..i]` and `[i+1..n]` in `O(log n)`!",
+    "solution_steps": [
+      "Finding the peak of a unimodal/bitonic array takes `Theta(log n)` comparisons (compare `A[mid]` vs `A[mid+1]`).",
+      "Two standard binary searches on the ascending prefix and descending suffix take `Theta(log n)`. Total = `Theta(log n)`. Correct: (D)."
+    ]
+  },
+  "CS1_2026_Q49": {
+    "qid": "CS1_2026_Q49",
+    "pattern": "Unique-weight MST Cut & Cycle properties",
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "Heaviest edge in every cycle C is not in MST",
+      "B": "Lightest edge in every cycle C is in MST",
+      "C": "Heaviest edge incident on v is not in MST",
+      "D": "Lightest edge incident on v is in MST"
+    },
+    "trick": "(A) Cycle property IS always true; (D) Cut `{v}, V-{v}` guarantees lightest edge at `v` IS in MST! Wait: check `(B)` — in a cycle `C`, can the lightest edge of `C` be excluded if it's part of ANOTHER heavier path? Wait: take a triangle `A-B(1), B-C(2), A-C(3)`: lightest is `1` (in MST); what if `A-B(4), B-C(5), A-C(6)` and `A-D(1), B-D(1.5), C-D(2)`?! Here cycle `A-B-C` has lightest edge `A-B(4)`, which is NOT in the MST `{A-D(1), B-D(1.5), C-D(2)}`!!",
+    "solution_steps": [
+      "GOOD CATCH — test `(B)` and `(C)` with a counterexample!",
+      "(A) True (Cycle Property): removing the unique heaviest edge of any cycle `C` strictly improves any spanning tree containing it.",
+      "(B) False: in `K_4` where star from `D` has weights `{1, 2, 3}` and outer triangle `A-B-C` has `{4, 5, 6}`, the lightest edge of cycle `A-B-C` (`4`) is NOT in the MST!",
+      "(C) False: a bridge edge (only edge incident on a leaf) is BOTH heaviest and lightest at `v`, and MUST be in every MST!",
+      "(D) True (Cut Property on cut `({v}, V-{v})`): the unique lightest edge incident on `v` MUST be in every MST. Correct: (A), (D)."
+    ]
+  },
+  "CS2_2026_Q25": {
+    "qid": "CS2_2026_Q25",
+    "pattern": "Identifying Theta(n) recurrences",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "options": {
+      "A": "T(n)=T(n-1)+1",
+      "B": "T(n)=2T(n/2)+1",
+      "C": "T(n)=2T(n/2)+n",
+      "D": "T(n)=T(n-1)+n"
+    },
+    "trick": "(A) unrolls to `n = Theta(n)`; (B) Master Theorem Case 1 gives `n^(log2 2) = Theta(n)`!",
+    "solution_steps": [
+      "(A) `T(n) = n = Theta(n)`.",
+      "(B) `T(n) = 2T(n/2) + 1`: `n^(log2 2) = n` dominates `1` -> `Theta(n)`.",
+      "(C) gives `Theta(n log n)`; (D) gives `Theta(n^2)`. Correct: (A), (B)."
+    ]
+  },
+  "CS1_2024_Q28": {
+    "qid": "CS1_2024_Q28",
+    "pattern": "Gate propagation delay glitch/hazard",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "options": {
+      "A": "No delay: Y always 0",
+      "B": "No delay: Y always 1",
+      "C": "With delay: transient 1 on 0->1",
+      "D": "With delay: transient 0 on 1->0"
+    },
+    "trick": "`Y = X AND (NOT X)`: when `X` rises `0 -> 1`, `X` reaches AND before `NOT(X)` drops to `0`, causing a brief `1` pulse!",
+    "solution_steps": [
+      "Without delay, `Y = X . X' = 0` always -> (A) True.",
+      "When `X` transitions `0 -> 1`, top wire becomes `1` immediately while NOT output stays `1` for one gate delay -> `1 AND 1 = 1` transient pulse -> (C) True.",
+      "When `X` transitions `1 -> 0`, top wire goes `0` immediately, keeping `Y = 0` -> (D) False. Correct: (A), (C)."
+    ]
+  },
+  "CS2_2024_Q30": {
+    "qid": "CS2_2024_Q30",
+    "pattern": "Basic Boolean axioms (FALSE statements)",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "x . 1 = x",
+      "B": "x + 1 = x",
+      "C": "x . x = 0",
+      "D": "x + x' = 1"
+    },
+    "trick": "Question asks which statements are **FALSE**! `x + 1 = 1` (not `x`) and `x . x = x` (not `0`)!",
+    "solution_steps": [
+      "(A) `x.1 = x` (True). (B) `x+1 = 1 != x` (FALSE). (C) `x.x = x != 0` (FALSE). (D) `x+x' = 1` (True). Correct: (B), (C)."
+    ]
+  },
+  "CS2_2024_Q50": {
+    "qid": "CS2_2024_Q50",
+    "pattern": "4-var minterm gate network (AND/OR/XOR)",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "options": {
+      "A": "Y = sum(0,1,2,11,13)",
+      "B": "Y = prod(3,4,5,6,7,8,9,10,12,14,15)",
+      "C": "Y = sum(0,1,2,3,4,5,6,7)",
+      "D": "Y = prod(8,9,10,11,12,13,14,15)"
+    },
+    "trick": "Compute minterm sets `A = f1 cap f2` and `B = f3 U f4`, then take symmetric difference `A ^ B`!",
+    "solution_steps": [
+      "`f1 cap f2 = {3, 5, 7, 11, 13}`. `f3 U f4 = {0, 1, 2, 4, 6, 11, 13}`.",
+      "XOR takes symmetric difference (elements in exactly one set): `{0, 1, 2, 3, 4, 5, 6, 7}`!",
+      "Notice `sum(0..7)` (C) and `prod(8..15)` (D) represent the exact same function! Correct: (C), (D)."
+    ]
+  },
+  "CS1_2025_Q24": {
+    "qid": "CS1_2025_Q24",
+    "pattern": "3-input Majority function identities",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "X(a,b,X(c,d,e)) = X(X(a,b,c),d,e)",
+      "B": "X(a,b,X(a,b,c)) = X(a,b,c)",
+      "C": "X(a,b,X(a,c,d)) = X(a,b,a) AND X(c,d,c)",
+      "D": "X(a,b,c) = X(a, X(a,b,c), X(a,c,c))"
+    },
+    "trick": "Notice `X(a, b, a) = a` and `X(a, c, c) = c`! Plug in `a, b, c, d, e` bits to verify!",
+    "solution_steps": [
+      "(A) False (e.g. `a=b=0, c=d=e=1`: LHS=0, RHS=1).",
+      "(B) True: if `a=b`, both sides equal `a`; if `a != b`, `X(a,b,c) = c`, so `X(a,b,c)` again!",
+      "(C) False (e.g. `a=0, b=c=d=1`: LHS=1, RHS=`0 AND 1 = 0`).",
+      "(D) True: `X(a,c,c) = c`, and `X(a, Maj(a,b,c), c)`: if `a=c` gives `a = Maj`; if `a!=c` gives `Maj`. Correct: (B), (D)."
+    ]
+  },
+  "CS1_2025_Q60": {
+    "qid": "CS1_2025_Q60",
+    "pattern": "4-bit Johnson counter cycle length",
+    "answer": "8",
+    "options": null,
+    "trick": "A 4-bit twisted-ring (Johnson) counter (`D0 = Q3'`) partitions ALL 16 states into two disjoint 8-state cycles — EVERY initial state returns after `8` steps!",
+    "solution_steps": [
+      "Next state of `(Q0, Q1, Q2, Q3)` is `(Q3', Q0, Q1, Q2)`.",
+      "Applying the transition 4 times flips all 4 bits (`(Q0', Q1', Q2', Q3')`), and applying it 8 times returns to `(Q0, Q1, Q2, Q3)` (with no smaller period for any 4-bit vector).",
+      "Thus for ANY initial state, the circuit visits `8` distinct states."
+    ]
+  },
+  "CS2_2025_Q31": {
+    "qid": "CS2_2025_Q31",
+    "pattern": "Combinational gate circuit simplification",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "(XY)'",
+      "B": "X' + Y' + XY'",
+      "C": "(XY)' + X' + XY'",
+      "D": "X + Y'"
+    },
+    "trick": "Write `F = (XY)' + X' + X Y' = X' + Y' = (XY)'` — then simplify each option!",
+    "solution_steps": [
+      "Top NAND = `(XY)'`, middle NOT = `X'`, bottom AND = `XY'`.",
+      "`F = X' + Y' + X' + XY' = X' + Y' = (XY)'`.",
+      "Options (A), (B), and (C) all simplify to `X' + Y'`, whereas (D) is `X + Y'`. Correct: (A), (B), (C)."
+    ]
+  },
+  "CS2_2025_Q50": {
+    "qid": "CS2_2025_Q50",
+    "pattern": "Boolean algebra & De Morgan MSQ",
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "options": {
+      "A": "A'BC+AB'C'+A'B'C'+AB'C+ABC = BC+B'C'+A'B'",
+      "B": "AB + A'C + BC = AB + A'C",
+      "C": "(A+C)(A'+B) = AB + A'C",
+      "D": "(...)complement = A'D + C'D'"
+    },
+    "trick": "(B) is the Consensus Theorem, (C) distributes directly (noting `AC = ABC + AB'C` is absorbed!), and in (D) apply De Morgan carefully!",
+    "solution_steps": [
+      "(A) False: at `(A=0, B=0, C=1)`, LHS = `0`, RHS (`A'B'`) = `1`.",
+      "(B) True: Consensus Theorem.",
+      "(C) True: `(A+C)(A'+B) = AB + A'C + BC = AB + A'C`.",
+      "(D) True: De Morgan converts product of 4 sums into `A'BD + C'D' + AC'D' + A'B'D = A'D(B+B') + C'D'(1+A) = A'D + C'D'`. Correct: (B), (C), (D)."
+    ]
+  },
+  "CS1_2026_Q22": {
+    "qid": "CS1_2026_Q22",
+    "pattern": "8-bit sign-magnitude overflow",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "options": {
+      "A": "Z = X + Y",
+      "B": "Z = X - Y",
+      "C": "Z = -X + Y",
+      "D": "Z = -X - Y"
+    },
+    "trick": "8-bit sign-magnitude range is `[-127, +127]`! Here `X = -52, Y = +76`, so `|X| + |Y| = 128 > 127`!",
+    "solution_steps": [
+      "`X = 1 0110100 = -(32+16+4) = -52`; `Y = 0 1001100 = +(64+8+4) = +76`.",
+      "`X + Y = +24` (fits); `X - Y = -128` (OVERFLOW!); `-X + Y = +128` (OVERFLOW!); `-X - Y = -24` (fits). Correct: (B), (C)."
+    ]
+  },
+  "CS1_2026_Q48": {
+    "qid": "CS1_2026_Q48",
+    "pattern": "4-var K-map multiple minimal SOPs",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "P'S + QR' + P'Q'R + Q'RS'",
+      "B": "P'S + QR' + P'Q'R + PRS'",
+      "C": "P'S + QR' + PQS' + PRS'",
+      "D": "P'S + QR' + PQS' + Q'RS'"
+    },
+    "trick": "Essential PIs are `P'S` (covers 1,3,5,7) and `QR'` (covers 4,5,12,13); remaining minterms `{2, 10, 14}` form a cyclic chain covered by pairs `{2,3}`, `{2,10}`, `{10,14}`, `{12,14}`!",
+    "solution_steps": [
+      "`P'S` covers `{1,3,5,7}`; `QR'` covers `{4,5,12,13}`. Remaining minterms: `{2, 10, 14}`.",
+      "Option (A) misses `14` (`1110`); Option (C) misses `2` (`0010`).",
+      "Option (B) uses `P'Q'R {2,3}` + `PRS' {10,14}` -> covers all 10 minterms with 4 terms!",
+      "Option (D) uses `PQS' {12,14}` + `Q'RS' {2,10}` -> also covers all 10 minterms with 4 terms! Correct: (B), (D)."
+    ]
+  },
+  "CS2_2026_Q16": {
+    "qid": "CS2_2026_Q16",
+    "pattern": "Boolean complement axiom violation",
+    "answer": "B",
+    "options": {
+      "A": "a + b = b + a",
+      "B": "a . a' = 1",
+      "C": "a + a' = 1",
+      "D": "a . b = b . a"
+    },
+    "trick": "`a . a' = 0` (always false), NEVER `1`!",
+    "solution_steps": [
+      "By complement law, `a AND a' = 0`, so `a . a' = 1` is NOT a property of Boolean Algebra. Correct: (B)."
+    ]
+  },
+  "CS2_2026_Q28": {
+    "qid": "CS2_2026_Q28",
+    "pattern": "4-bit 2's complement overflow",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "options": {
+      "A": "N1 + N2",
+      "B": "N2 + N3",
+      "C": "N3 - N4",
+      "D": "N1 + N4"
+    },
+    "trick": "4-bit 2's complement range is `[-8, +7]`!",
+    "solution_steps": [
+      "`N1 = -5, N2 = -3, N3 = -6, N4 = -7`.",
+      "`N1 + N2 = -8` (valid); `N2 + N3 = -9` (OVERFLOW!); `N3 - N4 = +1` (valid); `N1 + N4 = -12` (OVERFLOW!). Correct: (B), (D)."
+    ]
+  }
+}

@@ -1,0 +1,577 @@
+[
+  {
+    "day": 1,
+    "date": "2026-12-24",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "C Pointers, Memory & Scoping + GA Quant Drill",
+    "hours": 3.0,
+    "topic_ids": [
+      "pds_c_rec",
+      "ga_quant"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 2,
+    "date": "2026-12-25",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "C Recursion, Precedence & String Literals + GA Quant",
+    "hours": 3.0,
+    "topic_ids": [
+      "pds_c_rec",
+      "ga_quant"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 3,
+    "date": "2026-12-26",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Finish C/Recursion + Start Stacks, Queues & Linked Lists",
+    "hours": 3.0,
+    "topic_ids": [
+      "pds_c_rec",
+      "pds_linear"
+    ],
+    "deadlines": [
+      "pds_c_rec"
+    ]
+  },
+  {
+    "day": 4,
+    "date": "2026-12-27",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Finish Linear DS + Start Binary Trees & BSTs",
+    "hours": 3.0,
+    "topic_ids": [
+      "pds_linear",
+      "pds_trees_heaps"
+    ],
+    "deadlines": [
+      "pds_linear"
+    ]
+  },
+  {
+    "day": 5,
+    "date": "2026-12-28",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Finish Binary Trees, BSTs & Binary Heaps + Math Drill",
+    "hours": 3.0,
+    "topic_ids": [
+      "pds_trees_heaps",
+      "math_linalg"
+    ],
+    "deadlines": [
+      "pds_trees_heaps"
+    ]
+  },
+  {
+    "day": 6,
+    "date": "2026-12-29",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Asymptotic Complexity, Master Theorem & T(sqrt(n)) + Linear Algebra",
+    "hours": 3.0,
+    "topic_ids": [
+      "algo_asymp",
+      "math_linalg"
+    ],
+    "deadlines": [
+      "algo_asymp"
+    ]
+  },
+  {
+    "day": 7,
+    "date": "2026-12-30",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Searching, Sorting, Hashing + Finish Linear Algebra",
+    "hours": 3.0,
+    "topic_ids": [
+      "algo_search_sort_hash",
+      "math_linalg"
+    ],
+    "deadlines": [
+      "algo_search_sort_hash",
+      "math_linalg"
+    ]
+  },
+  {
+    "day": 8,
+    "date": "2026-12-31",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Graph Traversals (DFS/BFS) & Parenthesis Theorem + GA Quant",
+    "hours": 3.0,
+    "topic_ids": [
+      "algo_graph",
+      "ga_quant"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 9,
+    "date": "2027-01-01",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "MST Cut/Cycle Theorems, Shortest Paths & DAGs",
+    "hours": 3.0,
+    "topic_ids": [
+      "algo_graph"
+    ],
+    "deadlines": [
+      "algo_graph"
+    ]
+  },
+  {
+    "day": 10,
+    "date": "2027-01-02",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "DP, Greedy & Divide-and-Conquer + Boolean Algebra/K-Maps",
+    "hours": 3.0,
+    "topic_ids": [
+      "algo_design",
+      "dl_bool_kmap"
+    ],
+    "deadlines": [
+      "algo_design"
+    ]
+  },
+  {
+    "day": 11,
+    "date": "2027-01-03",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Finish K-Maps + Complete Number Representation & IEEE 754",
+    "hours": 3.0,
+    "topic_ids": [
+      "dl_bool_kmap",
+      "dl_num_rep"
+    ],
+    "deadlines": [
+      "dl_bool_kmap",
+      "dl_num_rep"
+    ]
+  },
+  {
+    "day": 12,
+    "date": "2027-01-04",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Combinational/Sequential Circuits (MUX, Counters, FSM) + Probability",
+    "hours": 3.0,
+    "topic_ids": [
+      "dl_comb_seq",
+      "math_prob"
+    ],
+    "deadlines": [
+      "dl_comb_seq"
+    ]
+  },
+  {
+    "day": 13,
+    "date": "2027-01-05",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Probability, Bayes, Distributions & Conditional Expectation",
+    "hours": 3.0,
+    "topic_ids": [
+      "math_prob"
+    ],
+    "deadlines": [
+      "math_prob"
+    ]
+  },
+  {
+    "day": 14,
+    "date": "2027-01-06",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Calculus (Continuity, Integrals) + Finish Core GA Quant",
+    "hours": 3.0,
+    "topic_ids": [
+      "math_calc",
+      "ga_quant"
+    ],
+    "deadlines": [
+      "math_calc",
+      "ga_quant"
+    ]
+  },
+  {
+    "day": 15,
+    "date": "2027-01-07",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "OS Processes, Threads, fork() & CPU Scheduling",
+    "hours": 3.0,
+    "topic_ids": [
+      "os_proc_sched"
+    ],
+    "deadlines": [
+      "os_proc_sched"
+    ]
+  },
+  {
+    "day": 16,
+    "date": "2027-01-08",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "OS Synchronization, Semaphores, RAG & Deadlock Avoidance",
+    "hours": 3.0,
+    "topic_ids": [
+      "os_sync_deadlock"
+    ],
+    "deadlines": [
+      "os_sync_deadlock"
+    ]
+  },
+  {
+    "day": 17,
+    "date": "2027-01-09",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "OS Paging, Multi-Level Page Tables & TLB",
+    "hours": 3.0,
+    "topic_ids": [
+      "os_mem_fs"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 18,
+    "date": "2027-01-10",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "OS Page Replacement, Contiguous Alloc & Disk Scheduling",
+    "hours": 3.0,
+    "topic_ids": [
+      "os_mem_fs"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 19,
+    "date": "2027-01-11",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Finish OS Memory/File Systems + Start DBMS ER/SQL/RA",
+    "hours": 3.0,
+    "topic_ids": [
+      "os_mem_fs",
+      "dbms_er_rel"
+    ],
+    "deadlines": [
+      "os_mem_fs"
+    ]
+  },
+  {
+    "day": 20,
+    "date": "2027-01-12",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "DBMS SQL, TRC, Relational Algebra + Start Normalization",
+    "hours": 3.0,
+    "topic_ids": [
+      "dbms_er_rel",
+      "dbms_norm"
+    ],
+    "deadlines": [
+      "dbms_er_rel"
+    ]
+  },
+  {
+    "day": 21,
+    "date": "2027-01-13",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "DBMS FDs/BCNF/3NF + B+ Trees & Conflict Serializability",
+    "hours": 3.0,
+    "topic_ids": [
+      "dbms_norm",
+      "dbms_index_txn"
+    ],
+    "deadlines": [
+      "dbms_norm",
+      "dbms_index_txn"
+    ]
+  },
+  {
+    "day": 22,
+    "date": "2027-01-14",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "COA Cache Mapping, Tag Math, Write Policies & AMAT",
+    "hours": 3.0,
+    "topic_ids": [
+      "coa_memory"
+    ],
+    "deadlines": [
+      "coa_memory"
+    ]
+  },
+  {
+    "day": 23,
+    "date": "2027-01-15",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "COA Instruction Pipelining, Hazards & Speedup",
+    "hours": 3.0,
+    "topic_ids": [
+      "coa_pipeline"
+    ],
+    "deadlines": [
+      "coa_pipeline"
+    ]
+  },
+  {
+    "day": 24,
+    "date": "2027-01-16",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "COA ISA Encoding, Booth's Algo & I/O/DMA Interrupts",
+    "hours": 3.0,
+    "topic_ids": [
+      "coa_isa_alu",
+      "coa_io_dma"
+    ],
+    "deadlines": [
+      "coa_isa_alu",
+      "coa_io_dma"
+    ]
+  },
+  {
+    "day": 25,
+    "date": "2027-01-17",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "CN IPv4 Addressing, CIDR, Longest Prefix Match & Fragmentation",
+    "hours": 3.0,
+    "topic_ids": [
+      "cn_ip_routing"
+    ],
+    "deadlines": [
+      "cn_ip_routing"
+    ]
+  },
+  {
+    "day": 26,
+    "date": "2027-01-18",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "CN Switching, Stop-and-Wait/Sliding Window, CRC & TCP",
+    "hours": 3.0,
+    "topic_ids": [
+      "cn_layer_mac",
+      "cn_tcp_app"
+    ],
+    "deadlines": [
+      "cn_layer_mac",
+      "cn_tcp_app"
+    ]
+  },
+  {
+    "day": 27,
+    "date": "2027-01-19",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "TOC Finite Automata, Regex, Closure & Minimal DFA",
+    "hours": 3.0,
+    "topic_ids": [
+      "toc_reg_fa"
+    ],
+    "deadlines": [
+      "toc_reg_fa"
+    ]
+  },
+  {
+    "day": 28,
+    "date": "2027-01-20",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "TOC CFGs, CNF, PDA, Decidability + GA Analytical Drill",
+    "hours": 3.0,
+    "topic_ids": [
+      "toc_cfg_pda",
+      "toc_tm_undec",
+      "ga_analytical"
+    ],
+    "deadlines": [
+      "toc_cfg_pda",
+      "toc_tm_undec",
+      "ga_analytical"
+    ]
+  },
+  {
+    "day": 29,
+    "date": "2027-01-21",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Compiler Lexical Analysis, Ambiguity & LL(1) Parsing",
+    "hours": 3.0,
+    "topic_ids": [
+      "cd_lex_parse"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 30,
+    "date": "2027-01-22",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Finish LR(0)/SLR/LALR Conflicts + Start SDT & 3AC",
+    "hours": 3.0,
+    "topic_ids": [
+      "cd_lex_parse",
+      "cd_sdt_icg"
+    ],
+    "deadlines": [
+      "cd_lex_parse"
+    ]
+  },
+  {
+    "day": 31,
+    "date": "2027-01-23",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Finish SDT/Triples + Basic Blocks, Available Exprs & Live Vars",
+    "hours": 3.0,
+    "topic_ids": [
+      "cd_sdt_icg",
+      "cd_opt_dfa"
+    ],
+    "deadlines": [
+      "cd_sdt_icg",
+      "cd_opt_dfa"
+    ]
+  },
+  {
+    "day": 32,
+    "date": "2027-01-24",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "Discrete Math: Graph Coloring/Matching + Sets/Posets/Groups",
+    "hours": 3.0,
+    "topic_ids": [
+      "math_graphs",
+      "math_sets_rel_groups"
+    ],
+    "deadlines": [
+      "math_graphs",
+      "math_sets_rel_groups"
+    ]
+  },
+  {
+    "day": 33,
+    "date": "2027-01-25",
+    "phase": "Phase 1: Core High-ROI",
+    "title": "FOL/Logic, Combinatorics & GA Verbal Intensive (Syllabus Complete!)",
+    "hours": 3.0,
+    "topic_ids": [
+      "math_logic",
+      "math_comb",
+      "ga_verbal"
+    ],
+    "deadlines": [
+      "math_logic",
+      "math_comb",
+      "ga_verbal"
+    ]
+  },
+  {
+    "day": 34,
+    "date": "2027-01-26",
+    "phase": "Phase 2: Mock & Patch",
+    "title": "Full-Length 3-Hour Mock #1 (Timed Simulation: 2024 CS1/CS2 mix)",
+    "hours": 3.0,
+    "topic_ids": [],
+    "deadlines": []
+  },
+  {
+    "day": 35,
+    "date": "2027-01-27",
+    "phase": "Phase 2: Mock & Patch",
+    "title": "Mock #1 Deep Error Analysis + Re-solve Missed Weak Topics",
+    "hours": 3.0,
+    "topic_ids": [],
+    "deadlines": []
+  },
+  {
+    "day": 36,
+    "date": "2027-01-28",
+    "phase": "Phase 2: Mock & Patch",
+    "title": "Full-Length 3-Hour Mock #2 (Timed Simulation: 2025 CS1/CS2 mix)",
+    "hours": 3.0,
+    "topic_ids": [],
+    "deadlines": []
+  },
+  {
+    "day": 37,
+    "date": "2027-01-29",
+    "phase": "Phase 2: Mock & Patch",
+    "title": "Mock #2 Deep Error Analysis + Patch NAT/MSQ Accuracy Traps",
+    "hours": 3.0,
+    "topic_ids": [],
+    "deadlines": []
+  },
+  {
+    "day": 38,
+    "date": "2027-01-30",
+    "phase": "Phase 2: Mock & Patch",
+    "title": "Full-Length 3-Hour Mock #3 (Timed Simulation: 2026 CS1/CS2 mix)",
+    "hours": 3.0,
+    "topic_ids": [],
+    "deadlines": []
+  },
+  {
+    "day": 39,
+    "date": "2027-01-31",
+    "phase": "Phase 2: Mock & Patch",
+    "title": "Mock #3 Deep Error Analysis + High-Yield MSQ Speed Drill",
+    "hours": 3.0,
+    "topic_ids": [],
+    "deadlines": []
+  },
+  {
+    "day": 40,
+    "date": "2027-02-01",
+    "phase": "Phase 3: Final Revision",
+    "title": "Rapid Revision Day 1: C, DS, Algorithms & Discrete Math Formulas",
+    "hours": 3.0,
+    "topic_ids": [
+      "pds_c_rec",
+      "pds_trees_heaps",
+      "algo_graph",
+      "math_prob"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 41,
+    "date": "2027-02-02",
+    "phase": "Phase 3: Final Revision",
+    "title": "Rapid Revision Day 2: OS (Paging/Sync) & DBMS (Norm/Txn/B+)",
+    "hours": 3.0,
+    "topic_ids": [
+      "os_mem_fs",
+      "os_sync_deadlock",
+      "dbms_norm",
+      "dbms_index_txn"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 42,
+    "date": "2027-02-03",
+    "phase": "Phase 3: Final Revision",
+    "title": "Rapid Revision Day 3: COA (Cache/Pipe), Digital Logic & CN (IP/TCP)",
+    "hours": 3.0,
+    "topic_ids": [
+      "coa_memory",
+      "coa_pipeline",
+      "dl_num_rep",
+      "cn_ip_routing"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 43,
+    "date": "2027-02-04",
+    "phase": "Phase 3: Final Revision",
+    "title": "Rapid Revision Day 4: TOC, Compiler Design & All Bookmarked PYQs",
+    "hours": 3.0,
+    "topic_ids": [
+      "toc_reg_fa",
+      "cd_lex_parse",
+      "cd_opt_dfa"
+    ],
+    "deadlines": []
+  },
+  {
+    "day": 44,
+    "date": "2027-02-05",
+    "phase": "Phase 3: Final Revision",
+    "title": "Final Light Scan: Formula Cheat-Sheet, GA Speed & Exam Strategy (Rest Early!)",
+    "hours": 3.0,
+    "topic_ids": [
+      "ga_quant",
+      "ga_analytical",
+      "math_linalg"
+    ],
+    "deadlines": []
+  }
+]
