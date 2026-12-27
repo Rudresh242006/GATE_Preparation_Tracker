@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GATE CS 2027 Rank Command Center</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("gate_cs_2027_theme_v1");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -67,6 +77,12 @@
         <button class="nav-tab" data-tab="vault">⚡ Revision Vault &amp; Cram Sheet</button>
         <button class="nav-tab" data-tab="mocks">📝 Mock Exam History &amp; Review</button>
       </nav>
+      <div class="nav-sidebar-footer">
+        <div class="theme-toggle-row">
+          <span class="theme-toggle-label">Appearance</span>
+          <button id="themeToggleBtn" class="theme-toggle-pill" type="button" onclick="toggleTheme()" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙 Dark</button>
+        </div>
+      </div>
     </aside>
 
     <!-- Main View Container -->

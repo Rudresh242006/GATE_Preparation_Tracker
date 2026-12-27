@@ -1,6 +1,7 @@
 const STORAGE_KEY = "gate_cs_2027_progress_v1";
 const TIMER_STORAGE_KEY = "gate_cs_2027_timer_v1";
 const AI_CHATS_STORAGE_KEY = "gate_cs_2027_ai_chats_v1";
+const THEME_STORAGE_KEY = "gate_cs_2027_theme_v1";
 const EXAM_DATE = new Date("2027-02-06T09:30:00+05:30");
 const PREP_START = new Date("2026-12-24T00:00:00+05:30");
 
@@ -187,7 +188,37 @@ async function persistProgress() {
   }, 150);
 }
 
+function applyTheme(theme) {
+  const next = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) {
+    btn.textContent = next === "light" ? "☀️ Light" : "🌙 Dark";
+    const label = next === "light" ? "Switch to Dark Mode" : "Switch to Light Mode";
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  }
+}
+
+function initTheme() {
+  let saved = "dark";
+  try {
+    if (localStorage.getItem(THEME_STORAGE_KEY) === "light") saved = "light";
+  } catch {}
+  applyTheme(saved);
+}
+
+window.toggleTheme = function() {
+  const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  const next = current === "light" ? "dark" : "light";
+  applyTheme(next);
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {}
+};
+
 async function initApp() {
+  initTheme();
   try {
     const [tRes, sRes, pRes, schRes] = await Promise.all([
       fetch("data/topics.json"),
@@ -200,7 +231,7 @@ async function initApp() {
     PYQS = await pRes.json();
     SCHEDULE = await schRes.json();
   } catch (err) {
-    document.body.innerHTML = `<div style="padding:40px;color:#fff;font-family:sans-serif;">
+    document.body.innerHTML = `<div style="padding:40px;color:var(--text);font-family:sans-serif;">
       <h2>Failed to load data files</h2>
       <p>Run <code>python server.py</code> or double-click <code>Start_GATE_Tracker.bat</code> and open <code>http://127.0.0.1:8765</code>.</p>
       <pre>${escapeHtml(err.message)}</pre>
@@ -633,7 +664,7 @@ function renderDashboard() {
       <div class="sec-bar-row" onclick="jumpToSection('${s.id}')" title="${s.done}/${s.total} topics done">
         <div style="font-size:0.8rem;font-weight:600;">${escapeHtml(s.name)}</div>
         <div class="sec-bar-track"><div class="sec-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
-        <div style="font-size:0.78rem;text-align:right;color:#a5f3fc;"><strong>${avg}</strong> m/yr</div>
+        <div class="text-accent" style="font-size:0.78rem;text-align:right;"><strong>${avg}</strong> m/yr</div>
       </div>
     `;
   }).join("");
@@ -716,7 +747,7 @@ function renderTopicWorkspace(tid) {
       ${t.prerequisites.map(p => `
         <div class="prereq-box">
           <strong>${escapeHtml(p.title)}</strong>
-          <p class="muted" style="margin-top:4px;color:#fde68a;">${formatCodeText(p.explanation)}</p>
+          <p class="muted text-warn-soft" style="margin-top:4px;">${formatCodeText(p.explanation)}</p>
         </div>
       `).join("")}
     </div>
@@ -747,7 +778,7 @@ function renderTopicWorkspace(tid) {
       <div class="trick-grid">
         ${t.tricks.map(tr => `
           <div class="trick-card">
-            <strong style="color:#6ee7b7;">${escapeHtml(tr.title)}</strong>
+            <strong class="text-success">${escapeHtml(tr.title)}</strong>
             <p style="font-size:0.86rem;margin-top:5px;">${formatCodeText(tr.trick)}</p>
             <div class="trap-callout">${formatCodeText(tr.trap_warning)}</div>
           </div>
@@ -1281,7 +1312,7 @@ function renderRoadmap() {
               <span>${done ? "Done ✓" : "Mark Done"}</span>
             </label>
           </div>
-          <div style="font-size:0.75rem;color:#a5f3fc;font-weight:700;">${escapeHtml(d.phase)} • ${d.hours}h</div>
+          <div class="text-accent" style="font-size:0.75rem;font-weight:700;">${escapeHtml(d.phase)} • ${d.hours}h</div>
           <h3 style="font-size:0.96rem;margin:4px 0 8px;">${escapeHtml(d.title)}</h3>
           <div>${topicPills}</div>
         </div>
@@ -1319,7 +1350,7 @@ function renderMockHistoryBar() {
     return;
   }
   bar.innerHTML = `
-    <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;color:#a5f3fc;">📊 Recent GATE Mock CBT Attempts:</div>
+    <div class="text-accent" style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">📊 Recent GATE Mock CBT Attempts:</div>
     <div class="mock-history-grid">
       ${[...scores].reverse().slice(0, 6).map(m => `
         <div class="mock-score-chip">
@@ -1405,12 +1436,12 @@ function renderVault() {
   document.getElementById("cramTricksList").innerHTML = TOPICS.map(t => `
     <div class="concept-block" style="cursor:pointer;" onclick="openTopic('${t.id}')">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:#a5f3fc;">${escapeHtml(t.title)}</strong>
+        <strong class="text-accent">${escapeHtml(t.title)}</strong>
         <span class="badge badge-tier1">${t.tier}</span>
       </div>
       ${t.tricks.map(tr => `
         <div style="margin-top:6px;font-size:0.83rem;">
-          <span style="color:#6ee7b7;font-weight:600;">⚡ ${escapeHtml(tr.title)}:</span> ${formatCodeText(tr.trick)}
+          <span class="text-success" style="font-weight:600;">⚡ ${escapeHtml(tr.title)}:</span> ${formatCodeText(tr.trick)}
           <div class="trap-callout">${formatCodeText(tr.trap_warning)}</div>
         </div>
       `).join("")}
@@ -1682,7 +1713,7 @@ function renderSavedAiInlineCard(qid, topicId) {
   return `
     <div id="qainotes_${qid}" class="saved-ai-notes">
       <div class="card-header" style="margin-bottom:6px;">
-        <strong style="font-size:0.86rem;color:#7dd3fc;">🤖 Saved AI Q&amp;A for ${qid.replace(/_/g, " ")} (${pairs.length})</strong>
+        <strong class="text-info" style="font-size:0.86rem;">🤖 Saved AI Q&amp;A for ${qid.replace(/_/g, " ")} (${pairs.length})</strong>
         <div class="btn-row">
           <button class="btn btn-sm btn-ghost" onclick="openAiChat('${qid}', '${topicId}')">💬 Continue Chat</button>
           <button class="btn btn-sm btn-danger" onclick="clearSavedAiChat('${ctxKey}')">🗑</button>
@@ -1797,7 +1828,7 @@ window.solveRemainingInTopic = async function(tid) {
       AI_CACHE[qid] = data.solution;
       done++;
     } catch (err) {
-      if (st) st.innerHTML = `<span style="color:#fca5a5;">Stopped at ${qid}: ${escapeHtml(err.message)}</span>`;
+      if (st) st.innerHTML = `<span class="text-danger">Stopped at ${qid}: ${escapeHtml(err.message)}</span>`;
       break;
     }
   }
@@ -1848,7 +1879,7 @@ window.fetchAiSolution = async function(qid, force = false) {
       btn.disabled = false;
       btn.textContent = "✨ See Solution (Gemini AI)";
     }
-    if (statusEl) statusEl.innerHTML = `<span style="color:#fca5a5;">Error: ${escapeHtml(err.message)}</span>`;
+    if (statusEl) statusEl.innerHTML = `<span class="text-danger">Error: ${escapeHtml(err.message)}</span>`;
   }
 };
 
@@ -2023,7 +2054,7 @@ window.sendAiMessage = async function() {
     renderAiMessages();
     const errDiv = document.createElement("div");
     errDiv.className = "ai-msg ai-msg-model";
-    errDiv.innerHTML = `<span style="color:#fca5a5;">Error: ${escapeHtml(err.message)}</span> <button class="btn btn-sm btn-ghost" style="margin-left:8px;" onclick="retryLastAiMessage()">↻ Retry</button>`;
+    errDiv.innerHTML = `<span class="text-danger">Error: ${escapeHtml(err.message)}</span> <button class="btn btn-sm btn-ghost" style="margin-left:8px;" onclick="retryLastAiMessage()">↻ Retry</button>`;
     box.appendChild(errDiv);
     box.scrollTop = box.scrollHeight;
   } finally {
@@ -2361,7 +2392,7 @@ function renderMockCbt() {
             <button class="btn btn-sm btn-ghost" onclick="mockClearResponse(${i})">Clear Response</button>
           </div>
           <div class="btn-row">
-            <button class="btn btn-sm btn-warn" style="background:rgba(168,85,247,0.22);border-color:rgba(168,85,247,0.5);color:#f3e8ff;" onclick="mockMarkAndNext(${i})">Mark for Review &amp; Next</button>
+            <button class="btn btn-sm btn-mark" onclick="mockMarkAndNext(${i})">Mark for Review &amp; Next</button>
             <button class="btn btn-sm btn-accent" onclick="mockSaveAndNext(${i})">Save &amp; Next ▶</button>
           </div>
         </div>
